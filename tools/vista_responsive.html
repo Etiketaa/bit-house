@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Verificación responsive · Bit House</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #2b2b2b;
+      font-family: system-ui, sans-serif;
+      color: #fff;
+    }
+    .marco {
+      display: inline-block;
+      margin: 16px;
+      vertical-align: top;
+    }
+    .marco__titulo {
+      margin: 0 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .marco__marco {
+      border: 2px solid #666;
+      background: #fff;
+      overflow: hidden;
+    }
+    iframe {
+      display: block;
+      border: 0;
+      height: 900px;
+    }
+  </style>
+</head>
+<body>
+  <div class="marco">
+    <p class="marco__titulo">375 px</p>
+    <div class="marco__marco"><iframe src="http://127.0.0.1:8010/" width="375"></iframe></div>
+  </div>
+  <div class="marco">
+    <p class="marco__titulo">768 px</p>
+    <div class="marco__marco"><iframe src="http://127.0.0.1:8010/" width="768"></iframe></div>
+  </div>
+  <div class="marco">
+    <p class="marco__titulo">1024 px</p>
+    <div class="marco__marco"><iframe src="http://127.0.0.1:8010/" width="1024"></iframe></div>
+  </div>
+  <div class="marco">
+    <p class="marco__titulo">1440 px</p>
+    <div class="marco__marco"><iframe src="http://127.0.0.1:8010/" width="1440"></iframe></div>
+  </div>
+</body>
+</html>

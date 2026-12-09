@@ -1,0 +1,8 @@
+.venv/
+movil/
+salida/
+__pycache__/
+*.pyc
+.git/
+.DS_Store
+tools/

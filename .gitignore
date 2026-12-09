@@ -1,0 +1,10 @@
+.venv/
+salida/
+__pycache__/
+*.pyc
+.DS_Store
+.vercel/
+movil/.buildozer/
+movil/bin/
+movil/.gradle/
+*.apk
