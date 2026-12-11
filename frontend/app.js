@@ -160,6 +160,16 @@ async function previsualizar(evento) {
   botonPrevisualizar.disabled = true;
   escribirMensaje("Generando la vista previa...");
   try {
+    const items = leerItems();
+    if (items.length === 0) {
+      escribirMensaje("Seguramente olvidaste agregar un concepto. Tocá + Agregar concepto.", "acento");
+      botonPrevisualizar.disabled = false;
+      return;
+    }
+  } catch (e) {
+    // ignore
+  }
+  try {
     const blob = await pedirPNG("/api/presupuesto/previsualizar");
     const url = URL.createObjectURL(blob);
     vistaImagen.src = url;
@@ -176,6 +186,16 @@ async function previsualizar(evento) {
 async function descargar() {
   botonDescargar.disabled = true;
   escribirMensaje("Generando el PNG...");
+  try {
+    const items = leerItems();
+    if (items.length === 0) {
+      escribirMensaje("Seguramente olvidaste agregar un concepto. Tocá + Agregar concepto.", "acento");
+      botonDescargar.disabled = false;
+      return;
+    }
+  } catch (e) {
+    // ignore
+  }
   try {
     const blob = await pedirPNG("/api/presupuesto/descargar");
     const url = URL.createObjectURL(blob);

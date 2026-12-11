@@ -1,4 +1,8 @@
 .venv/
+.env
+client_secret.json
+token.json
+google_token.json
 salida/
 __pycache__/
 *.pyc
@@ -8,3 +12,4 @@ movil/.buildozer/
 movil/bin/
 movil/.gradle/
 *.apk
+.vercel

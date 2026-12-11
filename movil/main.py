@@ -278,6 +278,15 @@ class PantallaFormulario(Screen):
         # Bajar el teclado antes de renderizar: si no, queda tapando el aviso.
         Window.release_all_keyboards()
         crudo = self.leer_formulario()
+        # Debug: print number of items and concepts
+        n_items = len(crudo.get("items", []))
+        n_filas = len(self.app.filas) if hasattr(self.app, 'filas') else 0
+        # Build items from filas
+        items_from_filas = [
+            {"concepto": f.concepto.entrada.entrada.text, "precio": f.precio.entrada.entrada.text}
+            for f in self.app.filas
+        ]
+        crudo["items"] = items_from_filas
         datos = presupuesto.normalizar(crudo, self.app.contador.siguiente())
         error = presupuesto.validar(datos)
         if error:

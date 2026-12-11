@@ -1,0 +1,23 @@
+{
+  "name": "Bit House - Generador de presupuestos",
+  "short_name": "Bit House",
+  "description": "Genera presupuestos de reparación técnica en formato PNG",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EDE1",
+  "theme_color": "#1B4F8A",
+  "orientation": "portrait",
+  "display_override": "window-control-overlay",
+  "icons": [
+    {
+      "src": "/assets/logo-emblema.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/logo-emblema.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
