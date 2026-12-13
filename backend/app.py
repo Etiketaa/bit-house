@@ -70,14 +70,14 @@ def index() -> FileResponse:
     return FileResponse(DIR_FRONTEND / "index.html")
 
 
-@app.get("/apps")
-def apps() -> FileResponse:
-    return FileResponse(DIR_FRONTEND / "apps.html")
-
-
 @app.get("/manifest.json")
 def manifest() -> FileResponse:
     return FileResponse(RAIZ / "manifest.json", media_type="application/manifest+json")
+
+
+@app.get("/soviet")
+def soviet() -> FileResponse:
+    return FileResponse(DIR_FRONTEND / "soviet.html")
 
 
 @app.get("/api/datos-empresa")
@@ -130,6 +130,7 @@ def descargar(solicitud: Solicitud) -> Response:
 
 app.mount("/assets", StaticFiles(directory=RAIZ / "assets"), name="assets")
 app.mount("/static", StaticFiles(directory=DIR_FRONTEND), name="static")
+app.mount("/data", StaticFiles(directory=DIR_FRONTEND / "data"), name="data")
 
 # --- Endpoint: Actualizar precios automatizados ---
 @app.post("/api/actualizar-presupuestos")
@@ -157,11 +158,11 @@ def actualizar_presupuestos():
 
 # --- Endpoint: Precios comparativos de proveedores ---
 @app.get("/api/precios-comparativos")
-def precios_comparativos():
+def precios_comparativos(q: str = "", source: str = ""):
     """Muestra los precios comparativos de proveedores (Google Sheets + multibahia.com).
-    - Lee valores de Google Sheets si están configurados
-    - Si no hay datos específicos, muestra reglas por defecto
-    - Retorna multiplicadores de módulos, baterías y rango de pins
+    - Con query param `q`: busca y retorna items combinados (para live search)
+    - Con query param `source`: retorna items de un proveedor específico (marmes|multibahia)
+    - Sin params: retorna reglas de negocio y resúmenes
     """
     from backend.config import (
         get_kv,
@@ -178,28 +179,105 @@ def precios_comparativos():
     )
 
     kv = get_kv()
-
-    # Leer valores actuales de KV
     kv_cliente = get_kv()
+
+    # Helper: normalizar texto para búsqueda
+    def norm(s: str) -> str:
+        import unicodedata
+        return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn').replace(' ', '').replace('-', '')
+
+    # Helper: cargar items de un proveedor desde KV
+    def load_items(provider: str):
+        if provider == "marmes":
+            crudo = get_kv_value("bit_house:proveedores:multibahia:modulos")  # marmes usa key modulos
+        else:
+            crudo = get_kv_value(f"bit_house:proveedores:multibahia:{'modulos' if provider == 'multibahia' else 'baterias'}")
+        if crudo:
+            try:
+                return json.loads(crudo)
+            except (TypeError, ValueError):
+                pass
+        return []
+
+    # Helper: combinar items de marmes + multibahia
+    def combine_items(marmes_items, multi_items):
+        from collections import defaultdict
+        combined = defaultdict(lambda: {
+            "model": "", "part": "", "marmes": 0, "multi": 0,
+            "stockM": False, "stockB": False, "review": "", "copy": False
+        })
+        for item in marmes_items:
+            key = norm(f"{item.get('nombre','')} {item.get('codigo','')}")
+            combined[key].update({
+                "model": item.get('nombre', ''),
+                "part": item.get('codigo', '') or 'Módulo',
+                "marmes": item.get('precio', 0) or 0,
+                "stockM": item.get('precio', 0) > 0,
+                "review": "",
+                "copy": False
+            })
+        for item in multi_items:
+            key = norm(f"{item.get('nombre','')} {item.get('codigo','')}")
+            combined[key].update({
+                "model": item.get('nombre', '') or combined[key]["model"],
+                "part": item.get('codigo', '') or 'Multibahia',
+                "multi": item.get('precio', 0) or 0,
+                "stockB": item.get('precio', 0) > 0,
+                "copy": combined[key]["copy"] or "copia" in (item.get('nombre','').lower())
+            })
+        return list(combined.values())
+
+    # --- LIVE SEARCH con query `q` ---
+    if q:
+        q_norm = norm(q)
+        # Cargar desde KV
+        marmes_items = load_items("marmes")
+        multi_items = load_items("multibahia")
+
+        # Filtrar
+        def matches(item):
+            if not q_norm:
+                return True
+            hay = norm(f"{item.get('model','')} {item.get('part','')} {item.get('review','')}")
+            return q_norm in hay
+
+        marmes_filtered = [i for i in marmes_items if matches(i)]
+        multi_filtered = [i for i in multi_items if matches(i)]
+
+        items = combine_items(marmes_filtered, multi_filtered)
+
+        return {
+            "updated": None,
+            "items": items,
+            "warnings": []
+        }
+
+    # --- SOURCE SPECIFIC ---
+    if source in ("marmes", "multibahia"):
+        items = load_items(source)
+        return {
+            "updated": None,
+            "items": items,
+            "warnings": []
+        }
+
+    # --- DEFAULT: reglas de negocio ---
     modulo_precio = get_kv_value(KV_MODULO_KEY) if kv_cliente else None
     bateria_mult = get_kv_value(KV_BATERIA_MULT) if kv_cliente else None
     pin_min = get_kv_value(KV_PIN_MIN) if kv_cliente else None
     pin_max = get_kv_value(KV_PIN_MAX) if kv_cliente else None
     ult_actualizacion = get_kv_value(KV_ULT_ACTUALIZACION) if kv_cliente else None
 
-    # Usar valores por defecto si KV no tiene datos o está vacío
     modulo_final = float(modulo_precio) if modulo_precio not in (None, "") else float(MODULO_MULTIPLICADOR_POR_DEFECTO)
     bateria_final = float(bateria_mult) if bateria_mult not in (None, "") else float(MULTIPLICADOR_BATTERIA)
     pin_min_final = int(pin_min) if pin_min not in (None, "") else PIN_PRECIO_MINIMO
     pin_max_final = int(pin_max) if pin_max not in (None, "") else PIN_PRECIO_MAXIMO
 
-    # Intentar leer keys adicionales del scraper (modulo:mult1, bateria:precio1, pin:precio1)
     modulo_scraper = None
     bateria_scraper = None
     pin_scraper = None
 
     if kv_cliente:
-        # Buscar keys de módulos del scraper: modulo:mult1, modulo:mult2, ...
         for key in kv_cliente.keys("modulo:mult*"):
             val = get_kv_value(key)
             if val is not None:
@@ -208,8 +286,6 @@ def precios_comparativos():
                     break
                 except ValueError:
                     pass
-
-        # Buscar keys de baterías del scraper: bateria:precio0, bateria:precio1, ...
         for key in kv_cliente.keys("bateria:precio*"):
             val = get_kv_value(key)
             if val is not None:
@@ -218,8 +294,6 @@ def precios_comparativos():
                     break
                 except ValueError:
                     pass
-
-        # Buscar keys de pins del scraper: pin:precio0, pin:precio1, ...
         for key in kv_cliente.keys("pin:precio*"):
             val = get_kv_value(key)
             if val is not None:
@@ -229,17 +303,14 @@ def precios_comparativos():
                 except ValueError:
                     pass
 
-    # Si hay datos del scraper, usarlos; sino usar los de KV (o por defecto)
     if modulo_scraper is not None:
         modulo_final = modulo_scraper
     if bateria_scraper is not None:
         bateria_final = bateria_scraper
     if pin_scraper is not None:
-        # Si hay un precio de pin específico, usarlo; ajustar rango si es necesario
         pin_min_final = pin_scraper
         pin_max_final = pin_scraper
 
-    # Resúmenes reales extraídos por el scraper
     proveedores: dict = {}
     if kv_cliente:
         for rubro in ("modulos", "baterias"):

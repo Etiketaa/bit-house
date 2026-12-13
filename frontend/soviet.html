@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>COMPARADOR DE PRECIOS · COMRADE PRICE COMPARE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --bg-panel: #111111;
+      --fg: #FFFFFF;
+      --fg-muted: #AAAAAA;
+      --red: #CC0000;
+      --red-bright: #FF0000;
+      --gold: #FFD700;
+      --gold-dim: #B8860B;
+      --white: #FFFFFF;
+      --border: #333333;
+      --border-bright: #FFFFFF;
+      --radius: 0px;
+      --transition: 0s;
+      --font-mono: 'Space Mono', monospace;
+      --font-pixel: 'Press Start 2P', cursive;
+      --touch-target: 48px;
+      --gap: 12px;
+      --pad: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: var(--font-mono);
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      line-height: 1.5;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* GRID BACKGROUND */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* SCANLINES - subtle on mobile for performance */
+    @media (min-width: 768px) {
+      body::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px);
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.2;
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: var(--pad) var(--pad) calc(var(--pad) * 3);
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      border: 3px solid var(--border-bright);
+      border-bottom-width: 6px;
+      border-bottom-color: var(--red);
+      background: var(--bg-panel);
+      padding: 16px;
+      margin-bottom: var(--gap);
+      position: relative;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border: 1px solid var(--red);
+      pointer-events: none;
+    }
+
+    .header-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .star {
+      width: 40px;
+      height: 40px;
+      background: var(--red);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      flex-shrink: 0;
+    }
+
+    .title-main {
+      font-family: var(--font-pixel);
+      font-size: clamp(13px, 5vw, 18px);
+      font-weight: 400;
+      letter-spacing: 1px;
+      line-height: 1;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+
+    .title-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-top: 2px solid var(--gold);
+      padding-top: 3px;
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      width: 100%;
+    }
+
+    .header-meta span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .header-meta .dot {
+      width: 5px;
+      height: 5px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    .header-meta .dot.live {
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0.2; } }
+
+    /* ===== SEARCH PANEL - MOBILE FIRST ===== */
+    .search-panel {
+      border: 3px solid var(--border-bright);
+      border-left-width: 6px;
+      border-left-color: var(--gold);
+      background: var(--bg-panel);
+      padding: 16px;
+      margin-bottom: var(--gap);
+      position: relative;
+    }
+
+    .search-panel::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border: 1px solid var(--gold);
+      pointer-events: none;
+    }
+
+    .search-label {
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .search-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, select {
+      font-family: var(--font-mono);
+      font-size: 16px; /* Prevents zoom on iOS */
+      font-weight: 700;
+      background: var(--bg);
+      color: var(--fg);
+      border: 2px solid var(--border-bright);
+      padding: 14px 16px;
+      min-height: var(--touch-target);
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus { border-color: var(--gold); }
+    input::placeholder { color: var(--fg-muted); opacity: 0.5; }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 44px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 14px 20px;
+      border: 3px solid var(--border-bright);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--touch-target);
+      min-width: 120px;
+      flex: 1 1 140px;
+    }
+
+    .btn:active { transform: translate(2px, 2px); }
+
+    .btn-primary { background: var(--red); color: var(--white); border-color: var(--white); }
+    .btn-primary:active { background: #AA0000; }
+    .btn-secondary { background: transparent; color: var(--fg); border-color: var(--border-bright); }
+    .btn-secondary:active { background: var(--border); }
+
+    /* ===== STATS BAR - CARD STYLE ON MOBILE ===== */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: var(--gap);
+    }
+
+    @media (min-width: 768px) {
+      .stats-bar { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+
+    .stat-card {
+      border: 2px solid var(--border-bright);
+      background: var(--bg-panel);
+      padding: 14px 10px;
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border: 1px solid var(--red);
+      pointer-events: none;
+    }
+
+    .stat-value {
+      font-family: var(--font-pixel);
+      font-size: clamp(14px, 5vw, 20px);
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-top: 4px;
+      line-height: 1.2;
+    }
+
+    .stat-label br, .input-label br, .search-label br, .results-title br { display: none; }
+    .stat-sub { display: block; font-family: var(--font-mono); font-size: 7px; font-weight: 500; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.2px; margin-top: 2px; opacity: 0.7; }
+
+    /* ===== SUBTITLE STYLES FOR HYBRID CYRILLIC/SPANISH ===== */
+    .title-sub { font-size: 8px; color: var(--gold); opacity: 0.8; }
+    .meta-sub { display: block; font-family: var(--font-mono); font-size: 7px; font-weight: 500; color: var(--fg-muted); margin-top: 1px; opacity: 0.7; }
+    .search-sub { display: block; font-family: var(--font-mono); font-size: 7px; font-weight: 500; color: var(--fg-muted); margin-top: 2px; opacity: 0.7; }
+    .input-label { position: relative; }
+    .input-sub { display: block; font-family: var(--font-mono); font-size: 7px; font-weight: 500; color: var(--fg-muted); margin-top: 1px; opacity: 0.7; }
+    .results-sub { display: block; font-family: var(--font-mono); font-size: 7px; font-weight: 500; color: var(--fg-muted); margin-top: 2px; opacity: 0.7; }
+    .th-sub { display: block; font-family: var(--font-mono); font-size: 6px; font-weight: 500; color: var(--fg-muted); margin-top: 2px; opacity: 0.7; }
+    .btn-sub { display: block; font-family: var(--font-mono); font-size: 7px; font-weight: 500; color: var(--fg-muted); margin-top: 2px; opacity: 0.7; }
+    .btn-text { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+    .btn-text .btn-sub { margin-top: 1px; }
+
+    /* ===== RESULTS HEADER ===== */
+    .results-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .results-title {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .results-count {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      width: 100%;
+    }
+
+    .sort-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .sort-btn {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      background: transparent;
+      color: var(--fg-muted);
+      cursor: pointer;
+      min-height: var(--touch-target);
+      flex: 1 1 calc(50% - 3px);
+      text-align: center;
+    }
+
+    .sort-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .sort-btn:active { transform: translate(2px, 2px); }
+
+    @media (min-width: 480px) {
+      .results-header { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+      .results-count { width: auto; }
+      .sort-controls { width: auto; }
+      .sort-btn { flex: 0 0 auto; }
+    }
+
+    /* ===== TABLE WRAPPER - DESKTOP ONLY ===== */
+    .table-wrapper {
+      display: none;
+      overflow-x: auto;
+      border: 3px solid var(--border-bright);
+      border-top-width: 6px;
+      border-top-color: var(--red);
+      background: var(--bg-panel);
+      position: relative;
+      margin-bottom: var(--gap);
+    }
+
+    .table-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border: 1px solid var(--red);
+      pointer-events: none;
+    }
+
+    @media (min-width: 768px) {
+      .table-wrapper { display: block; }
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 700px; }
+
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+
+    th {
+      background: var(--bg);
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      font-weight: 400;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid var(--gold);
+      position: sticky; top: 0; z-index: 10;
+    }
+
+    tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+    tr:hover { background: rgba(255,215,0,0.08); }
+
+    .col-brand { width: 90px; }
+    .col-model { min-width: 200px; }
+    .col-type { width: 100px; }
+    .col-base { width: 90px; }
+    .col-final { width: 110px; }
+    .col-stock { width: 85px; }
+    .col-source { width: 90px; }
+
+    .brand-badge { display: inline-block; padding: 2px 6px; border: 2px solid currentColor; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+    .brand-samsung { color: #1E3A8A; border-color: #1E3A8A; }
+    .brand-motorola { color: #DC2626; border-color: #DC2626; }
+    .brand-iphone { color: #374151; border-color: #374151; }
+    .brand-xiaomi { color: #F59E0B; border-color: #F59E0B; }
+    .brand-other { color: var(--fg-muted); border-color: var(--border); }
+
+    .model-name { font-weight: 700; color: var(--white); }
+    .model-spec { font-size: 9px; color: var(--fg-muted); margin-top: 2px; }
+
+    .type-badge { display: inline-block; padding: 2px 6px; border: 2px solid var(--gold); color: var(--gold); font-size: 8px; font-weight: 700; text-transform: uppercase; background: rgba(255,215,0,0.1); }
+
+    .price-col { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+    .price-base { color: var(--fg-muted); font-size: 10px; text-decoration: line-through; }
+    .price-final { color: var(--gold); font-size: 13px; }
+
+    .stock-badge { display: inline-block; padding: 2px 6px; border: 2px solid; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+    .stock-ok { border-color: #16A34A; color: #16A34A; background: rgba(22,163,74,0.1); }
+    .stock-low { border-color: #F59E0B; color: #F59E0B; background: rgba(245,158,11,0.1); }
+    .stock-none { border-color: var(--red); color: var(--red); background: rgba(204,0,0,0.1); }
+
+    .source-badge { display: inline-block; padding: 2px 6px; border: 2px solid; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+    .source-multibahia { border-color: var(--red); color: var(--red); }
+    .source-sheets { border-color: var(--gold); color: var(--gold); }
+    .source-cache { border-color: var(--fg-muted); color: var(--fg-muted); }
+
+    /* ===== CARD LIST - MOBILE ONLY ===== */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: var(--gap);
+    }
+
+    @media (min-width: 768px) {
+      .card-list { display: none; }
+    }
+
+    .result-card {
+      border: 2px solid var(--border-bright);
+      background: var(--bg-panel);
+      padding: 14px;
+      position: relative;
+    }
+
+    .result-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border: 1px solid var(--red);
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card-brand { font-family: var(--font-pixel); font-size: 8px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; }
+    .card-type { font-size: 8px; font-weight: 700; color: var(--fg-muted); text-transform: uppercase; }
+
+    .card-model { font-weight: 700; color: var(--white); font-size: 14px; line-height: 1.3; margin-bottom: 4px; }
+    .card-specs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 9px; color: var(--fg-muted); margin-bottom: 10px; }
+
+    .card-prices { display: flex; flex-direction: column; gap: 4px; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .price-label { font-size: 9px; font-weight: 700; color: var(--fg-muted); text-transform: uppercase; }
+    .price-value { font-family: var(--font-mono); font-weight: 700; }
+    .price-value.base { color: var(--fg-muted); font-size: 12px; text-decoration: line-through; }
+    .price-value.final { color: var(--gold); font-size: 16px; }
+
+    .card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .badge { display: inline-flex; align-items: center; padding: 4px 8px; border: 2px solid; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+    .badge.stock-ok { border-color: #16A34A; color: #16A34A; background: rgba(22,163,74,0.1); }
+    .badge.stock-low { border-color: #F59E0B; color: #F59E0B; background: rgba(245,158,11,0.1); }
+    .badge.stock-none { border-color: var(--red); color: var(--red); background: rgba(204,0,0,0.1); }
+    .badge.source-multibahia { border-color: var(--red); color: var(--red); }
+    .badge.source-sheets { border-color: var(--gold); color: var(--gold); }
+
+    /* ===== EMPTY STATE ===== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      border: 3px solid var(--border);
+      border-style: dashed;
+      background: var(--bg-panel);
+      margin-bottom: var(--gap);
+    }
+
+    .empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+    .empty-text { font-family: var(--font-pixel); font-size: 10px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 1px; max-width: 280px; line-height: 1.4; }
+
+    /* ===== LOADING ===== */
+    .loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; gap: 12px; }
+    .loading-bar { width: 180px; height: 6px; background: var(--border); border: 2px solid var(--border-bright); overflow: hidden; position: relative; }
+    .loading-bar::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, var(--red), var(--gold), var(--red)); animation: load 1.5s infinite; }
+    @keyframes load { to { left: 100%; } }
+    .loading-text { font-family: var(--font-pixel); font-size: 8px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ===== FOOTER PROPAGANDA ===== */
+    .footer-propaganda { margin-top: var(--gap); padding: 16px; border: 3px solid var(--red); background: var(--bg-panel); position: relative; }
+    .footer-propaganda::before { content: ''; position: absolute; inset: -3px; border: 1px solid var(--gold); pointer-events: none; }
+    .propaganda-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 480px) { .propaganda-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 768px) { .propaganda-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+
+    .propaganda-card { border: 2px solid var(--border-bright); padding: 12px; text-align: center; position: relative; }
+    .propaganda-card::before { content: ''; position: absolute; inset: -2px; border: 1px solid var(--red); pointer-events: none; }
+    .propaganda-slogan { font-family: var(--font-pixel); font-size: 8px; color: var(--red); text-transform: uppercase; letter-spacing: 0.5px; line-height: 1.3; margin-bottom: 6px; }
+    .propaganda-detail { font-size: 9px; color: var(--fg-muted); line-height: 1.4; }
+    .propaganda-detail strong { color: var(--gold); }
+
+    /* ===== TOAST ===== */
+    .toast { position: fixed; left: var(--pad); right: var(--pad); bottom: var(--pad); padding: 12px 16px; border: 3px solid var(--border-bright); background: var(--bg-panel); font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--fg); z-index: 1000; transform: translateY(100px); opacity: 0; transition: transform 0.3s, opacity 0.3s; text-align: center; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-left-color: #16A34A; border-left-width: 6px; }
+    .toast.error { border-left-color: var(--red); border-left-width: 6px; }
+    .toast.info { border-left-color: var(--gold); border-left-width: 6px; }
+
+    /* ===== VIEW TOGGLE (DESKTOP) ===== */
+    .view-toggle { display: none; }
+    @media (min-width: 768px) {
+      .view-toggle { display: flex; gap: 6px; margin-bottom: 12px; }
+      .view-btn { font-family: var(--font-mono); font-size: 9px; font-weight: 700; text-transform: uppercase; padding: 10px 14px; border: 2px solid var(--border); background: transparent; color: var(--fg-muted); cursor: pointer; min-height: 40px; }
+      .view-btn.active { background: var(--red); border-color: var(--red); color: var(--white); }
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      body::before, body::after { display: none; }
+      .search-panel, .stats-bar, .sort-controls, .footer-propaganda, .view-toggle, .btn-row { display: none; }
+      .table-wrapper { border: none; display: block !important; }
+      .card-list { display: none !important; }
+      th, td { border-color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-row">
+        <div class="logo-block">
+          <div class="star" aria-hidden="true"></div>
+          <div>
+            <h1 class="title-main">СРАВНЕНИЕ ЦЕН</h1>
+            <p class="title-sub">COMPARADOR DE PRECIOS · COMRADE PRICE COMPARE v1.0</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span><span class="dot live"></span> СИСТЕМА АКТИВНА<br><span class="meta-sub">SISTEMA ACTIVO</span></span>
+          <span>FECHA: <span id="current-date"></span></span>
+          <span>FILIAL: BAHIA BLANCA</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEARCH PANEL -->
+    <section class="search-panel" aria-label="Buscar repuestos">
+      <label class="search-label" for="search-input">ПОИСК ЗАПЧАСТЕЙ<br><span class="search-sub">BUSCAR REPUESTOS POR MODELO</span></label>
+      <div class="search-row">
+        <div class="input-group">
+          <span class="input-label">МОДЕЛЬ / КОД<br><span class="input-sub">MODELO / CODIGO</span></span>
+          <input type="text" id="search-input" placeholder="EJ: A54, IPHONE 13, G54, REDMI 12..." autocomplete="off" aria-label="Buscar modelo" autocapitalize="characters">
+        </div>
+        <div class="input-group">
+          <span class="input-label">МАРКА<br><span class="input-sub">MARCA</span></span>
+          <select id="brand-filter" aria-label="Filtrar por marca"><option value="">ТОДАС / TODAS</option></select>
+        </div>
+        <div class="input-group">
+          <span class="input-label">ТИП<br><span class="input-sub">TIPO</span></span>
+          <select id="type-filter" aria-label="Filtrar por tipo">
+            <option value="">ТОДОС / TODOS</option>
+            <option value="OLED">OLED</option>
+            <option value="INCELL">INCELL</option>
+            <option value="PREMIUM">PREMIUM</option>
+            <option value="CON MARCO">CON MARCO</option>
+            <option value="SERVICE PACK">SERVICE PACK</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="search-btn" aria-label="Buscar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <span class="btn-text">БУСКАР<span class="btn-sub">BUSCAR</span></span>
+          </button>
+          <button class="btn btn-secondary" id="clear-btn" aria-label="Limpiar"><span class="btn-text">ЛИМПИАР<span class="btn-sub">LIMPIAR</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-bar" role="region" aria-label="Estadísticas">
+      <div class="stat-card"><div class="stat-value" id="stat-total">0</div><div class="stat-label">РЕПУЕСТОС<br><span class="stat-sub">REPUESTOS EN BD</span></div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-matches">0</div><div class="stat-label">СОВПАДЕНИЯ<br><span class="stat-sub">COINCIDENCIAS</span></div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-stock">0</div><div class="stat-label">СТОК<br><span class="stat-sub">STOCK DISPONIBLE</span></div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-best">—</div><div class="stat-label">ЛУЧШАЯ ЦЕНА<br><span class="stat-sub">MEJOR PRECIO</span></div></div>
+    </div>
+
+    <!-- VIEW TOGGLE (DESKTOP) -->
+    <div class="view-toggle" role="tablist" aria-label="Vista de resultados">
+      <button class="view-btn active" role="tab" aria-selected="true" data-view="table"><span class="btn-text">ТАБЛИЦА<span class="btn-sub">TABLA</span></span></button>
+      <button class="view-btn" role="tab" aria-selected="false" data-view="cards"><span class="btn-text">КАРТОЧКИ<span class="btn-sub">TARJETAS</span></span></button>
+    </div>
+
+    <!-- RESULTS -->
+    <section aria-label="Resultados de busqueda">
+      <div class="results-header">
+        <h2 class="results-title">РЕЗУЛЬТАДОС<br><span class="results-sub">RESULTADOS</span></h2>
+        <span class="results-count" id="results-count">INGRESE UN TERMINO DE BUSQUEDA</span>
+        <div class="sort-controls">
+          <button class="sort-btn active" data-sort="relevance" aria-pressed="true"><span class="btn-text">РЕЛЕВАНЦИЯ<span class="btn-sub">RELEVANCIA</span></span></button>
+          <button class="sort-btn" data-sort="price-asc" aria-pressed="false"><span class="btn-text">ЦЕНА ↑<span class="btn-sub">PRECIO ↑</span></span></button>
+          <button class="sort-btn" data-sort="price-desc" aria-pressed="false"><span class="btn-text">ЦЕНА ↓<span class="btn-sub">PRECIO ↓</span></span></button>
+          <button class="sort-btn" data-sort="stock" aria-pressed="false"><span class="btn-text">СТОК<span class="btn-sub">STOCK</span></span></button>
+        </div>
+      </div>
+
+      <!-- DESKTOP TABLE -->
+      <div class="table-wrapper" role="region" aria-label="Tabla de resultados">
+        <table id="results-table" role="grid">
+          <thead>
+            <tr>
+              <th class="col-brand">МАРКА<br><span class="th-sub">MARCA</span></th>
+              <th class="col-model">МОДЕЛЬ<br><span class="th-sub">MODELO</span></th>
+              <th class="col-type">ТИП<br><span class="th-sub">TIPO</span></th>
+              <th class="col-base">ЦЕНА БАЗА<br><span class="th-sub">PRECIO BASE</span></th>
+              <th class="col-final">ЦЕНА ФИНАЛ<br><span class="th-sub">PRECIO FINAL</span></th>
+              <th class="col-stock">СТОК<br><span class="th-sub">STOCK</span></th>
+              <th class="col-source">ИСТОЧНИК<br><span class="th-sub">FUENTE</span></th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+
+      <!-- MOBILE CARD LIST -->
+      <div class="card-list" id="card-list" role="region" aria-label="Lista de resultados"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">🔍</div>
+        <p class="empty-text">SIN DATOS. INGRESE UN MODELO PARA BUSCAR EN EL INVENTARIO.</p>
+      </div>
+
+      <div class="loading" id="loading-state" hidden>
+        <div class="loading-bar" aria-hidden="true"></div>
+        <p class="loading-text">PROCESANDO DATOS COMRADE...</p>
+      </div>
+    </section>
+
+    <!-- FOOTER PROPAGANDA -->
+    <footer class="footer-propaganda" role="contentinfo">
+      <div class="propaganda-grid">
+        <div class="propaganda-card"><p class="propaganda-slogan">EL TRABAJO LIBERA</p><p class="propaganda-detail">PRECIOS ACTUALIZADOS DESDE <strong>MULTIBAHIA.COM</strong> Y GOOGLE SHEETS</p></div>
+        <div class="propaganda-card"><p class="propaganda-slogan">PLAN QUINQUENAL</p><p class="propaganda-detail">MULTIPLICADOR MODULO: <strong>2.5x</strong> | BATERIA: <strong>2.0x</strong> | PINES: <strong>$25K-$35K</strong></p></div>
+        <div class="propaganda-card"><p class="propaganda-slogan">BIT HOUSE COLECTIVO</p><p class="propaganda-detail">BELGRANO 3529 · INGENIERO WHITE · 291 527 5183 · @BIT.HOUSE.ST</p></div>
+        <div class="propaganda-card"><p class="propaganda-slogan">GARANTIA DEL ESTADO</p><p class="propaganda-detail">30 DIAS GARANTIA · RETIRO GRATIS · PAGO EFECTIVO/TRANSFERENCIA</p></div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script>
+    // ============ DATA & STATE ============
+    let allData = [];
+    let filteredData = [];
+    let currentSort = 'relevance';
+    let searchTerm = '';
+    let currentView = 'cards'; // 'cards' or 'table'
+
+    const BRAND_ALIASES = { 'SAMSUNG':'SAMSUNG','MOTOROLA':'MOTOROLA','MOTO':'MOTOROLA','IPHONE':'IPHONE','APPLE':'IPHONE','XIAOMI':'XIAOMI','REDMI':'XIAOMI','POCO':'XIAOMI','MI ':'XIAOMI','LG':'LG','HUAWEI':'HUAWEI','NOKIA':'NOKIA','ALCATEL':'ALCATEL','TCL':'TCL','ZTE':'ZTE','NUBIA':'ZTE','INFINIX':'INFINIX','TECNO':'TECNO','NOBLEX':'NOBLEX','OPPO':'OPPO','REALME':'REALME','TOUCH':'TOUCH' };
+    const TYPE_KEYWORDS = ['OLED','INCELL','PREMIUM','CON MARCO','SERVICE PACK','FLEX','UNIVERSAL','HD','FHD','SOFT','MECANICO','CAMBIO IC'];
+    const MULTIPLIERS = { modulo: 2.5, bateria: 2.0, pinMin: 25000, pinMax: 35000 };
+
+    // ============ UTILS ============
+    const parsePrice = s => { if(!s) return 0; return parseFloat(s.replace(/[^\d.,]/g,'').replace(/\./g,'').replace(',','.')) || 0; };
+    const formatPrice = n => new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',minimumFractionDigits:0,maximumFractionDigits:0}).format(n);
+    const detectBrand = m => { const u=m.toUpperCase(); for(const[a,b] of Object.entries(BRAND_ALIASES)) if(u.includes(a)) return b; return 'OTRO'; };
+    const detectType = m => { const u=m.toUpperCase(); for(const t of TYPE_KEYWORDS) if(u.includes(t)) return t; return 'ESTÁNDAR'; };
+    const detectStock = o => { if(!o) return 'OK'; const u=o.toUpperCase(); if(u.includes('SIN STOCK')) return 'NONE'; if(u.includes('POCO')||u.includes('BAJO')) return 'LOW'; return 'OK'; };
+    const calcFinal = (p,m) => { const u=m.toUpperCase(); if(u.includes('OLED')||u.includes('INCELL')||u.includes('FLEX')||u.includes('HD')||u.includes('SOFT')) return Math.round(p*MULTIPLIERS.modulo); if(u.includes('BATERIA')||u.includes('BATTERY')) return Math.round(p*MULTIPLIERS.bateria); if(u.includes('PIN')||u.includes('CONECTOR')||u.includes('FLEX')) return Math.round((MULTIPLIERS.pinMin+MULTIPLIERS.pinMax)/2); return Math.round(p*MULTIPLIERS.modulo); };
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const brandClass = b => `brand-${b.toLowerCase().replace(/\s+/g,'-')}`;
+    const stockClass = s => `stock-${s.toLowerCase()}`;
+    const stockLabel = s => ({OK:'DISPONIBLE',LOW:'POCO STOCK',NONE:'SIN STOCK'}[s]||'DESCONOCIDO');
+    const srcLabel = s => ({multibahia:'MULTIBAHIA',sheets:'SHEETS',cache:'CACHE'}[s]||'DESCONOCIDO');
+    const srcClass = s => `source-${s}`;
+
+    // ============ CSV PARSER ============
+    function parseCSV(t) {
+      const lines = t.trim().split('\n'); const d=[]; let cb='';
+      for(let i=0;i<lines.length;i++){
+        const line=lines[i].trim(); if(!line) continue;
+        const cols=line.split(',').map(c=>c.trim().replace(/^"|"$/g,''));
+        if(cols[0]==='MODELO'||!cols[0]||cols[0].startsWith('MARMES')||cols[0].startsWith('TOUCH')&&i<10) continue;
+        if(cols.length<=2&&cols[0]&&!cols[1]&&!parsePrice(cols[0])){ const b=cols[0].toUpperCase(); if(['SAMSUNG','MOTOROLA','IPHONE','LG','HUAWEI','NOKIA','XIAOMI','ALCATEL','TCL','ZTE','INFINIX','TECNO','NOBLEX','OPPO','REALME'].includes(b)) cb=b; continue; }
+        if(cols.length>=4){
+          const modelo=cols[0], color=cols[1], obs=cols[2], precio=parsePrice(cols[3]);
+          if(!modelo||!precio) continue;
+          const brand=detectBrand(modelo)||cb||'OTRO', tipo=detectType(modelo), stock=detectStock(obs), final=calcFinal(precio,modelo);
+          d.push({id:d.length,brand,modelo,color,observacion:obs,tipo,precioBase:precio,precioFinal:final,stock,source:'multibahia'});
+        }
+      }
+      return d;
+    }
+
+    // ============ RENDER ============
+    function renderAll() {
+      const tbody = document.getElementById('results-body');
+      const cardList = document.getElementById('card-list');
+      const empty = document.getElementById('empty-state');
+      const table = document.getElementById('results-table');
+
+      if(filteredData.length===0){
+        table.hidden=true; cardList.innerHTML=''; empty.hidden=false; return;
+      }
+      empty.hidden=true;
+
+      // Table (desktop)
+      tbody.innerHTML = filteredData.map(item=>`
+        <tr>
+          <td class="col-brand"><span class="brand-badge ${brandClass(item.brand)}">${esc(item.brand)}</span></td>
+          <td class="col-model"><div class="model-name">${esc(item.modelo)}</div>${item.color?`<div class="model-spec">${esc(item.color)}</div>`:''}${item.observacion?`<div class="model-spec">${esc(item.observacion)}</div>`:''}</td>
+          <td class="col-type"><span class="type-badge">${esc(item.tipo)}</span></td>
+          <td class="col-base price-col"><span class="price-base">${formatPrice(item.precioBase)}</span></td>
+          <td class="col-final price-col"><span class="price-final">${formatPrice(item.precioFinal)}</span></td>
+          <td class="col-stock"><span class="stock-badge ${stockClass(item.stock)}">${stockLabel(item.stock)}</span></td>
+          <td class="col-source"><span class="source-badge ${srcClass(item.source)}">${srcLabel(item.source)}</span></td>
+        </tr>
+      `).join('');
+
+      // Cards (mobile)
+      cardList.innerHTML = filteredData.map(item=>`
+        <article class="result-card">
+          <div class="card-header">
+            <div class="card-brand-row">
+              <span class="card-brand">${esc(item.brand)}</span>
+              <span class="card-type">${esc(item.tipo)}</span>
+            </div>
+          </div>
+          <div class="card-model">${esc(item.modelo)}</div>
+          <div class="card-specs">
+            ${item.color?`<span>${esc(item.color)}</span>`:''}
+            ${item.observacion?`<span>${esc(item.observacion)}</span>`:''}
+          </div>
+          <div class="card-prices">
+            <div class="price-row"><span class="price-label">BASE</span><span class="price-value base">${formatPrice(item.precioBase)}</span></div>
+            <div class="price-row"><span class="price-label">FINAL</span><span class="price-value final">${formatPrice(item.precioFinal)}</span></div>
+          </div>
+          <div class="card-badges">
+            <span class="badge ${stockClass(item.stock)}">${stockLabel(item.stock)}</span>
+            <span class="badge ${srcClass(item.source)}">${srcLabel(item.source)}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function updateStats(){
+      document.getElementById('stat-total').textContent=allData.length.toLocaleString('es-AR');
+      document.getElementById('stat-matches').textContent=filteredData.length.toLocaleString('es-AR');
+      document.getElementById('stat-stock').textContent=filteredData.filter(d=>d.stock==='OK').length.toLocaleString('es-AR');
+      const best=filteredData.reduce((m,d)=>d.precioFinal<m?d.precioFinal:m,Infinity);
+      document.getElementById('stat-best').textContent=best!==Infinity?formatPrice(best):'—';
+    }
+
+    function populateBrands(){
+      const brands=[...new Set(allData.map(d=>d.brand))].sort();
+      const sel=document.getElementById('brand-filter');
+      brands.forEach(b=>{const o=document.createElement('option');o.value=b;o.textContent=b;sel.appendChild(o);});
+    }
+
+    // ============ FILTERS & SORT ============
+    function applyFilters(){
+      const t=searchTerm.toLowerCase().trim();
+      const b=document.getElementById('brand-filter').value;
+      const ty=document.getElementById('type-filter').value;
+      filteredData=allData.filter(i=>(!t||i.modelo.toLowerCase().includes(t)||i.brand.toLowerCase().includes(t)||i.tipo.toLowerCase().includes(t)||i.color.toLowerCase().includes(t))&&(!b||i.brand===b)&&(!ty||i.tipo.includes(ty)));
+      applySort(); renderAll(); updateStats(); updateCount();
+    }
+
+    function applySort(){
+      const s=currentSort;
+      filteredData.sort((a,b)=>{
+        if(s==='price-asc') return a.precioFinal-b.precioFinal;
+        if(s==='price-desc') return b.precioFinal-a.precioFinal;
+        if(s==='stock') return ({OK:0,LOW:1,NONE:2}[a.stock])-({OK:0,LOW:1,NONE:2}[b.stock]);
+        if(t){ const ae=a.modelo.toLowerCase().startsWith(t)?0:1, be=b.modelo.toLowerCase().startsWith(t)?0:1; if(ae!==be) return ae-be; }
+        return a.brand.localeCompare(b.brand)||a.modelo.localeCompare(b.modelo);
+      });
+    }
+
+    function updateCount(){
+      const el=document.getElementById('results-count');
+      const hasFilter=t||document.getElementById('brand-filter').value||document.getElementById('type-filter').value;
+      el.textContent=hasFilter?`${filteredData.length} RESULTADO${filteredData.length!==1?'S':''} ENCONTRADO${filteredData.length!==1?'S':''}`:'INGRESE UN TERMINO DE BUSQUEDA';
+    }
+
+    // ============ TOAST ============
+    function toast(msg,type='info'){ const t=document.getElementById('toast'); t.textContent=msg; t.className=`toast ${type} show`; setTimeout(()=>t.classList.remove('show'),3000); }
+
+    // ============ VIEW TOGGLE ============
+    function setView(v){
+      currentView=v;
+      document.querySelectorAll('.view-btn').forEach(b=>{b.classList.toggle('active',b.dataset.view===v);b.setAttribute('aria-selected',b.dataset.view===v);});
+      document.getElementById('results-table').hidden=v==='cards';
+      document.getElementById('card-list').hidden=v==='table';
+    }
+
+    // ============ INIT ============
+    async function init(){
+      const today=new Date();
+      document.getElementById('current-date').textContent=today.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
+      document.getElementById('loading-state').hidden=false;
+      try{
+        const r=await fetch('/static/soviet-data.csv');
+        if(!r.ok) throw new Error('CSV 404');
+        allData=parseCSV(await r.text());
+      }catch(e){ console.warn(e); allData=getEmbedded(); }
+      document.getElementById('loading-state').hidden=true;
+      filteredData=[...allData];
+      populateBrands();
+      applyFilters();
+      toast(`SISTEMA CARGADO: ${allData.length} REPUESTOS`,'success');
+    }
+
+    function getEmbedded(){
+      const raw=`SAMSUNG J1 ACE,BLANCO,,"$19.900,00"
+SAMSUNG J2 CORE,NEGRO,,"$21.900,00"
+SAMSUNG J4 - J400 OLED,DOR - CEL,,"$35.900,00"
+SAMSUNG J4 CORE / J4 PLUS / J6 PLUS,,,"$19.900,00"
+SAMSUNG J5 PRIME,NEG Y BLAN,,"$20.900,00"
+SAMSUNG J6 INCELL,,,"$32.900,00"
+SAMSUNG J700,NEG-BLAN-DOR,,"$34.900,00"
+SAMSUNG J7 NEO,DOR,,"$35.900,00"
+SAMSUNG J710 2016 OLED,DOR,SIN STOCK,"$35.900,00"
+SAMSUNG J7 PRIME,NEG Y BLAN,,"$21.900,00"
+SAMSUNG J7 PRO INCELL,NEG Y DOR,,"$20.900,00"
+SAMSUNG J7 PRO OLED,NEG-BLUE,,"$36.900,00"
+SAMSUNG J8 INCELL,,,"$32.900,00"
+SAMSUNG A01 M ,,,"$21.900,00"
+SAMSUNG A01 CORE,,,"$21.900,00"
+SAMSUNG A01 CORE CON MARCO,,,"$25.900,00"
+SAMSUNG A02 A022,,,"$22.900,00"
+SAMSUNG A02 UNIV ,,,"$23.900,00"
+SAMSUNG A02 A127F,,,"$23.900,00"
+SAMSUNG A02s PREMIUM,,,"$23.900,00"
+SAMSUNG A02s CON MARCO,,,"$34.900,00"
+SAMSUNG A03 / A03s PREMIUM,,,"$23.900,00"
+SAMSUNG A03 CON MARCO,,,"$34.900,00"
+SAMSUNG A03S CON MARCO,,,"$34.900,00"
+SAMSUNG A03 CORE,,,"$23.900,00"
+SAMSUNG A03 CORE CON MARCO,,,"$32.900,00"
+SAMSUNG A04 PREMIUM,,,"$24.900,00"
+SAMSUNG A04 CON MARCO ,,,"$34.900,00"
+SAMSUNG A04 S PREMIUM,,,"$23.900,00"
+SAMSUNG A04 S CON MARCO,,,"$32.900,00"
+SAMSUNG A04 E PREMIUM,,,"$23.900,00"
+SAMSUNG A04 E CON MARCO,,,"$32.900,00"
+SAMSUNG A05 ACTUALIZADO,,,"$30.900,00"
+SAMSUNG A05 CON MARCO ,,,"$39.900,00"
+SAMSUNG A05s CON MARCO SERVICE PACK ,,,"$42.900,00"
+SAMSUNG A06 PREMIUM,,,"$33.900,00"
+SAMSUNG A06 CON MARCO,,,"$43.900,00"
+SAMSUNG A07 ,,,"$36.900,00"
+SAMSUNG A10 PREMIUM,,,"$22.900,00"
+SAMSUNG A10 CON MARCO,,,"$26.900,00"
+SAMSUNG A10S ,,,"$20.900,00"
+SAMSUNG A10S CON MARCO,,,"$26.900,00"
+SAMSUNG A10S CON MARCO SERVICE PACK,,SIN STOCK,"$29.900,00"
+SAMSUNG A11 ,,,"$23.900,00"
+SAMSUNG A11 CON MARCO,,,"$30.900,00"
+MOTO G04 / G04s PREMIUM,,,"$29.900,00"
+MOTO G04 / G04s CON MARCO,,,"$33.900,00"
+MOTO G05 / E15,,,"$41.900,00"
+MOTO G05 CON MARCO,,,"$51.900,00"
+MOTO G06 / G06 POWER,,,"$34.900,00"
+IPHONE 11 JK HD,,,"$52.900,00"
+IPHONE 11 FULL HD ,,,"$60.900,00"
+IPHONE 11 PRO FHD,,,"$71.900,00"
+IPHONE 11 PRO SOFT OLED,,SIN STOCK,"$91.900,00"
+IPHONE 11 PRO MAX,,,"$77.900,00"
+XIAOMI REDMI 12 / REDMI 13 / M6 PRO 5G,,,"$43.900,00"
+XIAOMI REDMI 12C,,,"$35.900,00"
+XIAOMI REDMI 13,,,"$41.900,00"
+XIAOMI REDMI 13C - POCO C65,,,"$36.900,00"
+XIAOMI REDMI 13C CON MARCO,,,"$43.900,00"`;
+      return parseCSV(raw);
+    }
+
+    // ============ EVENTS ============
+    document.getElementById('search-input').addEventListener('input',e=>{searchTerm=e.target.value;applyFilters();});
+    document.getElementById('brand-filter').addEventListener('change',applyFilters);
+    document.getElementById('type-filter').addEventListener('change',applyFilters);
+
+    document.getElementById('search-btn').addEventListener('click',()=>{document.getElementById('search-input').focus();toast(`BUSCAR: "${searchTerm||'SIN TERMINO'}"`,'info');});
+    document.getElementById('clear-btn').addEventListener('click',()=>{document.getElementById('search-input').value='';document.getElementById('brand-filter').value='';document.getElementById('type-filter').value='';searchTerm='';applyFilters();toast('FILTROS LIMPIADOS','success');});
+
+    document.querySelectorAll('.sort-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sort-btn').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});b.classList.add('active');b.setAttribute('aria-pressed','true');currentSort=b.dataset.sort;applySort();renderAll();toast(`ORDEN: ${b.textContent}`,'info');}));
+
+    document.querySelectorAll('.view-btn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+
+    document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();document.getElementById('search-input').focus();}if(e.key==='Escape')document.getElementById('search-input').blur();});
+
+    // Touch swipe to switch views on mobile
+    let touchX=0; document.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;},{passive:true});
+    document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX; if(Math.abs(dx)>60){if(dx>0&&currentView==='table')setView('cards');else if(dx<0&&currentView==='cards')setView('table');}},{passive:true});
+
+    init();
+  </script>
+</body>
+</html>

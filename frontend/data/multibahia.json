@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-13",
+  "items": [
+    { "model": "Samsung A21S", "part": "Módulo", "price": 45000, "stock": true },
+    { "model": "Samsung A54", "part": "Módulo", "price": 72000, "stock": true },
+    { "model": "Moto G9 Power", "part": "Batería", "price": 16500, "stock": true },
+    { "model": "iPhone 11", "part": "Placa de carga", "price": 35000, "stock": true },
+    { "model": "Samsung A21S", "part": "Placa de carga COPIA", "price": 13500, "stock": true, "copy": true },
+    { "model": "Samsung A12", "part": "Módulo", "price": 31000, "stock": true },
+    { "model": "Samsung A32", "part": "Módulo OLED", "price": 74000, "stock": true },
+    { "model": "Samsung A52", "part": "Módulo OLED", "price": 74000, "stock": true },
+    { "model": "Motorola G41", "part": "Módulo OLED", "price": 73000, "stock": true },
+    { "model": "Motorola G52", "part": "Módulo OLED", "price": 92000, "stock": false },
+    { "model": "Xiaomi Redmi Note 11", "part": "Módulo OLED", "price": 75000, "stock": true },
+    { "model": "Xiaomi Redmi Note 13", "part": "Módulo OLED", "price": 91000, "stock": true },
+    { "model": "iPhone 12", "part": "Módulo OLED", "price": 78000, "stock": true },
+    { "model": "iPhone 13", "part": "Módulo OLED", "price": 107000, "stock": true },
+    { "model": "Samsung A04", "part": "Módulo", "price": 23000, "stock": true },
+    { "model": "Samsung A04s", "part": "Módulo", "price": 23000, "stock": true },
+    { "model": "Samsung A13", "part": "Módulo", "price": 28000, "stock": true },
+    { "model": "Samsung A14", "part": "Módulo OLED", "price": 66000, "stock": true },
+    { "model": "Motorola G31", "part": "Módulo", "price": 39000, "stock": true },
+    { "model": "Motorola G51", "part": "Módulo", "price": 27000, "stock": true },
+    { "model": "Xiaomi Redmi 10", "part": "Módulo", "price": 41000, "stock": true },
+    { "model": "Xiaomi Redmi 12", "part": "Módulo", "price": 43000, "stock": true }
+  ]
+}

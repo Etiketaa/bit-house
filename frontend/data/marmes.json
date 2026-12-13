@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-13",
+  "items": [
+    { "model": "Samsung A21S", "part": "Módulo", "category": "Pantallas", "price": 42000, "stock": true, "observation": "" },
+    { "model": "Samsung A54", "part": "Módulo", "category": "Pantallas", "price": 68000, "stock": true, "observation": "" },
+    { "model": "Moto G9 Power", "part": "Batería", "category": "Baterías", "price": 18000, "stock": false, "observation": "" },
+    { "model": "iPhone 11", "part": "Placa de carga", "category": "Componentes", "price": 39000, "stock": true, "observation": "Verificar variante" },
+    { "model": "Samsung A21S", "part": "Placa de carga COPIA", "category": "Componentes", "price": 12000, "stock": true, "observation": "COPIA" },
+    { "model": "Samsung A12", "part": "Módulo", "category": "Pantallas", "price": 28000, "stock": true, "observation": "" },
+    { "model": "Samsung A32", "part": "Módulo OLED", "category": "Pantallas", "price": 67000, "stock": true, "observation": "" },
+    { "model": "Samsung A52", "part": "Módulo OLED", "category": "Pantallas", "price": 74000, "stock": true, "observation": "" },
+    { "model": "Motorola G41", "part": "Módulo OLED", "category": "Pantallas", "price": 70000, "stock": true, "observation": "" },
+    { "model": "Motorola G52", "part": "Módulo OLED", "category": "Pantallas", "price": 92000, "stock": false, "observation": "" },
+    { "model": "Xiaomi Redmi Note 11", "part": "Módulo OLED", "category": "Pantallas", "price": 69000, "stock": true, "observation": "" },
+    { "model": "Xiaomi Redmi Note 13", "part": "Módulo OLED", "category": "Pantallas", "price": 86000, "stock": true, "observation": "" },
+    { "model": "iPhone 12", "part": "Módulo OLED", "category": "Pantallas", "price": 78000, "stock": true, "observation": "" },
+    { "model": "iPhone 13", "part": "Módulo OLED", "category": "Pantallas", "price": 107000, "stock": true, "observation": "" },
+    { "model": "Samsung A04", "part": "Módulo", "category": "Pantallas", "price": 23000, "stock": true, "observation": "" },
+    { "model": "Samsung A04s", "part": "Módulo", "category": "Pantallas", "price": 23000, "stock": true, "observation": "" },
+    { "model": "Samsung A13", "part": "Módulo", "category": "Pantallas", "price": 26000, "stock": true, "observation": "" },
+    { "model": "Samsung A14", "part": "Módulo OLED", "category": "Pantallas", "price": 64000, "stock": true, "observation": "" },
+    { "model": "Motorola G31", "part": "Módulo", "category": "Pantallas", "price": 39000, "stock": true, "observation": "" },
+    { "model": "Motorola G51", "part": "Módulo", "category": "Pantallas", "price": 27000, "stock": true, "observation": "" },
+    { "model": "Xiaomi Redmi 10", "part": "Módulo", "category": "Pantallas", "price": 37000, "stock": true, "observation": "" },
+    { "model": "Xiaomi Redmi 12", "part": "Módulo", "category": "Pantallas", "price": 43000, "stock": true, "observation": "" }
+  ]
+}
