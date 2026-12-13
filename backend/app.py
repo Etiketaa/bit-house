@@ -75,11 +75,6 @@ def manifest() -> FileResponse:
     return FileResponse(RAIZ / "manifest.json", media_type="application/manifest+json")
 
 
-@app.get("/soviet")
-def soviet() -> FileResponse:
-    return FileResponse(DIR_FRONTEND / "soviet.html")
-
-
 @app.get("/calculadora")
 def calculadora() -> FileResponse:
     return FileResponse(DIR_FRONTEND / "public.html")

@@ -60,7 +60,6 @@ let quote = {
   time: '',
   notes: ''
 };
-let liveSearchTimer;
 let deferredPrompt;
 
 // ============ TOAST ============
@@ -202,92 +201,26 @@ function snapshotParts(m, b) {
   ];
 }
 
-async function loadLocalCatalog() {
+async function loadCatalog() {
+  $('#partsStatus').textContent = 'CARGANDO CATÁLOGO…';
   try {
     const [m, b] = await Promise.all([
       fetch('/data/marmes.json').then(r => r.json()).catch(() => ({ items: [] })),
       fetch('/data/multibahia.json').then(r => r.json()).catch(() => ({ items: [] }))
     ]);
     parts = snapshotParts(m, b);
-    $('#partsStatus').textContent = `${parts.length} productos disponibles · copia local`;
+    $('#partsStatus').textContent = `${parts.length} PRODUCTOS DISPONIBLES`;
     renderParts();
-  } catch (_) {
+  } catch (e) {
     parts = demoParts;
-    $('#partsStatus').textContent = 'Sin conexión · datos demo';
-    renderParts();
-  }
-}
-
-async function loadCatalog() {
-  $('#partsStatus').textContent = 'Cargando catálogo completo…';
-  try {
-    const r = await fetch('/api/actualizar-presupuestos', { method: 'POST' });
-    if (!r.ok) throw new Error('endpoint');
-    const data = await r.json();
-    if (!data.resultado?.items?.length) throw new Error('empty');
-    parts = data.resultado.items;
-    $('#partsStatus').textContent = `${parts.length} productos disponibles` + (data.updated ? ' · Marmes ' + data.updated : '');
-    renderParts();
-  } catch (e) {
-    try { await loadLocalCatalog(); }
-    catch (_) { parts = demoParts; $('#partsStatus').textContent = 'Sin conexión · datos demo'; renderParts(); }
-  }
-}
-
-async function liveSearch() {
-  const q = $('#partsSearch').value.trim();
-  if (q.length < 2) { renderParts(); return; }
-  $('#partsStatus').textContent = 'Buscando…';
-  try {
-    const r = await fetch('/api/precios-comparativos?q=' + encodeURIComponent(q));
-    const data = await r.json();
-    parts = data.items || [];
-    $('#partsStatus').textContent = (data.warnings?.[0] || 'Datos actualizados') + (data.updated ? ' · ' + data.updated : '');
-    renderParts();
-  } catch (e) {
-    $('#partsStatus').textContent = 'Sin conexión · filtrando copia local';
+    $('#partsStatus').textContent = 'SIN CONEXIÓN · DATOS DEMO';
     renderParts();
   }
 }
 
 function renderParts() {
-  const q = normalize($('#partsSearch').value);
-  const list = parts.filter(p => !q || normalize(p.model + ' ' + p.part).includes(q));
-  $('#partsList').innerHTML = list.length
-    ? list.map((p, i) => {
-        const choices = [p.stockM && p.marmes, p.stockB && p.multi].filter(Boolean);
-        const cost = Math.min(...choices);
-        return `<article class="part-card" role="listitem">
-          <div class="part-top">
-            <div>
-              <div class="part-name">${p.model} · ${p.part}</div>
-              <div class="part-sub">
-                Marmes: ${p.marmes ? money(p.marmes) : '—'} ${p.stockM ? '· stock' : '· sin stock'}<br>
-                Multibahia: ${p.multi ? money(p.multi) : '—'} ${p.stockB ? '· stock' : '· agotado'}
-              </div>
-            </div>
-            <div class="part-price">${choices.length ? money(tierPrice(cost)) : '—'}</div>
-          </div>
-          <div class="part-foot">
-            <span class="badge ${p.review || p.copy ? 'warn' : ''}">
-              ${p.copy ? '⚠ Placa COPIA' : p.review ? '⚠ ' + p.review : (choices.length ? 'Más barato con stock' : 'Sin stock')}
-            </span>
-            <button class="primary add-part" data-i="${i}" type="button">Agregar</button>
-          </div>
-        </article>`;
-      }).join('')
-    : '<div class="empty">No encontramos repuestos con esa búsqueda.</div>';
-
-  $$('.add-part').forEach(b => {
-    b.onclick = () => {
-      const p = list[b.dataset.i];
-      const choices = [p.stockM && p.marmes, p.stockB && p.multi].filter(Boolean);
-      const cost = Math.min(...choices);
-      addWork({ name: `${p.part} · ${p.model}`, price: tierPrice(cost), kind: 'part', partCost: cost });
-      toast('Repuesto agregado al presupuesto');
-      switchTab('presupuesto');
-    };
-  });
+  populateBrandFilter();
+  applyPartsFilters();
 }
 
 // ============ CSV PARSER ============
@@ -342,15 +275,15 @@ function renderSettings() {
     const el = $('#csv' + k[0].toUpperCase() + k.slice(1));
     if (el) el.value = settings.csv[k] || '';
   });
-  $('#settingsUpdated').textContent = settings.partsUpdated ? 'Última actualización: ' + settings.partsUpdated : '';
+  $('#settingsUpdated').textContent = settings.partsUpdated ? 'ÚLTIMA ACTUALIZACIÓN: ' + settings.partsUpdated : '';
 
   // Tramos
   $('#tiers').innerHTML = settings.tiers.map((t, i) => `
     <div class="tier-row">
-      <label>Hasta ${i === settings.tiers.length - 1 ? 'adelante' : money(t.max)}
-        <input data-tier="${i}" data-k="max" type="number" value="${t.max === Infinity ? '' : t.max}" placeholder="Sin límite">
+      <label>Hasta ${i === settings.tiers.length - 1 ? 'ADELANTE' : money(t.max)}
+        <input data-tier="${i}" data-k="max" type="number" value="${t.max === Infinity ? '' : t.max}" placeholder="SIN LÍMITE">
       </label>
-      <label><small>Multiplicador</small>
+      <label><small>MULTIPLICADOR</small>
         <input data-tier="${i}" data-k="mult" type="number" step="0.1" value="${t.mult}">
       </label>
       <span></span>
@@ -361,7 +294,7 @@ function renderSettings() {
   $('#laborList').innerHTML = settings.labor.map((l, i) => `
     <div class="labor-row">
       <label><input data-labor="${i}" data-k="name" value="${l.name}">
-        <span class="mini"><input data-labor="${i}" data-k="part" type="checkbox" ${l.part ? 'checked' : ''}> + repuesto</span>
+        <span class="mini"><input data-labor="${i}" data-k="part" type="checkbox" ${l.part ? 'checked' : ''}> + REPUESTO</span>
       </label>
       <label><input data-labor="${i}" data-k="price" type="number" value="${l.price}"></label>
       <button class="remove" data-labor-remove="${i}" type="button" aria-label="Eliminar trabajo">×</button>
@@ -378,6 +311,62 @@ function renderSettings() {
   $$('[data-labor-remove]').forEach(e => e.onclick = () => {
     settings.labor.splice(e.dataset.laborRemove, 1);
     renderSettings();
+  });
+}
+
+// ============ BRAND/TYPE FILTERS ============
+function populateBrandFilter() {
+  const brands = [...new Set(parts.map(p => p.model.split(' ')[0]).filter(Boolean))].sort();
+  const sel = $('#brand-filter');
+  sel.innerHTML = '<option value="">TODAS</option>' + brands.map(b => `<option value="${b}">${b}</option>`).join('');
+}
+
+function applyPartsFilters() {
+  const q = normalize($('#partsSearch').value);
+  const brand = $('#brand-filter').value;
+  const type = $('#type-filter').value;
+
+  const list = parts.filter(p => {
+    const matchQ = !q || normalize(p.model + ' ' + p.part).includes(q);
+    const matchBrand = !brand || p.model.startsWith(brand);
+    const matchType = !type || (p.part || '').toUpperCase().includes(type.toUpperCase());
+    return matchQ && matchBrand && matchType;
+  });
+
+  $('#partsList').innerHTML = list.length
+    ? list.map((p, i) => {
+        const choices = [p.stockM && p.marmes, p.stockB && p.multi].filter(Boolean);
+        const cost = Math.min(...choices);
+        return `<article class="part-card" role="listitem">
+          <div class="part-top">
+            <div>
+              <div class="part-name">${p.model} · ${p.part}</div>
+              <div class="part-sub">
+                Marmes: ${p.marmes ? money(p.marmes) : '—'} ${p.stockM ? '· STOCK' : '· SIN STOCK'}<br>
+                Multibahia: ${p.multi ? money(p.multi) : '—'} ${p.stockB ? '· STOCK' : '· AGOTADO'}
+              </div>
+            </div>
+            <div class="part-price">${choices.length ? money(tierPrice(cost)) : '—'}</div>
+          </div>
+          <div class="part-foot">
+            <span class="badge ${p.review || p.copy ? 'warn' : ''}">
+              ${p.copy ? '⚠ PLACA COPIA' : p.review ? '⚠ ' + p.review : (choices.length ? 'MÁS BARATO CON STOCK' : 'SIN STOCK')}
+            </span>
+            <button class="primary add-part" data-i="${i}" type="button">AGREGAR</button>
+          </div>
+        </article>`;
+      }).join('')
+    : '<div class="empty">NO ENCONTRAMOS REPUESTOS CON ESA BÚSQUEDA.</div>';
+
+  $$('.add-part').forEach(b => {
+    b.onclick = () => {
+      const p = list[b.dataset.i];
+      const choices = [p.stockM && p.marmes, p.stockB && p.multi].filter(Boolean);
+      const cost = Math.min(...choices);
+      addWork({ name: `${p.part} · ${p.model}`, price: tierPrice(cost), kind: 'part', partCost: cost });
+      toast('REPUESTO AGREGADO AL PRESUPUESTO');
+      switchTab('presupuesto');
+    };
   });
 }
 
@@ -482,9 +471,15 @@ function switchTab(t) {
     e.classList.toggle('active', active);
     e.setAttribute('aria-selected', active);
   });
+  const searchPanel = $('#searchPanel');
+  if (t === 'repuestos') {
+    searchPanel.hidden = false;
+    renderParts();
+  } else {
+    searchPanel.hidden = true;
+  }
   if (t === 'historial') renderHistory();
   if (t === 'ajustes') renderSettings();
-  if (t === 'repuestos') renderParts();
   scrollTo(0, 0);
 }
 
@@ -510,9 +505,21 @@ async function init() {
   addWork({ name: '', price: 0 });
   renderPreview();
 
+  // Search panel events
+  $('#partsSearch').oninput = () => { clearTimeout(liveSearchTimer); liveSearchTimer = setTimeout(applyPartsFilters, 300); };
+  $('#brand-filter').onchange = applyPartsFilters;
+  $('#type-filter').onchange = applyPartsFilters;
+  $('#clearFilters').onclick = () => {
+    $('#partsSearch').value = '';
+    $('#brand-filter').value = '';
+    $('#type-filter').value = '';
+    applyPartsFilters();
+    toast('FILTROS LIMPIADOS');
+  };
+
   // Events
   $('#addWork').onclick = () => addWork();
-  $('#previewBtn').onclick = () => { renderPreview(); toast('Vista previa actualizada'); };
+  $('#previewBtn').onclick = () => { renderPreview(); toast('VISTA PREVIA ACTUALIZADA'); };
   $('#saveBtn').onclick = saveQuote;
   $('#newQuote').onclick = () => {
     quote = { ...quote, number: 'BH-' + String(Date.now()).slice(-4), date: new Date().toLocaleDateString('es-AR') };
@@ -520,7 +527,6 @@ async function init() {
     fillQuote();
   };
   $('#refreshParts').onclick = () => loadCatalog();
-  $('#partsSearch').oninput = () => { clearTimeout(liveSearchTimer); liveSearchTimer = setTimeout(liveSearch, 450); };
   $('#previewBtn').ondblclick = () => downloadPNG();
 
   $('#installBtn').onclick = () => deferredPrompt?.prompt();
@@ -531,11 +537,11 @@ async function init() {
     settings.csv.multibahia = $('#csvMultibahia').value;
     localStorage.setItem('bh-settings', JSON.stringify(settings));
     fetchPartsFromCSV();
-    toast('Ajustes guardados');
+    toast('AJUSTES GUARDADOS');
   };
 
   $('#addLabor').onclick = () => {
-    settings.labor.push({ id: Date.now(), name: 'Nuevo trabajo', price: 0, part: false });
+    settings.labor.push({ id: Date.now(), name: 'NUEVO TRABAJO', price: 0, part: false });
     renderSettings();
   };
 

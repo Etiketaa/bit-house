@@ -3,174 +3,210 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1B4F8A">
+  <meta name="theme-color" content="#0A0A0A">
   <meta name="description" content="Bit House · Generador de presupuestos y catálogo de repuestos">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="/assets/logo-emblema.png">
   <link rel="stylesheet" href="/static/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <title>Bit House · Taller</title>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <img src="/assets/logo-emblema.png" alt="" width="38" height="38">
-      <div>
-        <strong>Bit House</strong>
-        <span>Servicio técnico · Bahía Blanca</span>
-      </div>
-    </div>
-    <button id="installBtn" class="icon-btn" hidden title="Instalar app" aria-label="Instalar aplicación">＋</button>
-  </header>
-
-  <main>
-    <!-- TAB 1: PRESUPUESTO -->
-    <section id="tab-presupuesto" class="tab-panel active" role="tabpanel" aria-labelledby="tab-presupuesto-label">
-      <div class="page-head">
-        <div>
-          <p class="eyebrow">TALLER</p>
-          <h1>Nuevo presupuesto</h1>
-          <p class="muted" id="quoteHint">Listo para pasarle el precio al cliente.</p>
-        </div>
-        <button id="newQuote" class="secondary" type="button">Limpiar</button>
-      </div>
-
-      <div class="stats">
-        <div><span>Presupuesto</span><b id="quoteNumber">BH-0001</b></div>
-        <div><span>Total</span><b id="totalPill">$0</b></div>
-      </div>
-
-      <form id="quoteForm" class="stack" novalidate>
-        <!-- 01 CLIENTE -->
-        <div class="card">
-          <div class="section-title"><span class="step">01</span><h2>Cliente</h2></div>
-          <div class="grid2">
-            <label>Nombre y apellido<input id="clientName" placeholder="Ej. Martina López" autocomplete="name"></label>
-            <label>Teléfono<input id="clientPhone" inputmode="tel" placeholder="291 555 1234" autocomplete="tel"></label>
+  <div class="app">
+    <!-- HEADER SOVIET -->
+    <header class="header">
+      <div class="header-row">
+        <div class="logo-block">
+          <div class="star" aria-hidden="true"></div>
+          <div>
+            <h1 class="title-main">BIT HOUSE</h1>
+            <p class="title-sub">SERVICIO TÉCNICO ESPECIALIZADO</p>
           </div>
-          <label>Dirección<input id="clientAddress" placeholder="Belgrano 3529, Ingeniero White" autocomplete="street-address"></label>
         </div>
-
-        <!-- 02 EQUIPO -->
-        <div class="card">
-          <div class="section-title"><span class="step">02</span><h2>Equipo</h2></div>
-          <label>Marca y modelo<input id="device" placeholder="Samsung Galaxy A54" autocomplete="off"></label>
-          <label>Falla reportada<textarea id="failure" rows="2" placeholder="No enciende, la pantalla no responde..."></textarea></label>
+        <div class="header-meta">
+          <span><span class="dot live"></span> SISTEMA ACTIVO<br><span class="meta-sub">BAHÍA BLANCA</span></span>
+          <span>TEL: 291 527 5183</span>
+          <span>@BIT.HOUSE.ST</span>
         </div>
+      </div>
+    </header>
 
-        <!-- 03 TRABAJOS -->
-        <div class="card">
-          <div class="section-title"><span class="step">03</span><h2>Trabajos</h2><button type="button" id="addWork" class="link-btn">＋ Agregar</button></div>
-          <div id="workList" class="work-list"></div>
+    <!-- SEARCH PANEL (visible en tab repuestos) -->
+    <section class="search-panel" id="searchPanel" aria-label="Buscar repuestos" hidden>
+      <label class="search-label" for="partsSearch">ПОИСК ЗАПЧАСТЕЙ<br><span class="search-sub">BUSCAR REPUESTOS</span></label>
+      <div class="search-row">
+        <div class="input-group">
+          <span class="input-label">МОДЕЛЬ / CÓDIGO<br><span class="input-sub">MODELO</span></span>
+          <input type="text" id="partsSearch" placeholder="EJ: A54, IPHONE 13, G54, REDMI 12..." autocomplete="off" aria-label="Buscar modelo" autocapitalize="characters">
         </div>
+        <div class="input-group">
+          <span class="input-label">МАРКА<br><span class="input-sub">MARCA</span></span>
+          <select id="brand-filter" aria-label="Filtrar por marca"><option value="">TODAS</option></select>
+        </div>
+        <div class="input-group">
+          <span class="input-label">ТИПО<br><span class="input-sub">TIPO</span></span>
+          <select id="type-filter" aria-label="Filtrar por tipo">
+            <option value="">TODOS</option>
+            <option value="OLED">OLED</option>
+            <option value="INCELL">INCELL</option>
+            <option value="PREMIUM">PREMIUM</option>
+            <option value="CON MARCO">CON MARCO</option>
+            <option value="SERVICE PACK">SERVICE PACK</option>
+          </select>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="refreshParts" aria-label="Actualizar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"></path>
+            </svg>
+            ACTUALIZAR
+          </button>
+          <button class="btn btn-secondary" id="clearFilters" aria-label="Limpiar filtros">LIMPIAR</button>
+        </div>
+      </div>
+    </section>
 
-        <!-- 04 CONDICIONES -->
-        <div class="card">
-          <div class="section-title"><span class="step">04</span><h2>Condiciones</h2></div>
-          <div class="grid2">
-            <label>Garantía (días)<input id="warranty" type="number" value="30" min="0" max="365"></label>
-            <label>Tiempo estimado (hs)<input id="time" type="number" placeholder="24" min="0" max="999"></label>
+    <main>
+      <!-- TAB 1: PRESUPUESTO -->
+      <section id="tab-presupuesto" class="tab-panel active" role="tabpanel" aria-labelledby="tab-presupuesto-label">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">TALLER</p>
+            <h1>NUEVO PRESUPUESTO</h1>
+            <p class="muted" id="quoteHint">LISTO PARA PASARLE EL PRECIO AL CLIENTE.</p>
           </div>
-          <label>Observaciones<textarea id="notes" rows="2" placeholder="Condiciones, formas de pago, notas para el cliente..."></textarea></label>
+          <button id="newQuote" class="secondary" type="button">LIMPIAR</button>
         </div>
 
-        <div class="actions">
-          <button type="button" id="previewBtn" class="primary">Previsualizar PNG</button>
-          <button type="button" id="saveBtn" class="secondary">Guardar presupuesto</button>
+        <div class="stats">
+          <div><span>PRESUPUESTO</span><b id="quoteNumber">BH-0001</b></div>
+          <div><span>TOTAL</span><b id="totalPill">$0</b></div>
         </div>
-      </form>
 
-      <!-- VISTA PREVIA EN VIVO -->
-      <div class="card preview-card">
-        <div class="section-title"><h2>Vista previa</h2><span class="live">EN VIVO</span></div>
-        <div id="preview" class="preview-area"></div>
-      </div>
-    </section>
+        <form id="quoteForm" class="stack" novalidate>
+          <!-- 01 CLIENTE -->
+          <div class="card">
+            <div class="section-title"><span class="step">01</span><h2>CLIENTE</h2></div>
+            <div class="grid2">
+              <label>Nombre y apellido<input id="clientName" placeholder="Ej. Martina López" autocomplete="name"></label>
+              <label>Teléfono<input id="clientPhone" inputmode="tel" placeholder="291 555 1234" autocomplete="tel"></label>
+            </div>
+            <label>Dirección<input id="clientAddress" placeholder="Bberutti 1958, Villa Rosario" autocomplete="street-address"></label>
+          </div>
 
-    <!-- TAB 2: REPUESTOS -->
-    <section id="tab-repuestos" class="tab-panel" role="tabpanel" aria-labelledby="tab-repuestos-label">
-      <div class="page-head">
-        <div>
-          <p class="eyebrow">CATÁLOGO</p>
-          <h1>Repuestos</h1>
-          <p class="muted" id="partsStatus">Cargando catálogo…</p>
+          <!-- 02 EQUIPO -->
+          <div class="card">
+            <div class="section-title"><span class="step">02</span><h2>EQUIPO</h2></div>
+            <label>Marca y modelo<input id="device" placeholder="Samsung Galaxy A54" autocomplete="off"></label>
+            <label>Falla reportada<textarea id="failure" rows="2" placeholder="No enciende, la pantalla no responde..."></textarea></label>
+          </div>
+
+          <!-- 03 TRABAJOS -->
+          <div class="card">
+            <div class="section-title"><span class="step">03</span><h2>TRABAJOS</h2><button type="button" id="addWork" class="link-btn">＋ AGREGAR</button></div>
+            <div id="workList" class="work-list"></div>
+          </div>
+
+          <!-- 04 CONDICIONES -->
+          <div class="card">
+            <div class="section-title"><span class="step">04</span><h2>CONDICIONES</h2></div>
+            <div class="grid2">
+              <label>Garantía (días)<input id="warranty" type="number" value="30" min="0" max="365"></label>
+              <label>Tiempo estimado (hs)<input id="time" type="number" placeholder="24" min="0" max="999"></label>
+            </div>
+            <label>Observaciones<textarea id="notes" rows="2" placeholder="Condiciones, formas de pago, notas para el cliente..."></textarea></label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="previewBtn" class="primary">PREVISUALIZAR PNG</button>
+            <button type="button" id="saveBtn" class="secondary">GUARDAR PRESUPUESTO</button>
+          </div>
+        </form>
+
+        <!-- VISTA PREVIA COMPACTA -->
+        <div class="card preview-card">
+          <div class="section-title"><h2>VISTA PREVIA</h2><span class="live">EN VIVO</span></div>
+          <div id="preview" class="preview-area"></div>
         </div>
-        <button id="refreshParts" class="secondary" type="button">Actualizar</button>
-      </div>
+      </section>
 
-      <div class="search-box">
-        <span class="search-icon">⌕</span>
-        <input id="partsSearch" placeholder="Modelo o repuesto (ej. A21 S módulo)" autocomplete="off" aria-label="Buscar repuestos">
-      </div>
-
-      <div id="partsList" class="parts-list" role="list" aria-label="Lista de repuestos"></div>
-    </section>
-
-    <!-- TAB 3: HISTORIAL -->
-    <section id="tab-historial" class="tab-panel" role="tabpanel" aria-labelledby="tab-historial-label">
-      <div class="page-head">
-        <div>
-          <p class="eyebrow">ARCHIVO</p>
-          <h1>Historial</h1>
-          <p class="muted">Tus presupuestos guardados en este dispositivo.</p>
+      <!-- TAB 2: REPUESTOS -->
+      <section id="tab-repuestos" class="tab-panel" role="tabpanel" aria-labelledby="tab-repuestos-label">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">CATÁLOGO</p>
+            <h1>REPUESTOS</h1>
+            <p class="muted" id="partsStatus">CARGANDO CATÁLOGO…</p>
+          </div>
         </div>
-      </div>
-      <div id="historyList" class="history-list" role="list" aria-label="Historial de presupuestos"></div>
-    </section>
+        <div id="partsList" class="parts-list" role="list" aria-label="Lista de repuestos"></div>
+      </section>
 
-    <!-- TAB 4: AJUSTES -->
-    <section id="tab-ajustes" class="tab-panel" role="tabpanel" aria-labelledby="tab-ajustes-label">
-      <div class="page-head">
-        <div>
-          <p class="eyebrow">CONFIGURACIÓN</p>
-          <h1>Ajustes</h1>
-          <p class="muted">Todo queda guardado en tu dispositivo.</p>
+      <!-- TAB 3: HISTORIAL -->
+      <section id="tab-historial" class="tab-panel" role="tabpanel" aria-labelledby="tab-historial-label">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">ARCHIVO</p>
+            <h1>HISTORIAL</h1>
+            <p class="muted">TUS PRESUPUESTOS GUARDADOS EN ESTE DISPOSITIVO.</p>
+          </div>
         </div>
-      </div>
+        <div id="historyList" class="history-list" role="list" aria-label="Historial de presupuestos"></div>
+      </section>
 
-      <!-- FUENTES DE REPUESTOS -->
-      <div class="card">
-        <div class="section-title"><h2>Fuentes de repuestos (CSV públicos)</h2></div>
-        <label>CSV Comparativa<input id="csvComparativa" placeholder="https://docs.google.com/.../pub?output=csv" type="url"></label>
-        <label>CSV Marmes<input id="csvMarmes" placeholder="https://docs.google.com/.../pub?output=csv" type="url"></label>
-        <label>CSV Multibahia<input id="csvMultibahia" placeholder="https://docs.google.com/.../pub?output=csv" type="url"></label>
-        <button id="saveSettings" class="primary wide" type="button">Guardar y actualizar listas</button>
-        <p class="hint" id="settingsUpdated"></p>
-      </div>
-
-      <!-- TRAMOS DE PRECIO -->
-      <div class="card">
-        <div class="section-title"><h2>Tramos de precio (costo × multiplicador)</h2></div>
-        <div id="tiers" class="tiers-list"></div>
-        <p class="hint">Costo de repuesto × multiplicador. Redondeo a la centena.</p>
-      </div>
-
-      <!-- TRABAJOS DE MANO DE OBRA -->
-      <div class="card">
-        <div class="section-title"><h2>Trabajos de mano de obra</h2><button id="addLabor" class="link-btn" type="button">＋ Agregar</button></div>
-        <div id="laborList" class="labor-list"></div>
-      </div>
-
-      <!-- BACKUP -->
-      <div class="card backup">
-        <div class="section-title"><h2>Backup</h2></div>
-        <p class="muted">Llevate ajustes e historial a otro dispositivo o guardalos en Drive.</p>
-        <div class="grid2">
-          <button id="exportBtn" class="secondary" type="button">Exportar JSON</button>
-          <label class="file-btn">Importar JSON<input id="importBtn" type="file" accept="application/json" hidden></label>
+      <!-- TAB 4: AJUSTES -->
+      <section id="tab-ajustes" class="tab-panel" role="tabpanel" aria-labelledby="tab-ajustes-label">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">CONFIGURACIÓN</p>
+            <h1>AJUSTES</h1>
+            <p class="muted">TODO QUEDA GUARDADO EN TU DISPOSITIVO.</p>
+          </div>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <!-- BOTTOM NAV -->
-  <nav class="bottom-nav" role="tablist" aria-label="Navegación principal">
-    <button class="nav-item active" role="tab" id="tab-presupuesto-label" data-tab="presupuesto" aria-selected="true" aria-controls="tab-presupuesto"><span>＋</span><small>Presupuesto</small></button>
-    <button class="nav-item" role="tab" id="tab-repuestos-label" data-tab="repuestos" aria-selected="false" aria-controls="tab-repuestos"><span>⌕</span><small>Repuestos</small></button>
-    <button class="nav-item" role="tab" id="tab-historial-label" data-tab="historial" aria-selected="false" aria-controls="tab-historial"><span>◷</span><small>Historial</small></button>
-    <button class="nav-item" role="tab" id="tab-ajustes-label" data-tab="ajustes" aria-selected="false" aria-controls="tab-ajustes"><span>⚙</span><small>Ajustes</small></button>
-  </nav>
+        <div class="card">
+          <div class="section-title"><h2>FUENTES DE REPUESTOS (CSV PÚBLICOS)</h2></div>
+          <label>CSV Comparativa<input id="csvComparativa" placeholder="https://docs.google.com/.../pub?output=csv" type="url"></label>
+          <label>CSV Marmes<input id="csvMarmes" placeholder="https://docs.google.com/.../pub?output=csv" type="url"></label>
+          <label>CSV Multibahia<input id="csvMultibahia" placeholder="https://docs.google.com/.../pub?output=csv" type="url"></label>
+          <button id="saveSettings" class="primary wide" type="button">GUARDAR Y ACTUALIZAR LISTAS</button>
+          <p class="hint" id="settingsUpdated"></p>
+        </div>
 
-  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+        <div class="card">
+          <div class="section-title"><h2>TRAMOS DE PRECIO (COSTO × MULTIPLICADOR)</h2></div>
+          <div id="tiers" class="tiers-list"></div>
+          <p class="hint">COSTO DE REPUESTO × MULTIPLICADOR. REDONDEO A LA CENTENA.</p>
+        </div>
+
+        <div class="card">
+          <div class="section-title"><h2>TRABAJOS DE MANO DE OBRA</h2><button id="addLabor" class="link-btn" type="button">＋ AGREGAR</button></div>
+          <div id="laborList" class="labor-list"></div>
+        </div>
+
+        <div class="card backup">
+          <div class="section-title"><h2>BACKUP</h2></div>
+          <p class="muted">LLEVATE AJUSTES E HISTORIAL A OTRO DISPOSITIVO O GUARDALOS EN DRIVE.</p>
+          <div class="grid2">
+            <button id="exportBtn" class="secondary" type="button">EXPORTAR JSON</button>
+            <label class="file-btn">IMPORTAR JSON<input id="importBtn" type="file" accept="application/json" hidden></label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAV SOVIET -->
+    <nav class="bottom-nav" role="tablist" aria-label="Navegación principal">
+      <button class="nav-item active" role="tab" id="tab-presupuesto-label" data-tab="presupuesto" aria-selected="true" aria-controls="tab-presupuesto"><span>＋</span><small>PRESUPUESTO</small></button>
+      <button class="nav-item" role="tab" id="tab-repuestos-label" data-tab="repuestos" aria-selected="false" aria-controls="tab-repuestos"><span>⌕</span><small>REPUESTOS</small></button>
+      <button class="nav-item" role="tab" id="tab-historial-label" data-tab="historial" aria-selected="false" aria-controls="tab-historial"><span>◷</span><small>HISTORIAL</small></button>
+      <button class="nav-item" role="tab" id="tab-ajustes-label" data-tab="ajustes" aria-selected="false" aria-controls="tab-ajustes"><span>⚙</span><small>AJUSTES</small></button>
+    </nav>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+  </div>
 
   <script src="/static/app.js"></script>
   <script>
