@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B4F8A">
+  <meta name="description" content="Bit House · Calculadora de reparaciones · Precio estimado al instante">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/assets/logo-emblema.png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <title>Calculadora de Reparaciones · Bit House</title>
+  <style>
+    /* Overrides for public calculator - cleaner, no tabs, no bottom nav */
+    body { padding-bottom: 0; }
+    .topbar { position: relative; }
+    .icon-btn { display: none; }
+    main { padding-bottom: 40px; }
+    .bottom-nav { display: none; }
+    .tab-panel { display: block; padding: 24px 16px 40px; animation: none; }
+    .page-head { margin-bottom: 24px; text-align: center; }
+    .page-head .eyebrow { justify-content: center; }
+    .page-head h1 { font-size: 28px; }
+    .calculator-card { max-width: 480px; margin: 0 auto; }
+    .result-card {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: #fff; border: none; border-radius: var(--radius);
+      padding: 24px; text-align: center; margin-top: 16px;
+      box-shadow: var(--shadow-strong);
+    }
+    .result-price { font-family: var(--font-mono); font-size: 48px; font-weight: 800; margin: 8px 0; }
+    .result-label { font-size: 13px; opacity: 0.9; margin-bottom: 4px; }
+    .result-disclaimer { font-size: 11px; opacity: 0.7; margin-top: 12px; }
+    .steps { display: flex; gap: 8px; justify-content: center; margin: 16px 0 24px; flex-wrap: wrap; }
+    .step-badge {
+      background: var(--blue-light); color: var(--blue); padding: 6px 14px; border-radius: var(--radius-pill);
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    }
+    .step-badge.active { background: var(--blue); color: #fff; }
+    .hidden { display: none !important; }
+    .trust-bar {
+      max-width: 480px; margin: 32px auto 0; padding: 16px; text-align: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .trust-bar p { margin: 0; font-size: 13px; color: var(--muted); }
+    .trust-bar strong { color: var(--ink); }
+    @media (min-width: 768px) {
+      .page-head h1 { font-size: 36px; }
+      .result-price { font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/logo-emblema.png" alt="" width="38" height="38">
+      <div>
+        <strong>Bit House</strong>
+        <span>Servicio técnico · Bahía Blanca</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tab-panel" aria-labelledby="calc-title">
+      <div class="page-head">
+        <p class="eyebrow">CALCULADORA PÚBLICA</p>
+        <h1 id="calc-title">¿Cuánto sale reparar tu celu?</h1>
+        <p class="muted">Seleccioná tu modelo y el repuesto. Precio estimado al instante.</p>
+      </div>
+
+      <div class="calculator-card">
+        <!-- PASO 1: MARCA -->
+        <div class="card step-panel" id="step-brand" data-step="1">
+          <div class="section-title"><span class="step">01</span><h2>Marca</h2></div>
+          <div class="brand-grid" id="brandGrid" role="listbox" aria-label="Seleccionar marca"></div>
+        </div>
+
+        <!-- PASO 2: MODELO -->
+        <div class="card step-panel hidden" id="step-model" data-step="2">
+          <div class="section-title"><span class="step">02</span><h2>Modelo</h2></div>
+          <div class="search-box"><span class="search-icon">⌕</span><input id="modelSearch" placeholder="Buscar modelo (ej. A54, G41, iPhone 12)..." autocomplete="off" aria-label="Buscar modelo"></div>
+          <div class="model-grid" id="modelGrid" role="listbox" aria-label="Seleccionar modelo"></div>
+        </div>
+
+        <!-- PASO 3: REPUESTO -->
+        <div class="card step-panel hidden" id="step-part" data-step="3">
+          <div class="section-title"><span class="step">03</span><h2>Repuesto</h2></div>
+          <div class="part-options" id="partOptions" role="listbox" aria-label="Seleccionar repuesto"></div>
+        </div>
+
+        <!-- RESULTADO -->
+        <div class="result-card hidden" id="resultCard" role="status" aria-live="polite">
+          <p class="result-label">Precio estimado con mano de obra e IVA</p>
+          <div class="result-price" id="resultPrice">$0</div>
+          <p class="result-disclaimer">
+            * Precio referencial. El valor final se confirma tras diagnóstico presencial.<br>
+            Garantía 30 días · Retiro y devolución gratis
+          </p>
+        </div>
+
+        <div class="steps" id="stepIndicator" aria-label="Pasos">
+          <span class="step-badge active" data-step="1">1. Marca</span>
+          <span class="step-badge" data-step="2">2. Modelo</span>
+          <span class="step-badge" data-step="3">3. Repuesto</span>
+        </div>
+      </div>
+
+      <div class="trust-bar">
+        <p><strong>Bit House</strong> · Belgrano 3529, Ingeniero White · 291 527 5183 · @bithouse.st</p>
+        <p>Lunes a viernes 9 a 18 · Presupuesto sin cargo</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+  <script>
+    // ============ PUBLIC CALCULATOR LOGIC ============
+    const $ = s => document.querySelector(s);
+    const $$ = s => [...document.querySelectorAll(s)];
+    const money = n => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(Number(n) || 0);
+    const normalize = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+
+    let state = { brand: '', model: '', part: '' };
+    let allParts = [];
+    let tiers = [];
+
+    function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('show'); setTimeout(() => e.classList.remove('show'), 2000); }
+
+    function setStep(n) {
+      $$('.step-panel').forEach(p => p.classList.add('hidden'));
+      $('#step-' + ['brand','model','part'][n-1]).classList.remove('hidden');
+      $$('.step-badge').forEach((b,i) => b.classList.toggle('active', i === n-1));
+    }
+
+    function tierPrice(cost) {
+      const t = tiers.find(x => cost <= Number(x.max));
+      return Math.ceil(cost * (t?.mult || 2) / 100) * 100;
+    }
+
+    async function loadData() {
+      try {
+        const [partsRes, settingsRes] = await Promise.all([
+          fetch('/data/marmes.json').then(r => r.json()),
+          fetch('/api/datos-empresa').then(r => r.json()).catch(() => ({}))
+        ]);
+        // Combinar marmes + multibahia
+        const [marmes, multibahia] = await Promise.all([
+          fetch('/data/marmes.json').then(r => r.json()),
+          fetch('/data/multibahia.json').then(r => r.json())
+        ]);
+        allParts = [...marmes.items, ...multibahia.items];
+
+        // Cargar tramos desde localStorage (fallback a defaults)
+        try {
+          const stored = JSON.parse(localStorage.getItem('bh-settings') || 'null');
+          tiers = stored?.tiers || [
+            { max: 37999, mult: 2.7 },
+            { max: 49000, mult: 2.5 },
+            { max: 70000, mult: 2.3 },
+            { max: Infinity, mult: 2.0 }
+          ];
+        } catch { tiers = [{ max: 37999, mult: 2.7 }, { max: 49000, mult: 2.5 }, { max: 70000, mult: 2.3 }, { max: Infinity, mult: 2.0 }]; }
+
+        renderBrands();
+      } catch (e) {
+        console.error(e);
+        toast('Error cargando datos');
+      }
+    }
+
+    function renderBrands() {
+      const brands = [...new Set(allParts.map(p => p.model.split(' ')[0]).filter(Boolean))].sort();
+      $('#brandGrid').innerHTML = brands.map(b => `
+        <button class="brand-btn" data-brand="${b}" type="button" role="option">
+          <span class="brand-icon">${brandIcon(b)}</span>
+          <span>${b}</span>
+        </button>
+      `).join('');
+      $$('.brand-btn').forEach(btn => btn.onclick = () => selectBrand(btn.dataset.brand));
+    }
+
+    function brandIcon(b) {
+      const icons = { Samsung: '📱', Motorola: '📱', iPhone: '📱', Xiaomi: '📱', Redmi: '📱', POCO: '📱', LG: '📱', Huawei: '📱', Alcatel: '📱', TCL: '📱', ZTE: '📱', Infinix: '📱', Tecno: '📱', Noblex: '📱', OPPO: '📱', Realme: '📱' };
+      return icons[b] || '📱';
+    }
+
+    function selectBrand(brand) {
+      state.brand = brand;
+      state.model = '';
+      state.part = '';
+      renderModels();
+      setStep(2);
+    }
+
+    function renderModels(filter = '') {
+      const models = [...new Set(
+        allParts
+          .filter(p => p.model.startsWith(state.brand) && normalize(p.model).includes(normalize(filter)))
+          .map(p => p.model)
+      )].sort();
+      $('#modelGrid').innerHTML = models.length
+        ? models.map(m => `<button class="model-btn" data-model="${m}" type="button" role="option">${m}</button>`).join('')
+        : '<div class="empty">No hay modelos para esta marca</div>';
+      $$('.model-btn').forEach(btn => btn.onclick = () => selectModel(btn.dataset.model));
+    }
+
+    $('#modelSearch').oninput = e => renderModels(e.target.value);
+
+    function selectModel(model) {
+      state.model = model;
+      state.part = '';
+      renderParts();
+      setStep(3);
+    }
+
+    function renderParts() {
+      const parts = allParts.filter(p => p.model === state.model);
+      const grouped = {};
+      parts.forEach(p => {
+        const key = p.part || p.category || 'Repuesto';
+        if (!grouped[key]) grouped[key] = { part: key, marmes: 0, multi: 0, stockM: false, stockB: false };
+        if (p.price > 0 && p.category === 'Pantallas') { grouped[key].marmes = p.price; grouped[key].stockM = true; }
+        if (p.price > 0 && p.category === 'Baterías') { grouped[key].marmes = p.price; grouped[key].stockM = true; }
+        if (p.price > 0 && p.category === 'Componentes') { grouped[key].marmes = p.price; grouped[key].stockM = true; }
+        // multibahia items don't have category, infer from part name
+        if (!p.category) {
+          if (/m[oó]dulo|pantalla|oled|incell/i.test(p.part)) { grouped[key].multi = p.price; grouped[key].stockB = true; }
+          else if (/bater[ií]a/i.test(p.part)) { grouped[key].multi = p.price; grouped[key].stockB = true; }
+          else { grouped[key].multi = p.price; grouped[key].stockB = true; }
+        }
+      });
+      $('#partOptions').innerHTML = Object.values(grouped).map(opt => {
+        const cost = Math.min(opt.marmes || Infinity, opt.multi || Infinity);
+        if (cost === Infinity) return '';
+        const final = tierPrice(cost);
+        const source = opt.marmes && opt.multi ? 'ambos' : opt.marmes ? 'marmes' : 'multibahia';
+        return `
+          <button class="part-btn" data-part="${opt.part}" data-cost="${cost}" data-final="${final}" type="button" role="option">
+            <div class="part-info">
+              <span class="part-name">${opt.part}</span>
+              <span class="part-sources">${source === 'ambos' ? 'Marmes + Multibahia' : source === 'marmes' ? 'Marmes' : 'Multibahia'}</span>
+            </div>
+            <span class="part-price">${money(final)}</span>
+          </button>
+        `;
+      }).filter(Boolean).join('');
+      $$('.part-btn').forEach(btn => btn.onclick = () => selectPart(btn.dataset.part, Number(btn.dataset.cost), Number(btn.dataset.final)));
+    }
+
+    function selectPart(part, cost, final) {
+      state.part = part;
+      $('#resultPrice').textContent = money(final);
+      $('#resultCard').classList.remove('hidden');
+      toast('Precio calculado');
+    }
+
+    function resetCalc() {
+      state = { brand: '', model: '', part: '' };
+      $('#modelSearch').value = '';
+      $('#resultCard').classList.add('hidden');
+      setStep(1);
+    }
+
+    // Botón volver en cada paso (agregado dinámicamente)
+    function addBackButtons() {
+      $$('.step-panel').forEach((panel, i) => {
+        if (i > 0) {
+          const backBtn = document.createElement('button');
+          backBtn.type = 'button';
+          backBtn.className = 'link-btn';
+          backBtn.style.marginTop = '16px';
+          backBtn.textContent = '← Volver';
+          backBtn.onclick = () => setStep(i);
+          panel.appendChild(backBtn);
+        }
+      });
+      // Botón "Nuevo cálculo" en resultado
+      const newCalcBtn = document.createElement('button');
+      newCalcBtn.type = 'button';
+      newCalcBtn.className = 'secondary wide';
+      newCalcBtn.style.marginTop = '16px';
+      newCalcBtn.textContent = 'Nuevo cálculo';
+      newCalcBtn.onclick = resetCalc;
+      $('#resultCard').appendChild(newCalcBtn);
+    }
+
+    // Init
+    loadData().then(() => { addBackButtons(); setStep(1); });
+  </script>
+</body>
+</html>

@@ -246,6 +246,29 @@ input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-i
   .tab-panel { padding-left: 32px; padding-right: 32px; }
 }
 
+/* ===== PUBLIC CALCULATOR ===== */
+.brand-grid, .model-grid, .part-options { display: grid; gap: 10px; }
+.brand-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.model-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+.part-options { grid-template-columns: 1fr; }
+
+.brand-btn, .model-btn, .part-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 12px; background: var(--card); border: 2px solid var(--line);
+  border-radius: var(--radius); color: var(--ink); font-weight: 600;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.brand-btn:hover, .model-btn:hover, .part-btn:hover { border-color: var(--blue); background: var(--blue-light); }
+.brand-btn:active, .model-btn:active, .part-btn:active { transform: scale(0.98); }
+.brand-icon { font-size: 28px; line-height: 1; }
+.brand-btn span { font-size: 13px; text-align: center; }
+.model-btn { font-size: 13px; text-align: center; padding: 14px 10px; }
+.part-btn { flex-direction: row; justify-content: space-between; align-items: center; text-align: left; padding: 16px; }
+.part-info { display: flex; flex-direction: column; gap: 2px; }
+.part-name { font-size: 14px; font-weight: 700; }
+.part-sources { font-size: 11px; color: var(--muted); }
+.part-price { font-family: var(--font-mono); font-size: 18px; font-weight: 800; color: var(--blue); white-space: nowrap; }
+
 /* ===== PRINT ===== */
 @media print {
   .topbar, .bottom-nav, .actions, .search-box, .page-head button, .work-row .remove, .add-part, .history-actions, .link-btn { display: none !important; }

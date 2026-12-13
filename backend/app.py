@@ -80,6 +80,11 @@ def soviet() -> FileResponse:
     return FileResponse(DIR_FRONTEND / "soviet.html")
 
 
+@app.get("/calculadora")
+def calculadora() -> FileResponse:
+    return FileResponse(DIR_FRONTEND / "public.html")
+
+
 @app.get("/api/datos-empresa")
 def datos_empresa() -> dict:
     return {
