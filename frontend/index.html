@@ -4,9 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0A0A0A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Bit House">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="Bit House · Generador de presupuestos y catálogo de repuestos">
   <link rel="manifest" href="/manifest.json">
   <link rel="icon" href="/assets/logo-emblema.png">
+  <link rel="apple-touch-icon" href="/assets/logo-emblema.png">
   <link rel="stylesheet" href="/static/styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,6 +112,7 @@
                 <span class="detected-label">MODELO DETECTADO</span>
                 <strong id="detectedModelName"></strong>
               </div>
+              <div class="detected-filters" id="detectedFilters" aria-label="Filtrar repuesto"></div>
               <div class="detected-parts" id="detectedParts"></div>
             </div>
             <label>Falla reportada<textarea id="failure" rows="2" placeholder="No enciende, la pantalla no responde..."></textarea></label>
@@ -219,9 +225,11 @@
 
   <script src="/static/app.js"></script>
   <script>
-    // Register Service Worker
+    // Register Service Worker (scope raíz para controlar toda la app)
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/static/sw.js').catch(() => {});
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
     }
   </script>
 </body>

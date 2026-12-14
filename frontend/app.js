@@ -101,9 +101,19 @@ function total() {
   return works.reduce((a, w) => a + (Number(w.price) || 0), 0);
 }
 
-function tierPrice(cost) {
+function reglaPrecio(cost) {
   const t = settings.tiers.find(x => cost <= Number(x.max));
-  return Math.ceil(cost * (t?.mult || 2) / 100) * 100;
+  const mult = Number(t?.mult || 2);
+  const venta = Math.ceil((Number(cost) || 0) * mult / 100) * 100;
+  return { mult, venta, max: t?.max ?? Infinity };
+}
+
+function tierPrice(cost) {
+  return reglaPrecio(cost).venta;
+}
+
+function esModulo(part) {
+  return normalize(part).includes('modulo');
 }
 
 // ============ TRABAJOS ============
@@ -261,20 +271,35 @@ function ofertasParaModelo(model) {
     const key = normalize(p.part);
     if (!grupo.has(key)) grupo.set(key, { model: p.model, part: p.part, marmes: null, multi: null, review: p.review || '', copy: !!p.copy });
     const g = grupo.get(key);
-    if (p.marmes && (p.stockM || !g.marmes)) g.marmes = { price: p.marmes, stock: !!p.stockM };
-    if (p.multi && (p.stockB || !g.multi)) g.multi = { price: p.multi, stock: !!p.stockB };
+    if (p.marmes && (p.stockM || !g.marmes)) g.marmes = { price: p.marmes, stock: !!p.stockM, name: 'MARMES' };
+    if (p.multi && (p.stockB || !g.multi)) g.multi = { price: p.multi, stock: !!p.stockB, name: 'MULTIBAHIA' };
+    if (p.review) g.review = p.review;
+    if (p.copy) g.copy = true;
   });
   return [...grupo.values()].map(g => {
-    const candidatos = [g.marmes, g.multi].filter(x => x);
+    const candidatos = [g.marmes, g.multi].filter(x => x && x.price > 0);
     const conStock = candidatos.filter(x => x.stock);
-    const mejor = (conStock.length ? conStock : candidatos).sort((a, b) => a.price - b.price)[0];
-    return { ...g, proveedor: mejor === g.marmes ? 'MARMES' : 'MULTIBAHIA', costo: mejor?.price || 0, hayStock: !!mejor?.stock };
-  }).sort((a, b) => a.part.localeCompare(b.part, 'es'));
+    const mejor = (conStock.length ? conStock : candidatos).slice().sort((a, b) => a.price - b.price)[0] || null;
+    const mejorProveedor = mejor ? mejor.name : '';
+    return {
+      ...g,
+      proveedor: mejorProveedor,
+      costo: mejor?.price || 0,
+      hayStock: !!(conStock.length),
+      esModulo: esModulo(g.part)
+    };
+  }).sort((a, b) => {
+    if (a.esModulo !== b.esModulo) return a.esModulo ? -1 : 1;
+    return a.part.localeCompare(b.part, 'es');
+  });
 }
+
+let filtroRepuestoDetectado = 'modulo';
 
 function renderDeviceDetection() {
   const cajaSugerencias = $('#modelSuggestions');
   const cajaDetectado = $('#modelDetected');
+  const cajaFiltros = $('#detectedFilters');
   if (!cajaSugerencias || !cajaDetectado) return;
 
   const texto = $('#device').value.trim();
@@ -288,43 +313,97 @@ function renderDeviceDetection() {
 
   const mejorPuntaje = candidatos[0]?.score || 0;
   const ganadores = candidatos.filter(c => c.score === mejorPuntaje);
-  const elegido = ganadores.length === 1 ? ganadores[0] : null;
-  if (!elegido) {
+  const elegido = ganadores.length === 1 ? ganadores[0] : candidatos[0] || null;
+  if (!elegido || mejorPuntaje < 55) {
     cajaDetectado.hidden = true;
     return;
   }
 
   detectedOffers = ofertasParaModelo(elegido.model);
   $('#detectedModelName').textContent = elegido.model;
-  $('#detectedParts').innerHTML = detectedOffers.length
-    ? detectedOffers.map((o, i) => `
-        <article class="detected-part">
+
+  const hayModulos = detectedOffers.some(o => o.esModulo);
+  if (hayModulos && filtroRepuestoDetectado !== 'todos' && filtroRepuestoDetectado !== 'bateria') filtroRepuestoDetectado = 'modulo';
+  if (!hayModulos && filtroRepuestoDetectado === 'modulo') filtroRepuestoDetectado = 'todos';
+
+  const filtros = [
+    { id: 'modulo', label: 'MÓDULOS' },
+    { id: 'bateria', label: 'BATERÍAS' },
+    { id: 'todos', label: 'TODOS' }
+  ].filter(f => f.id === 'todos' || (f.id === 'modulo' ? hayModulos : detectedOffers.some(o => normalize(o.part).includes(f.id))));
+
+  cajaFiltros.innerHTML = filtros.map(f => `
+    <button type="button" class="filter-chip ${filtroRepuestoDetectado === f.id ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>
+  `).join('');
+
+  const visibles = detectedOffers.filter(o => {
+    if (filtroRepuestoDetectado === 'modulo') return o.esModulo;
+    if (filtroRepuestoDetectado === 'bateria') return normalize(o.part).includes('bateria');
+    return true;
+  });
+
+  $('#detectedParts').innerHTML = visibles.length
+    ? visibles.map((o) => {
+        const i = detectedOffers.indexOf(o);
+        const proveedores = [
+          { key: 'marmes', label: 'MARMES', data: o.marmes },
+          { key: 'multi', label: 'MULTIBAHIA', data: o.multi }
+        ].filter(p => p.data && p.data.price > 0);
+        const mejor = o.costo;
+        return `
+        <article class="detected-part ${o.esModulo ? 'es-modulo' : ''}">
           <div class="detected-part-head">
             <span class="detected-part-name">${o.part}</span>
-            <span class="detected-sale">${money(tierPrice(o.costo))}</span>
+            <span class="detected-sale">${o.costo ? money(tierPrice(o.costo)) : '—'}</span>
           </div>
           <div class="detected-suppliers">
-            <span class="supplier">MARMES <b>${o.marmes ? money(o.marmes.price) : '—'}</b> <small>${o.marmes?.stock ? 'STOCK' : o.marmes ? 'SIN STOCK' : 'NO LISTADO'}</small></span>
-            <span class="supplier">MULTIBAHIA <b>${o.multi ? money(o.multi.price) : '—'}</b> <small>${o.multi?.stock ? 'STOCK' : o.multi ? 'AGOTADO' : 'NO LISTADO'}</small></span>
+            ${proveedores.length ? proveedores.map(p => {
+              const calc = reglaPrecio(p.data.price);
+              const recomendado = o.proveedor === p.label && p.data.stock && p.data.price === mejor;
+              return `
+                <div class="supplier ${recomendado ? 'recomendado' : ''} ${!p.data.stock ? 'sin-stock' : ''}">
+                  <div class="supplier-main">
+                    <span class="supplier-name">${p.label}</span>
+                    <b class="supplier-cost">${money(p.data.price)}</b>
+                    <small class="supplier-stock">${p.data.stock ? 'STOCK' : 'SIN STOCK'}</small>
+                  </div>
+                  <div class="supplier-calc">COSTO ${money(p.data.price)} × ${calc.mult} = <strong>${money(calc.venta)}</strong></div>
+                  <button class="btn-use" type="button" data-oferta="${i}" data-prov="${p.key}">USAR ESTE PRECIO</button>
+                </div>
+              `;
+            }).join('') : '<div class="supplier sin-stock"><div class="supplier-main"><span class="supplier-name">SIN PRECIOS CARGADOS</span></div></div>'}
           </div>
           <div class="detected-foot">
-            <span class="badge ${!o.hayStock || o.copy || o.review ? 'warn' : ''}">${!o.hayStock ? 'SIN STOCK' : o.copy ? 'COPIA' : o.review || 'MÁS BARATO: ' + o.proveedor}</span>
-            <button class="btn btn-primary detected-add" type="button" data-oferta="${i}">＋ AGREGAR</button>
+            <span class="badge ${!o.hayStock || o.copy || o.review ? 'warn' : ''}">${!o.hayStock ? 'SIN STOCK' : o.copy ? '⚠ COPIA' : o.review || (o.proveedor ? 'MÁS BARATO: ' + o.proveedor : 'DISPONIBLE')}</span>
+            ${o.costo ? `<button class="btn btn-primary detected-add" type="button" data-oferta="${i}" data-prov="best">AGREGAR ${money(tierPrice(o.costo))}</button>` : ''}
           </div>
         </article>
-      `).join('')
-    : '<div class="empty">SIN REPUESTOS CARGADOS PARA ESTE MODELO.</div>';
+      `;
+      }).join('')
+    : '<div class="empty">NO HAY REPUESTOS PARA ESTE FILTRO.</div>';
   cajaDetectado.hidden = false;
 
   $$('.model-chip').forEach(b => b.onclick = () => {
     $('#device').value = b.dataset.model;
+    filtroRepuestoDetectado = 'modulo';
     renderDeviceDetection();
     renderPreview();
   });
-  $$('.detected-add').forEach(b => b.onclick = () => {
-    const o = detectedOffers[b.dataset.oferta];
-    addWork({ name: `${o.part} · ${o.model}`, price: tierPrice(o.costo), kind: 'part', partCost: o.costo });
-    toast(`${o.part} AGREGADO · ${money(tierPrice(o.costo))}`);
+  $$('.filter-chip').forEach(b => b.onclick = () => {
+    filtroRepuestoDetectado = b.dataset.filter;
+    renderDeviceDetection();
+  });
+  $$('.detected-add, .btn-use').forEach(b => b.onclick = () => {
+    const o = detectedOffers[Number(b.dataset.oferta)];
+    if (!o) return;
+    let costo = o.costo;
+    let proveedor = o.proveedor;
+    if (b.dataset.prov === 'marmes' && o.marmes) { costo = o.marmes.price; proveedor = 'MARMES'; }
+    if (b.dataset.prov === 'multi' && o.multi) { costo = o.multi.price; proveedor = 'MULTIBAHIA'; }
+    if (!costo) { toast('ESE PROVEEDOR NO TIENE PRECIO'); return; }
+    const calc = reglaPrecio(costo);
+    addWork({ name: `${o.part} · ${o.model} (${proveedor})`, price: calc.venta, kind: 'part', partCost: costo });
+    toast(`${o.part} AGREGADO · ${money(calc.venta)} (${proveedor} x${calc.mult})`);
   });
 }
 
@@ -591,43 +670,10 @@ function switchTab(t) {
 
 // ============ INIT ============
 async function init() {
-  // Quote number
-  try {
-    const r = await fetch('/api/datos-empresa');
-    const d = await r.json();
-    quote.number = d.numero_sugerido || quote.number;
-    quote.warranty = d.garantia_dias || 30;
-  } catch (_) {}
+  // Navegación primero: aunque falle algo después, los tabs siguen funcionando.
+  $$('.nav-item').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-  $('#quoteNumber').textContent = quote.number;
-
-  // Load catalog
-  await loadCatalog();
-
-  // Settings
-  renderSettings();
-
-  // Preview
-  addWork({ name: '', price: 0 });
-  renderPreview();
-
-  // Detector de modelo en el campo Equipo
-  $('#device').oninput = () => { renderDeviceDetection(); renderPreview(); };
-  renderDeviceDetection();
-
-  // Search panel events
-  $('#partsSearch').oninput = () => { clearTimeout(liveSearchTimer); liveSearchTimer = setTimeout(applyPartsFilters, 300); };
-  $('#brand-filter').onchange = applyPartsFilters;
-  $('#type-filter').onchange = applyPartsFilters;
-  $('#clearFilters').onclick = () => {
-    $('#partsSearch').value = '';
-    $('#brand-filter').value = '';
-    $('#type-filter').value = '';
-    applyPartsFilters();
-    toast('FILTROS LIMPIADOS');
-  };
-
-  // Events
+  // Events base
   $('#addWork').onclick = () => addWork();
   $('#previewBtn').onclick = () => { renderPreview(); toast('VISTA PREVIA ACTUALIZADA'); };
   $('#saveBtn').onclick = saveQuote;
@@ -656,8 +702,53 @@ async function init() {
   $('#exportBtn').onclick = exportBackup;
   $('#importBtn').onchange = async e => { if (e.target.files[0]) await importBackup(e.target.files[0]); e.target.value = ''; };
 
-  $$('.nav-item').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+  // Search panel events
+  $('#partsSearch').oninput = () => { clearTimeout(liveSearchTimer); liveSearchTimer = setTimeout(applyPartsFilters, 300); };
+  $('#brand-filter').onchange = applyPartsFilters;
+  $('#type-filter').onchange = applyPartsFilters;
+  $('#clearFilters').onclick = () => {
+    $('#partsSearch').value = '';
+    $('#brand-filter').value = '';
+    $('#type-filter').value = '';
+    applyPartsFilters();
+    toast('FILTROS LIMPIADOS');
+  };
+
+  // Detector de modelo en el campo Equipo
+  $('#device').oninput = () => { renderDeviceDetection(); renderPreview(); };
+
+  // Quote number
+  try {
+    const r = await fetch('/api/datos-empresa');
+    const d = await r.json();
+    quote.number = d.numero_sugerido || quote.number;
+    quote.warranty = d.garantia_dias || 30;
+  } catch (_) {}
+
+  $('#quoteNumber').textContent = quote.number;
+
+  // Load catalog
+  try {
+    await loadCatalog();
+  } catch (_) {
+    parts = demoParts;
+    renderParts();
+  }
+
+  // Settings
+  renderSettings();
+
+  // Preview
+  addWork({ name: '', price: 0 });
+  renderDeviceDetection();
+  renderPreview();
 }
 
 // Start
-init();
+if (document.querySelector('#quoteForm') && document.querySelector('.nav-item')) {
+  init().catch(err => {
+    console.error('Error iniciando Bit House:', err);
+    const t = document.querySelector('#toast');
+    if (t) { t.textContent = 'ERROR AL INICIAR LA APP'; t.classList.add('show'); }
+  });
+}
