@@ -14,37 +14,66 @@
   <style>
     /* Overrides for public calculator - cleaner, no tabs, no bottom nav */
     body { padding-bottom: 0; }
-    .topbar { position: relative; }
-    .icon-btn { display: none; }
     main { padding-bottom: 40px; }
     .bottom-nav { display: none; }
     .tab-panel { display: block; padding: 24px 16px 40px; animation: none; }
     .page-head { margin-bottom: 24px; text-align: center; }
     .page-head .eyebrow { justify-content: center; }
     .page-head h1 { font-size: 28px; }
+
     .calculator-card { max-width: 480px; margin: 0 auto; }
+
     .result-card {
-      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
-      color: #fff; border: none; border-radius: var(--radius);
-      padding: 24px; text-align: center; margin-top: 16px;
-      box-shadow: var(--shadow-strong);
+      background: var(--accent);
+      color: var(--brand-white);
+      border: none;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      margin-top: 16px;
+      box-shadow: var(--shadow-card-hover);
     }
-    .result-price { font-family: var(--font-mono); font-size: 48px; font-weight: 800; margin: 8px 0; }
+
+    .result-price {
+      font-family: var(--font-tech);  /* Readout técnico */
+      font-size: 48px;
+      font-weight: 400;
+      margin: 8px 0;
+      line-height: 1;
+    }
+
     .result-label { font-size: 13px; opacity: 0.9; margin-bottom: 4px; }
     .result-disclaimer { font-size: 11px; opacity: 0.7; margin-top: 12px; }
+
     .steps { display: flex; gap: 8px; justify-content: center; margin: 16px 0 24px; flex-wrap: wrap; }
     .step-badge {
-      background: var(--blue-light); color: var(--blue); padding: 6px 14px; border-radius: var(--radius-pill);
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: var(--radius);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--accent);
     }
-    .step-badge.active { background: var(--blue); color: #fff; }
+    .step-badge.active { background: var(--accent); color: var(--brand-white); border-color: var(--accent); }
+
     .hidden { display: none !important; }
+
     .trust-bar {
-      max-width: 480px; margin: 32px auto 0; padding: 16px; text-align: center;
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      max-width: 480px;
+      margin: 32px auto 0;
+      padding: 16px;
+      text-align: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
     }
-    .trust-bar p { margin: 0; font-size: 13px; color: var(--muted); }
-    .trust-bar strong { color: var(--ink); }
+    .trust-bar p { margin: 0; font-size: 12px; color: var(--fg-muted); }
+    .trust-bar strong { color: var(--fg); }
+
     @media (min-width: 768px) {
       .page-head h1 { font-size: 36px; }
       .result-price { font-size: 64px; }
@@ -52,15 +81,27 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <img src="/assets/logo-emblema.png" alt="" width="38" height="38">
-      <div>
-        <strong>Bit House</strong>
-        <span>Servicio técnico · Bahía Blanca</span>
+  <header class="header">
+    <div class="header-row">
+      <div class="logo-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title-main">BIT HOUSE</h1>
+          <p class="title-sub">SERVICIO TÉCNICO ESPECIALIZADO</p>
+        </div>
       </div>
-    </div>
-  </header>
+      <div class="header-meta">
+        <span><span class="dot live" aria-hidden="true"></span> CALCULADORA PÚBLICA<br><span class="meta-sub">BAHÍA BLANCA</span></span>
+        <span>TEL: 291 527 5183</span>
+        <span>@BIT.HOUSE.ST</span>
+      </div>
+    </header>
 
   <main>
     <section class="tab-panel" aria-labelledby="calc-title">
@@ -80,7 +121,7 @@
         <!-- PASO 2: MODELO -->
         <div class="card step-panel hidden" id="step-model" data-step="2">
           <div class="section-title"><span class="step">02</span><h2>Modelo</h2></div>
-          <div class="search-box"><span class="search-icon">⌕</span><input id="modelSearch" placeholder="Buscar modelo (ej. A54, G41, iPhone 12)..." autocomplete="off" aria-label="Buscar modelo"></div>
+          <div class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><input id="modelSearch" placeholder="Buscar modelo (ej. A54, G41, iPhone 12)..." autocomplete="off" aria-label="Buscar modelo"></div>
           <div class="model-grid" id="modelGrid" role="listbox" aria-label="Seleccionar modelo"></div>
         </div>
 
@@ -143,16 +184,38 @@
 
     async function loadData() {
       try {
-        const [partsRes, settingsRes] = await Promise.all([
-          fetch('/data/marmes.json').then(r => r.json()),
-          fetch('/api/datos-empresa').then(r => r.json()).catch(() => ({}))
-        ]);
-        // Combinar marmes + multibahia
-        const [marmes, multibahia] = await Promise.all([
-          fetch('/data/marmes.json').then(r => r.json()),
-          fetch('/data/multibahia.json').then(r => r.json())
-        ]);
-        allParts = [...marmes.items, ...multibahia.items];
+        // Cargar catálogo desde la API unificada (mejor que JSON estáticos)
+        let data = null;
+        try {
+          const r = await fetch('/api/catalogo', { cache: 'no-store' });
+          if (r.ok) data = await r.json();
+        } catch (_) {}
+
+        let marmes = { items: [] };
+        let multibahia = { items: [] };
+        if (data && (data.marmes || data.multibahia)) {
+          marmes = data.marmes || { items: [] };
+          multibahia = data.multibahia || { items: [] };
+        } else {
+          [marmes, multibahia] = await Promise.all([
+            fetch('/data/marmes.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ items: [] })),
+            fetch('/data/multibahia.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ items: [] }))
+          ]);
+        }
+
+        // Convertir formato backend a formato calculadora
+        allParts = [
+          ...(marmes.items || []).map(x => ({
+            model: x.model, part: x.part, category: x.category,
+            price: x.price, stock: x.stock, observation: x.observation || '',
+            provider: 'marmes'
+          })),
+          ...(multibahia.items || []).map(x => ({
+            model: x.model, part: x.part, category: x.category,
+            price: x.price, stock: x.stock, observation: x.observation || '',
+            provider: 'multibahia'
+          }))
+        ];
 
         // Cargar tramos desde localStorage (fallback a defaults)
         try {
@@ -223,26 +286,28 @@
       parts.forEach(p => {
         const key = p.part || p.category || 'Repuesto';
         if (!grouped[key]) grouped[key] = { part: key, marmes: 0, multi: 0, stockM: false, stockB: false };
-        if (p.price > 0 && p.category === 'Pantallas') { grouped[key].marmes = p.price; grouped[key].stockM = true; }
-        if (p.price > 0 && p.category === 'Baterías') { grouped[key].marmes = p.price; grouped[key].stockM = true; }
-        if (p.price > 0 && p.category === 'Componentes') { grouped[key].marmes = p.price; grouped[key].stockM = true; }
-        // multibahia items don't have category, infer from part name
-        if (!p.category) {
-          if (/m[oó]dulo|pantalla|oled|incell/i.test(p.part)) { grouped[key].multi = p.price; grouped[key].stockB = true; }
-          else if (/bater[ií]a/i.test(p.part)) { grouped[key].multi = p.price; grouped[key].stockB = true; }
-          else { grouped[key].multi = p.price; grouped[key].stockB = true; }
+        if (p.provider === 'marmes' && p.price > 0) {
+          grouped[key].marmes = p.price;
+          grouped[key].stockM = p.stock;
+        }
+        if (p.provider === 'multibahia' && p.price > 0) {
+          grouped[key].multi = p.price;
+          grouped[key].stockB = p.stock;
         }
       });
       $('#partOptions').innerHTML = Object.values(grouped).map(opt => {
-        const cost = Math.min(opt.marmes || Infinity, opt.multi || Infinity);
-        if (cost === Infinity) return '';
+        const prices = [];
+        if (opt.marmes > 0) prices.push(opt.marmes);
+        if (opt.multi > 0) prices.push(opt.multi);
+        const cost = prices.length ? Math.min(...prices) : 0;
+        if (!cost) return '';
         const final = tierPrice(cost);
-        const source = opt.marmes && opt.multi ? 'ambos' : opt.marmes ? 'marmes' : 'multibahia';
+        const source = opt.marmes && opt.multi ? 'ambos' : opt.marmes ? 'Marmes' : 'Multibahia';
         return `
           <button class="part-btn" data-part="${opt.part}" data-cost="${cost}" data-final="${final}" type="button" role="option">
             <div class="part-info">
               <span class="part-name">${opt.part}</span>
-              <span class="part-sources">${source === 'ambos' ? 'Marmes + Multibahia' : source === 'marmes' ? 'Marmes' : 'Multibahia'}</span>
+              <span class="part-sources">${source}</span>
             </div>
             <span class="part-price">${money(final)}</span>
           </button>
@@ -265,7 +330,7 @@
       setStep(1);
     }
 
-    // Botón volver en cada paso (agregado dinámicamente)
+    // Botón volver en cada paso
     function addBackButtons() {
       $$('.step-panel').forEach((panel, i) => {
         if (i > 0) {
@@ -281,7 +346,7 @@
       // Botón "Nuevo cálculo" en resultado
       const newCalcBtn = document.createElement('button');
       newCalcBtn.type = 'button';
-      newCalcBtn.className = 'secondary wide';
+      newCalcBtn.className = 'btn btn-secondary btn-wide';
       newCalcBtn.style.marginTop = '16px';
       newCalcBtn.textContent = 'Nuevo cálculo';
       newCalcBtn.onclick = resetCalc;
