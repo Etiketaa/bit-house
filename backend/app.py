@@ -75,6 +75,11 @@ def manifest() -> FileResponse:
     return FileResponse(RAIZ / "manifest.json", media_type="application/manifest+json")
 
 
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    return FileResponse(DIR_FRONTEND / "sw.js", media_type="application/javascript")
+
+
 @app.get("/calculadora")
 def calculadora() -> FileResponse:
     return FileResponse(DIR_FRONTEND / "public.html")

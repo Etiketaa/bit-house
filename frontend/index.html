@@ -99,7 +99,16 @@
           <!-- 02 EQUIPO -->
           <div class="card">
             <div class="section-title"><span class="step">02</span><h2>EQUIPO</h2></div>
-            <label>Marca y modelo<input id="device" placeholder="Samsung Galaxy A54" autocomplete="off"></label>
+            <label>Marca y modelo<input id="device" placeholder="Ej: A54, iPhone 13, Redmi Note 12..." autocomplete="off" aria-describedby="modelHelp"></label>
+            <div class="model-help" id="modelHelp">ESCRIBÍ EL MODELO: BUSCAMOS EL REPUESTO Y TE MOSTRAMOS LOS PRECIOS DE CADA PROVEEDOR.</div>
+            <div class="model-suggestions" id="modelSuggestions" role="listbox" aria-label="Modelos encontrados" hidden></div>
+            <div class="model-detected" id="modelDetected" aria-live="polite" hidden>
+              <div class="detected-head">
+                <span class="detected-label">MODELO DETECTADO</span>
+                <strong id="detectedModelName"></strong>
+              </div>
+              <div class="detected-parts" id="detectedParts"></div>
+            </div>
             <label>Falla reportada<textarea id="failure" rows="2" placeholder="No enciende, la pantalla no responde..."></textarea></label>
           </div>
 

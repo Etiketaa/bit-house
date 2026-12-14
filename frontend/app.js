@@ -60,7 +60,8 @@ let quote = {
   time: '',
   notes: ''
 };
-let deferredPrompt;
+let liveSearchTimer;
+let detectedOffers = [];
 
 // ============ TOAST ============
 function toast(t) {
@@ -221,6 +222,110 @@ async function loadCatalog() {
 function renderParts() {
   populateBrandFilter();
   applyPartsFilters();
+  renderDeviceDetection();
+}
+
+// ============ DETECTOR DE MODELO ============
+function palabrasModelo(text) {
+  return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+}
+
+function detectModels(text) {
+  const q = normalize(text);
+  if (q.length < 2) return [];
+
+  const modelos = [...new Set(parts.map(p => p.model))];
+  return modelos.map(model => {
+    const nm = normalize(model);
+    const tokens = palabrasModelo(model);
+    let score = 0;
+
+    if (nm === q) score = 100;
+    else if (nm.includes(q)) score = 85;
+    else if (q.includes(nm)) score = 80;
+    else {
+      const coinciden = tokens.filter(t => q.includes(t));
+      if (coinciden.length) {
+        score = 55 + coinciden.length * 5;
+        if (tokens.some(t => new RegExp('(^|[^a-z0-9])' + t + '($|[^a-z0-9])').test(q))) score += 10;
+      }
+    }
+    return { model, score };
+  }).filter(x => x.score >= 55).sort((a, b) => b.score - a.score).slice(0, 6);
+}
+
+function ofertasParaModelo(model) {
+  const grupo = new Map();
+  parts.filter(p => p.model === model).forEach(p => {
+    const key = normalize(p.part);
+    if (!grupo.has(key)) grupo.set(key, { model: p.model, part: p.part, marmes: null, multi: null, review: p.review || '', copy: !!p.copy });
+    const g = grupo.get(key);
+    if (p.marmes && (p.stockM || !g.marmes)) g.marmes = { price: p.marmes, stock: !!p.stockM };
+    if (p.multi && (p.stockB || !g.multi)) g.multi = { price: p.multi, stock: !!p.stockB };
+  });
+  return [...grupo.values()].map(g => {
+    const candidatos = [g.marmes, g.multi].filter(x => x);
+    const conStock = candidatos.filter(x => x.stock);
+    const mejor = (conStock.length ? conStock : candidatos).sort((a, b) => a.price - b.price)[0];
+    return { ...g, proveedor: mejor === g.marmes ? 'MARMES' : 'MULTIBAHIA', costo: mejor?.price || 0, hayStock: !!mejor?.stock };
+  }).sort((a, b) => a.part.localeCompare(b.part, 'es'));
+}
+
+function renderDeviceDetection() {
+  const cajaSugerencias = $('#modelSuggestions');
+  const cajaDetectado = $('#modelDetected');
+  if (!cajaSugerencias || !cajaDetectado) return;
+
+  const texto = $('#device').value.trim();
+  const candidatos = detectModels(texto);
+  detectedOffers = [];
+
+  cajaSugerencias.innerHTML = candidatos.length
+    ? candidatos.map(c => `<button class="model-chip" type="button" data-model="${c.model}">${c.model}</button>`).join('')
+    : '';
+  cajaSugerencias.hidden = !candidatos.length;
+
+  const mejorPuntaje = candidatos[0]?.score || 0;
+  const ganadores = candidatos.filter(c => c.score === mejorPuntaje);
+  const elegido = ganadores.length === 1 ? ganadores[0] : null;
+  if (!elegido) {
+    cajaDetectado.hidden = true;
+    return;
+  }
+
+  detectedOffers = ofertasParaModelo(elegido.model);
+  $('#detectedModelName').textContent = elegido.model;
+  $('#detectedParts').innerHTML = detectedOffers.length
+    ? detectedOffers.map((o, i) => `
+        <article class="detected-part">
+          <div class="detected-part-head">
+            <span class="detected-part-name">${o.part}</span>
+            <span class="detected-sale">${money(tierPrice(o.costo))}</span>
+          </div>
+          <div class="detected-suppliers">
+            <span class="supplier">MARMES <b>${o.marmes ? money(o.marmes.price) : '—'}</b> <small>${o.marmes?.stock ? 'STOCK' : o.marmes ? 'SIN STOCK' : 'NO LISTADO'}</small></span>
+            <span class="supplier">MULTIBAHIA <b>${o.multi ? money(o.multi.price) : '—'}</b> <small>${o.multi?.stock ? 'STOCK' : o.multi ? 'AGOTADO' : 'NO LISTADO'}</small></span>
+          </div>
+          <div class="detected-foot">
+            <span class="badge ${!o.hayStock || o.copy || o.review ? 'warn' : ''}">${!o.hayStock ? 'SIN STOCK' : o.copy ? 'COPIA' : o.review || 'MÁS BARATO: ' + o.proveedor}</span>
+            <button class="btn btn-primary detected-add" type="button" data-oferta="${i}">＋ AGREGAR</button>
+          </div>
+        </article>
+      `).join('')
+    : '<div class="empty">SIN REPUESTOS CARGADOS PARA ESTE MODELO.</div>';
+  cajaDetectado.hidden = false;
+
+  $$('.model-chip').forEach(b => b.onclick = () => {
+    $('#device').value = b.dataset.model;
+    renderDeviceDetection();
+    renderPreview();
+  });
+  $$('.detected-add').forEach(b => b.onclick = () => {
+    const o = detectedOffers[b.dataset.oferta];
+    addWork({ name: `${o.part} · ${o.model}`, price: tierPrice(o.costo), kind: 'part', partCost: o.costo });
+    toast(`${o.part} AGREGADO · ${money(tierPrice(o.costo))}`);
+  });
 }
 
 // ============ CSV PARSER ============
@@ -349,16 +454,16 @@ function applyPartsFilters() {
             <div class="part-price">${choices.length ? money(tierPrice(cost)) : '—'}</div>
           </div>
           <div class="part-foot">
-            <span class="badge ${p.review || p.copy ? 'warn' : ''}">
+            <span class="badge ${p.review || p.copy || !choices.length ? 'warn' : ''}">
               ${p.copy ? '⚠ PLACA COPIA' : p.review ? '⚠ ' + p.review : (choices.length ? 'MÁS BARATO CON STOCK' : 'SIN STOCK')}
             </span>
-            <button class="primary add-part" data-i="${i}" type="button">AGREGAR</button>
+            <button class="primary add-part" data-i="${i}" type="button" ${choices.length ? '' : 'disabled'}>${choices.length ? 'AGREGAR' : 'SIN STOCK'}</button>
           </div>
         </article>`;
       }).join('')
     : '<div class="empty">NO ENCONTRAMOS REPUESTOS CON ESA BÚSQUEDA.</div>';
 
-  $$('.add-part').forEach(b => {
+  $$('.add-part:not([disabled])').forEach(b => {
     b.onclick = () => {
       const p = list[b.dataset.i];
       const choices = [p.stockM && p.marmes, p.stockB && p.multi].filter(Boolean);
@@ -406,6 +511,7 @@ function fillQuote() {
   ['clientName', 'clientPhone', 'clientAddress', 'device', 'failure', 'warranty', 'time', 'notes'].forEach(k => $('#' + k).value = quote[k] || '');
   $('#quoteNumber').textContent = quote.number;
   renderWorks();
+  renderDeviceDetection();
   renderPreview();
 }
 
@@ -505,6 +611,10 @@ async function init() {
   addWork({ name: '', price: 0 });
   renderPreview();
 
+  // Detector de modelo en el campo Equipo
+  $('#device').oninput = () => { renderDeviceDetection(); renderPreview(); };
+  renderDeviceDetection();
+
   // Search panel events
   $('#partsSearch').oninput = () => { clearTimeout(liveSearchTimer); liveSearchTimer = setTimeout(applyPartsFilters, 300); };
   $('#brand-filter').onchange = applyPartsFilters;
@@ -529,8 +639,6 @@ async function init() {
   $('#refreshParts').onclick = () => loadCatalog();
   $('#previewBtn').ondblclick = () => downloadPNG();
 
-  $('#installBtn').onclick = () => deferredPrompt?.prompt();
-
   $('#saveSettings').onclick = () => {
     settings.csv.comparativa = $('#csvComparativa').value;
     settings.csv.marmes = $('#csvMarmes').value;
@@ -549,9 +657,6 @@ async function init() {
   $('#importBtn').onchange = async e => { if (e.target.files[0]) await importBackup(e.target.files[0]); e.target.value = ''; };
 
   $$('.nav-item').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-
-  // PWA install prompt
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; $('#installBtn').hidden = false; });
 }
 
 // Start
