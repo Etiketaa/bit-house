@@ -1,27 +1,37 @@
 /* Bit House · Design System Unificado — Brand cálido (primario) + acento soviético sutil */
 
 /* ===== FUENTES ===== */
+/* Inter Variable — 100-900 en un solo archivo (224 KB). Óptimo para UI: legibilidad, hinting, variable opsz. */
 @font-face {
-  font-family: "Poppins";
-  src: url("/assets/fonts/Poppins-Regular.ttf") format("truetype");
+  font-family: "Inter";
+  src: url("/assets/fonts/Inter-Variable.ttf") format("truetype-variations");
+  font-weight: 100 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+/* Fallback estático para navegadores sin soporte variable (raro en 2026) */
+@font-face {
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZ9hiA.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Poppins";
-  src: url("/assets/fonts/Poppins-Medium.ttf") format("truetype");
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYAZ9hiA.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Poppins";
-  src: url("/assets/fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuOKYAZ9hiA.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
-  font-family: "Poppins";
-  src: url("/assets/fonts/Poppins-Bold.ttf") format("truetype");
+  font-family: "Inter";
+  src: url("https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYAZ9hiA.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -70,8 +80,8 @@
   --border-strong: var(--brand-ink);
 
   /* Tipografía */
-  --font-ui: "Poppins", system-ui, -apple-system, sans-serif;
-  --font-mono: "Poppins", ui-monospace, SFMono-Regular, monospace;  /* mono para datos, no Space Mono */
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, monospace;  /* mono para datos */
   --font-tech: "Press Start 2P", cursive;  /* SOLO readouts técnicos: #presupuesto, precios, códigos */
 
   /* Espaciado y ritmo */
