@@ -501,6 +501,28 @@ input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-i
   padding-left: var(--gap);
 }
 
+.model-search-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  margin-top: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.model-search-actions .ghost.small {
+  width: auto;
+  min-height: 36px;
+  padding: 8px 12px;
+  font-size: 9px;
+}
+
+.status-pill.small {
+  font-size: 8px;
+  padding: 6px 10px;
+  min-height: 28px;
+}
+
 .model-suggestions {
   display: flex;
   flex-wrap: wrap;

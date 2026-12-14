@@ -1,27 +1,5069 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "items": [
-    { "model": "Samsung A21S", "part": "Módulo", "category": "Pantallas", "price": 42000, "stock": true, "observation": "" },
-    { "model": "Samsung A54", "part": "Módulo", "category": "Pantallas", "price": 68000, "stock": true, "observation": "" },
-    { "model": "Moto G9 Power", "part": "Batería", "category": "Baterías", "price": 18000, "stock": false, "observation": "" },
-    { "model": "iPhone 11", "part": "Placa de carga", "category": "Componentes", "price": 39000, "stock": true, "observation": "Verificar variante" },
-    { "model": "Samsung A21S", "part": "Placa de carga COPIA", "category": "Componentes", "price": 12000, "stock": true, "observation": "COPIA" },
-    { "model": "Samsung A12", "part": "Módulo", "category": "Pantallas", "price": 28000, "stock": true, "observation": "" },
-    { "model": "Samsung A32", "part": "Módulo OLED", "category": "Pantallas", "price": 67000, "stock": true, "observation": "" },
-    { "model": "Samsung A52", "part": "Módulo OLED", "category": "Pantallas", "price": 74000, "stock": true, "observation": "" },
-    { "model": "Motorola G41", "part": "Módulo OLED", "category": "Pantallas", "price": 70000, "stock": true, "observation": "" },
-    { "model": "Motorola G52", "part": "Módulo OLED", "category": "Pantallas", "price": 92000, "stock": false, "observation": "" },
-    { "model": "Xiaomi Redmi Note 11", "part": "Módulo OLED", "category": "Pantallas", "price": 69000, "stock": true, "observation": "" },
-    { "model": "Xiaomi Redmi Note 13", "part": "Módulo OLED", "category": "Pantallas", "price": 86000, "stock": true, "observation": "" },
-    { "model": "iPhone 12", "part": "Módulo OLED", "category": "Pantallas", "price": 78000, "stock": true, "observation": "" },
-    { "model": "iPhone 13", "part": "Módulo OLED", "category": "Pantallas", "price": 107000, "stock": true, "observation": "" },
-    { "model": "Samsung A04", "part": "Módulo", "category": "Pantallas", "price": 23000, "stock": true, "observation": "" },
-    { "model": "Samsung A04s", "part": "Módulo", "category": "Pantallas", "price": 23000, "stock": true, "observation": "" },
-    { "model": "Samsung A13", "part": "Módulo", "category": "Pantallas", "price": 26000, "stock": true, "observation": "" },
-    { "model": "Samsung A14", "part": "Módulo OLED", "category": "Pantallas", "price": 64000, "stock": true, "observation": "" },
-    { "model": "Motorola G31", "part": "Módulo", "category": "Pantallas", "price": 39000, "stock": true, "observation": "" },
-    { "model": "Motorola G51", "part": "Módulo", "category": "Pantallas", "price": 27000, "stock": true, "observation": "" },
-    { "model": "Xiaomi Redmi 10", "part": "Módulo", "category": "Pantallas", "price": 37000, "stock": true, "observation": "" },
-    { "model": "Xiaomi Redmi 12", "part": "Módulo", "category": "Pantallas", "price": 43000, "stock": true, "observation": "" }
+    {
+      "model": "MODULO ALCATEL 1 ULTRA 5033 S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24061239",
+      "category": "Repuestos",
+      "price": 15000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ALCATEL 1V 2020 OT5001A S/MARCO - (CALIDAD OLED)",
+      "part": "MALC1V2020",
+      "category": "Repuestos",
+      "price": 25250.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HONOR 90 LITE C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210835",
+      "category": "Repuestos",
+      "price": 37300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HONOR X5 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080678",
+      "category": "Repuestos",
+      "price": 22300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HONOR X6 / X6S / X8 5G / 70 LITE 5G C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310746",
+      "category": "Repuestos",
+      "price": 30100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HONOR X6B S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26190402",
+      "category": "Repuestos",
+      "price": 28100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HONOR X7B / PLAY 8T / PLAY 50 PLUS S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24290726",
+      "category": "Repuestos",
+      "price": 31100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HONOR X7C S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080654",
+      "category": "Repuestos",
+      "price": 29300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HONOR X9 S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24290728",
+      "category": "Repuestos",
+      "price": 14900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HUAWEI P30 LITE / NOVA 4E S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "18062420",
+      "category": "Repuestos",
+      "price": 31100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HUAWEI Y7P / P40 LITE E / ENJOY 10 / HONOR 9C / PLAY 3 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "6052403",
+      "category": "Repuestos",
+      "price": 22200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HUAWEI Y8S S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25110403",
+      "category": "Repuestos",
+      "price": 27300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO HUAWEI Y9 2019 /  Y8S / S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "6052405",
+      "category": "Repuestos",
+      "price": 38100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO INFINIX SMART 8 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24300788",
+      "category": "Repuestos",
+      "price": 34000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  5 BLANCO (AAAA)",
+      "part": "MIPH5W",
+      "category": "Repuestos",
+      "price": 5675.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  5C",
+      "part": "MIPH5C",
+      "category": "Repuestos",
+      "price": 5675.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  6PLUS BLANCO (AAAA)",
+      "part": "6PLUSBLANCO",
+      "category": "Repuestos",
+      "price": 10100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  6PLUS NEGRO (AAAA)",
+      "part": "6PLUSNEGRO",
+      "category": "Repuestos",
+      "price": 10100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 BLANCO - WUZIP BLACK (PREMIUM)",
+      "part": "24160822",
+      "category": "Repuestos",
+      "price": 33500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 BLANCO - WUZIP GOLD (INCELL)",
+      "part": "24010730",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 BLANCO - WUZIP SILVER (INCELL)",
+      "part": "24160824",
+      "category": "Repuestos",
+      "price": 20700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 NEGRO - WUZIP BLACK (PREMIUM)",
+      "part": "24160819",
+      "category": "Repuestos",
+      "price": 33500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 NEGRO - WUZIP GOLD (INCELL)",
+      "part": "24010731",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 NEGRO - WUZIP SILVER (INCELL)",
+      "part": "24160821",
+      "category": "Repuestos",
+      "price": 20700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 PLUS BLANCO - WUZIP BLACK (PREMIUM)",
+      "part": "26080738",
+      "category": "Repuestos",
+      "price": 44700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 PLUS BLANCO - WUZIP GOLD (INCELL)",
+      "part": "26310723",
+      "category": "Repuestos",
+      "price": 37700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 PLUS BLANCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24160818",
+      "category": "Repuestos",
+      "price": 29600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 PLUS NEGRO - WUZIP BLACK (PREMIUM)",
+      "part": "24160813",
+      "category": "Repuestos",
+      "price": 44700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 PLUS NEGRO - WUZIP GOLD (INCELL)",
+      "part": "26310710",
+      "category": "Repuestos",
+      "price": 37700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  7 PLUS NEGRO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24160815",
+      "category": "Repuestos",
+      "price": 29600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 BLANCO - WUZIP BLACK (PREMIUM)",
+      "part": "26170699",
+      "category": "Repuestos",
+      "price": 45300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 BLANCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24010850",
+      "category": "Repuestos",
+      "price": 31900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 BLANCO - WUZIP SILVER (INCELL)",
+      "part": "24160812",
+      "category": "Repuestos",
+      "price": 30800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 NEGRO - WUZIP BLACK (PREMIUM)",
+      "part": "26170642",
+      "category": "Repuestos",
+      "price": 45300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 NEGRO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24160808",
+      "category": "Repuestos",
+      "price": 31900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 NEGRO - WUZIP SILVER (INCELL)",
+      "part": "26310730",
+      "category": "Repuestos",
+      "price": 30800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 PLUS BLANCO - WUZIP BLACK (PREMIUM)",
+      "part": "24160804",
+      "category": "Repuestos",
+      "price": 44100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 PLUS BLANCO - WUZIP GOLD (INCELL)",
+      "part": "26080740",
+      "category": "Repuestos",
+      "price": 38200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 PLUS BLANCO - WUZIP SILVER (INCELL)",
+      "part": "24160806",
+      "category": "Repuestos",
+      "price": 36300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 PLUS NEGRO - WUZIP BLACK (PREMIUM)",
+      "part": "26310729",
+      "category": "Repuestos",
+      "price": 44100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 PLUS NEGRO - WUZIP GOLD (INCELL)",
+      "part": "26310711",
+      "category": "Repuestos",
+      "price": 38200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  8 PLUS NEGRO - WUZIP SILVER (INCELL)",
+      "part": "26170644",
+      "category": "Repuestos",
+      "price": 36300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  X - REPART CALIDAD INCELL",
+      "part": "RWIP247839",
+      "category": "Repuestos",
+      "price": 42900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  X - WUZIP BLACK (HARD OLED)",
+      "part": "75002460",
+      "category": "Repuestos",
+      "price": 69200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  X - WUZIP SILVER (INCELL)",
+      "part": "75002459",
+      "category": "Repuestos",
+      "price": 51800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XR - REPART CALIDAD INCELL",
+      "part": "RWIP268417",
+      "category": "Repuestos",
+      "price": 37950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XR - WUZIP BLACK (INCELL)",
+      "part": "75002462",
+      "category": "Repuestos",
+      "price": 56300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XR - WUZIP SILVER (INCELL)",
+      "part": "26080742",
+      "category": "Repuestos",
+      "price": 41600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XS - WUZIP BLACK (HARD SOFT)",
+      "part": "75002465",
+      "category": "Repuestos",
+      "price": 72900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XS - WUZIP GOLD (HARD OLED)",
+      "part": "24260812",
+      "category": "Repuestos",
+      "price": 76600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XS - WUZIP SILVER (INCELL)",
+      "part": "75002463",
+      "category": "Repuestos",
+      "price": 46400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XS MAX - REPART CALIDAD INCELL",
+      "part": "RWIP247841",
+      "category": "Repuestos",
+      "price": 49500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XS MAX - WUZIP BLACK (HARD SOFT)",
+      "part": "75002468",
+      "category": "Repuestos",
+      "price": 80200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XS MAX - WUZIP GOLD (HARD OLED)",
+      "part": "24061266",
+      "category": "Repuestos",
+      "price": 65700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE  XS MAX - WUZIP SILVER (INCELL)",
+      "part": "75002466",
+      "category": "Repuestos",
+      "price": 53100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP268416",
+      "category": "Repuestos",
+      "price": 37950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 - WUZIP BLACK (OEM) - SIN IC",
+      "part": "26080710",
+      "category": "Repuestos",
+      "price": 76900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 - WUZIP GOLD (INCELL)",
+      "part": "26080712",
+      "category": "Repuestos",
+      "price": 57300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 - WUZIP SILVER (INCELL)",
+      "part": "75002469",
+      "category": "Repuestos",
+      "price": 41000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP278854",
+      "category": "Repuestos",
+      "price": 47850.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO - WUZIP BLACK (OEM) – CON IC",
+      "part": "75002473",
+      "category": "Repuestos",
+      "price": 145600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO - WUZIP GOLD (HARD OLED)",
+      "part": "75002472",
+      "category": "Repuestos",
+      "price": 85000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO - WUZIP SILVER (INCELL)",
+      "part": "75002471",
+      "category": "Repuestos",
+      "price": 57100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO MAX - REPART (CALIDAD HARD OLED) IC REMOVIBLE",
+      "part": "RWIP278793",
+      "category": "Repuestos",
+      "price": 90750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO MAX - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP278855",
+      "category": "Repuestos",
+      "price": 51150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO MAX - WUZIP BLACK (OEM) – CON IC",
+      "part": "75002476",
+      "category": "Repuestos",
+      "price": 218400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO MAX - WUZIP GOLD (HARD OLED)",
+      "part": "75002475",
+      "category": "Repuestos",
+      "price": 103300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 11 PRO MAX - WUZIP SILVER (INCELL)",
+      "part": "75002474",
+      "category": "Repuestos",
+      "price": 61500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 / 12 PRO - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP294584",
+      "category": "Repuestos",
+      "price": 185000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 / 12 PRO - REPART CALIDAD HARD OLED - IC REMOVIBLE",
+      "part": "RWIP254142",
+      "category": "Repuestos",
+      "price": 94050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 / 12 PRO - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP250061",
+      "category": "Repuestos",
+      "price": 52800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 / 12 PRO - WUZIP BLACK (OEM)  - SIN IC",
+      "part": "75002479",
+      "category": "Repuestos",
+      "price": 192300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 / 12 PRO - WUZIP GOLD (HARD OLED)",
+      "part": "75002478",
+      "category": "Repuestos",
+      "price": 106000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 / 12 PRO - WUZIP SILVER (INCELL)",
+      "part": "26080718",
+      "category": "Repuestos",
+      "price": 61900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 MINI - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP256221",
+      "category": "Repuestos",
+      "price": 79200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 MINI - WUZIP BLACK (OEM) – CON IC",
+      "part": "24080703",
+      "category": "Repuestos",
+      "price": 145600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 MINI - WUZIP SILVER (INCELL)",
+      "part": "2505053",
+      "category": "Repuestos",
+      "price": 80700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 PRO MAX - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP294583",
+      "category": "Repuestos",
+      "price": 185000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 PRO MAX - REPART (CALIDAD INCELL) IC REMOVIBLE",
+      "part": "RWIP256217",
+      "category": "Repuestos",
+      "price": 72600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 PRO MAX - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP256472",
+      "category": "Repuestos",
+      "price": 135300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 PRO MAX - WUZIP BLACK (OEM) – SIN IC",
+      "part": "75002482.",
+      "category": "Repuestos",
+      "price": 195700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 PRO MAX - WUZIP GOLD (HARD OLED)",
+      "part": "74002503",
+      "category": "Repuestos",
+      "price": 145200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 12 PRO MAX - WUZIP SILVER (INCELL)",
+      "part": "26010823",
+      "category": "Repuestos",
+      "price": 72700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP295362",
+      "category": "Repuestos",
+      "price": 192400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP256213",
+      "category": "Repuestos",
+      "price": 56100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP263207",
+      "category": "Repuestos",
+      "price": 128700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 - WUZIP BLACK (OEM) - CON IC",
+      "part": "25120102",
+      "category": "Repuestos",
+      "price": 188700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 - WUZIP BLACK (SOFT OLED) IC DIAGNOSTICO",
+      "part": "74002402",
+      "category": "Repuestos",
+      "price": 188700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 - WUZIP GOLD (HARD OLED)",
+      "part": "75002467",
+      "category": "Repuestos",
+      "price": 116200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 - WUZIP SILVER (INCELL)",
+      "part": "26080721",
+      "category": "Repuestos",
+      "price": 68400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 MINI - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP256209",
+      "category": "Repuestos",
+      "price": 77550.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 MINI - WUZIP BLACK (OEM) - CON IC",
+      "part": "24080706",
+      "category": "Repuestos",
+      "price": 436400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 MINI - WUZIP SILVER (INCELL)",
+      "part": "26010822",
+      "category": "Repuestos",
+      "price": 69800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP295360",
+      "category": "Repuestos",
+      "price": 209750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO - REPART (CALIDAD SOFT OLED) IC REMOVIBLE",
+      "part": "RWIP271807",
+      "category": "Repuestos",
+      "price": 145200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO - REPART CALIDAD HARD OLED - IC REMOVIBLE",
+      "part": "RWIP264310",
+      "category": "Repuestos",
+      "price": 113850.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP262516",
+      "category": "Repuestos",
+      "price": 66000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO - WUZIP BLACK (SOFT OLED) - IC DIAGNOSTICO",
+      "part": "26170632",
+      "category": "Repuestos",
+      "price": 207900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO - WUZIP GOLD (CALIDAD HARD OLED)",
+      "part": "74002502",
+      "category": "Repuestos",
+      "price": 131900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "74002501",
+      "category": "Repuestos",
+      "price": 69000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO MAX - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP295359",
+      "category": "Repuestos",
+      "price": 197500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO MAX - REPART (CALIDAD HARD OLED) IC REMOVIBLE",
+      "part": "RWIP267533",
+      "category": "Repuestos",
+      "price": 120450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO MAX - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP262073",
+      "category": "Repuestos",
+      "price": 79200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO MAX - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP270935",
+      "category": "Repuestos",
+      "price": 138600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO MAX - WUZIP BLACK (SOFT OLED) IC DIAGONOSTICO",
+      "part": "26170633",
+      "category": "Repuestos",
+      "price": 191200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO MAX - WUZIP GOLD (SOFT OLED)",
+      "part": "26080725",
+      "category": "Repuestos",
+      "price": 147400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 13 PRO MAX - WUZIP SILVER (INCELL)",
+      "part": "26170634",
+      "category": "Repuestos",
+      "price": 80600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP295363",
+      "category": "Repuestos",
+      "price": 203500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP256205",
+      "category": "Repuestos",
+      "price": 56100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP263208",
+      "category": "Repuestos",
+      "price": 128700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 - WUZIP SILVER (INCELL)",
+      "part": "75002485",
+      "category": "Repuestos",
+      "price": 68200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PLUS - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP256201",
+      "category": "Repuestos",
+      "price": 59400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PLUS - WUZIP BLACK (OEM) - CON IC",
+      "part": "74002406",
+      "category": "Repuestos",
+      "price": 160200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PLUS - WUZIP BLACK (SOFT OLED) - IC DIAGNOSTICO",
+      "part": "2609011",
+      "category": "Repuestos",
+      "price": 160200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PLUS - WUZIP SILVER (INCELL)",
+      "part": "75002486",
+      "category": "Repuestos",
+      "price": 69400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP295367",
+      "category": "Repuestos",
+      "price": 254150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO - WUZIP BLACK (SOFT OLED) – IC DIAGNOSTICO",
+      "part": "26170635",
+      "category": "Repuestos",
+      "price": 233800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO - WUZIP GOLD (SOFT OLED)",
+      "part": "26080727",
+      "category": "Repuestos",
+      "price": 179200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO - WUZIP SILVER (INCELL)",
+      "part": "24260801",
+      "category": "Repuestos",
+      "price": 76600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO MAX - R-TECH (SOFT-OLED) IC DIAGNOSTICO",
+      "part": "RWIP295361",
+      "category": "Repuestos",
+      "price": 265215.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO MAX - REPART CALIDAD HARD OLED - IC REMOVIBLE",
+      "part": "RWIP267536",
+      "category": "Repuestos",
+      "price": 110550.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO MAX - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP266142",
+      "category": "Repuestos",
+      "price": 95700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO MAX - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP269873",
+      "category": "Repuestos",
+      "price": 148500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO MAX - WUZIP BLACK (SOFT OLED) IC DIAGNOSTICO",
+      "part": "26080730",
+      "category": "Repuestos",
+      "price": 217300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO MAX - WUZIP GOLD (CALIDAD SOFT OLED)",
+      "part": "24260804",
+      "category": "Repuestos",
+      "price": 217300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 14 PRO MAX - WUZIP SILVER (INCELL)",
+      "part": "26080729",
+      "category": "Repuestos",
+      "price": 131200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 - REPART CALIDAD HARD OLED - IC REMOVIBLE",
+      "part": "RWIP278262",
+      "category": "Repuestos",
+      "price": 107250.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP267905",
+      "category": "Repuestos",
+      "price": 56100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP268151",
+      "category": "Repuestos",
+      "price": 161700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 - WUZIP BLACK (CALIDAD OEM) IC DIAGNOSTICO",
+      "part": "24260806",
+      "category": "Repuestos",
+      "price": 281300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 - WUZIP SILVER (INCELL)",
+      "part": "26080732",
+      "category": "Repuestos",
+      "price": 75400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PLUS - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP266513",
+      "category": "Repuestos",
+      "price": 97350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PLUS - WUZIP BLACK (CALIDAD OEM) – CON IC",
+      "part": "24270803",
+      "category": "Repuestos",
+      "price": 309100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PLUS - WUZIP SILVER (INCELL)",
+      "part": "24270801",
+      "category": "Repuestos",
+      "price": 93800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP271809",
+      "category": "Repuestos",
+      "price": 163350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO - WUZIP BLACK (SOFT OLED) - IC DIAGNOSTICO",
+      "part": "26170637",
+      "category": "Repuestos",
+      "price": 323400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO - WUZIP GOLD (SOFT OLED)",
+      "part": "26080734",
+      "category": "Repuestos",
+      "price": 174600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO - WUZIP SILVER (INCELL)",
+      "part": "26080733",
+      "category": "Repuestos",
+      "price": 75600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO MAX - REPART CALIDAD HARD OLED - IC REMOVIBLE",
+      "part": "RWIP278259",
+      "category": "Repuestos",
+      "price": 107250.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO MAX - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP270936",
+      "category": "Repuestos",
+      "price": 148500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO MAX - REPART SELECT INCELL - IC REMOVIBLE",
+      "part": "RWIP266521",
+      "category": "Repuestos",
+      "price": 97350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO MAX - WUZIP BLACK (SOFT OLED) - IC DIAGNOSTICO",
+      "part": "26170638",
+      "category": "Repuestos",
+      "price": 359400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO MAX - WUZIP GOLD (CALIDAD SOFT OLED)",
+      "part": "26080735",
+      "category": "Repuestos",
+      "price": 225900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 15 PRO MAX - WUZIP SILVER (INCELL)",
+      "part": "26080736",
+      "category": "Repuestos",
+      "price": 108500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 - REPART (CALIDAD HARD OLED) - IC REMOVIBLE",
+      "part": "RWIP283842",
+      "category": "Repuestos",
+      "price": 113850.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 - REPART (CALIDAD INCELL) - IC REMOVIBLE",
+      "part": "RWIP283847",
+      "category": "Repuestos",
+      "price": 84150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 - REPART (CALIDAD SOFT OLED)  - IC REMOVIBLE",
+      "part": "RWIP283841",
+      "category": "Repuestos",
+      "price": 193050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 - WUZIP BLACK (SOFT OLED) - IC DIAGNOSTICO",
+      "part": "26310761",
+      "category": "Repuestos",
+      "price": 301400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 - WUZIP GOLD (SOFT OLED)",
+      "part": "26030801",
+      "category": "Repuestos",
+      "price": 162200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 - WUZIP SILVER (INCELL)",
+      "part": "26030802",
+      "category": "Repuestos",
+      "price": 79800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PLUS - WUZIP BLACK (SOFT OLED) – IC DIAGNOSTICO",
+      "part": "24061265",
+      "category": "Repuestos",
+      "price": 291100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PLUS - WUZIP GOLD (SOFT OLED)",
+      "part": "26030807",
+      "category": "Repuestos",
+      "price": 150200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PRO - REPART CALIDAD SOFT OLED  - IC REMOVIBLE",
+      "part": "RWIP289984",
+      "category": "Repuestos",
+      "price": 183150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PRO - REPART SELECT INCELL - IC REMOVIBLE",
+      "part": "RWIP287546",
+      "category": "Repuestos",
+      "price": 103950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PRO - WUZIP BLACK (SOFT OLED) - IC DIAGNOSTICO",
+      "part": "26170639",
+      "category": "Repuestos",
+      "price": 352300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PRO MAX - REPART CALIDAD SOFT OLED ULTRA - IC REMOVIBLE",
+      "part": "RWIP294685",
+      "category": "Repuestos",
+      "price": 277200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PRO MAX - REPART HARD OLED - IC REMOVIBLE",
+      "part": "RWIP296639",
+      "category": "Repuestos",
+      "price": 103950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PRO MAX - REPART SELECT INCELL - IC REMOVIBLE",
+      "part": "RWIP287547",
+      "category": "Repuestos",
+      "price": 103950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 16 PRO MAX - WUZIP BLACK (SOFT OLED) - IC DIAGNOSTICO",
+      "part": "26080737",
+      "category": "Repuestos",
+      "price": 431600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP289993",
+      "category": "Repuestos",
+      "price": 183150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 - WUZIP BLACK (SOFT OLED) – IC DIAGNOSTICO",
+      "part": "26110503",
+      "category": "Repuestos",
+      "price": 329400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 - WUZIP GOLD (SOFT OLED)",
+      "part": "26310797",
+      "category": "Repuestos",
+      "price": 192400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 - WUZIP SILVER (INCELL)",
+      "part": "26110501",
+      "category": "Repuestos",
+      "price": 174100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO  - WUZIP BLACK (SOFT OLED) – IC DIAGNOSTICO",
+      "part": "26010801",
+      "category": "Repuestos",
+      "price": 378800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO - REPART CALIDAD INCELL - IC REMOVIBLE",
+      "part": "RWIP295486",
+      "category": "Repuestos",
+      "price": 110550.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO - REPART CALIDAD SOFT OLED - IC REMOVIBLE",
+      "part": "RWIP289994",
+      "category": "Repuestos",
+      "price": 183150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO - WUZIP GOLD (SOFT OLED)",
+      "part": "26310799",
+      "category": "Repuestos",
+      "price": 201900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO - WUZIP SILVER (INCELL)",
+      "part": "26110504",
+      "category": "Repuestos",
+      "price": 117900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO MAX - REPART CALIDAD HARD OLED- IC REMOVIBLE",
+      "part": "RWIP296642",
+      "category": "Repuestos",
+      "price": 169950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO MAX - REPART CALIDAD INCELL- IC REMOVIBLE",
+      "part": "RWIP295487",
+      "category": "Repuestos",
+      "price": 110550.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO MAX - REPART CALIDAD SOFT OLED ULTRA - IC REMOVIBLE",
+      "part": "RWIP290748",
+      "category": "Repuestos",
+      "price": 333300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO MAX - WUZIP BLACK (SOFT OLED) – IC DIAGNOSTICO",
+      "part": "26010804",
+      "category": "Repuestos",
+      "price": 476400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO MAX - WUZIP GOLD (SOFT OLED)",
+      "part": "26010803",
+      "category": "Repuestos",
+      "price": 353800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO IPHONE 17 PRO MAX - WUZIP SILVER (INCELL)",
+      "part": "26110507",
+      "category": "Repuestos",
+      "price": 117900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG  K4 2017 C/MARCO FLEX LARGO M160  (CALIDAD OLED)",
+      "part": "MLGK42017LARGO",
+      "category": "Repuestos",
+      "price": 5675.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K11 PLUS LM-X410 S/MARCO - (CALIDAD ORIGINAL)",
+      "part": "MLGK11PLSM.",
+      "category": "Repuestos",
+      "price": 24700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K20 2019 S/MARCO - (CALIDAD OLED)",
+      "part": "LLGK20SM.",
+      "category": "Repuestos",
+      "price": 29800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K22 / K22 PLUS - S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310739",
+      "category": "Repuestos",
+      "price": 27200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K40S S/MARCO - (CALIDAD OLED)",
+      "part": "MLGK40SSM",
+      "category": "Repuestos",
+      "price": 28090.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K40S X430 - S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24300812",
+      "category": "Repuestos",
+      "price": 27400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K42 / K52 / K62 - S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170645",
+      "category": "Repuestos",
+      "price": 31000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K42 C/MARCO",
+      "part": "MLK42CM.",
+      "category": "Repuestos",
+      "price": 31785.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K51 C/MARCO Y SENSOR (CALIDAD OLED)",
+      "part": "MLGK51CMS",
+      "category": "Repuestos",
+      "price": 36515.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K51 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210807",
+      "category": "Repuestos",
+      "price": 30100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO LG K61 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25080901",
+      "category": "Repuestos",
+      "price": 27700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E6 PLUS XT2025 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0006",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E6 PLUS XT2025 S/MARCO - WUZIP GOLD (INCELL)",
+      "part": "91929044",
+      "category": "Repuestos",
+      "price": 22300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E6S / E6I XT2053 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0007",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E6S / E6I XT2053 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170646",
+      "category": "Repuestos",
+      "price": 28800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E7 POWER / E71 POWER XT2097 - C/MARCO -  WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210815",
+      "category": "Repuestos",
+      "price": 28600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E7 XT2095 / E7I / E7I POWER S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0009",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E7 XT2095 / E7I / E7I POWER S/MARCO - WUZIP GOLD (OLED)",
+      "part": "15441190",
+      "category": "Repuestos",
+      "price": 23000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E7 XT2095 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210813",
+      "category": "Repuestos",
+      "price": 26600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E7PLUS / G9 / G9 PLAY XT2081 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0008",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E7PLUS / G9 PLAY XT2081 - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310771",
+      "category": "Repuestos",
+      "price": 22900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO  E7PLUS XT2081 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080615",
+      "category": "Repuestos",
+      "price": 29100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E13 XT2345 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210811",
+      "category": "Repuestos",
+      "price": 28100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E13 XT2345 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0001",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E13 XT2345 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20008820",
+      "category": "Repuestos",
+      "price": 26200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E14 XT2421 / G04 / G04S / G24 / G24 POWER S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0002",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E14 XT2421 / G04 /G04S / G24 / G24 POWER - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "24131101",
+      "category": "Repuestos",
+      "price": 27700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E14 XT2421 / G04 /G04S / G24 / G24 POWER - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26310732",
+      "category": "Repuestos",
+      "price": 24700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E14 XT2421 C/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310743",
+      "category": "Repuestos",
+      "price": 28500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E15 XT2523 / G05 / G15 / G15 POWER S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0051",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E15 XT2523 / G05 XT2523 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "25260321",
+      "category": "Repuestos",
+      "price": 27800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E15 XT2523 / G05 XT2523 S/MARCO - WUZIP SILVER (CALIDAD OLED) - BOLSA",
+      "part": "26310740",
+      "category": "Repuestos",
+      "price": 27500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E20 XT2155 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080616",
+      "category": "Repuestos",
+      "price": 30700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E20 XT2155 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0003",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E20 XT2155 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080528",
+      "category": "Repuestos",
+      "price": 24000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E22 / E22I XT2239 - WUZIP GOLD (CALIDAD OLED)",
+      "part": "20001021",
+      "category": "Repuestos",
+      "price": 23700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E22 / E22I XT2239 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0004",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E22 XT2239 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26010913",
+      "category": "Repuestos",
+      "price": 27300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E32 XT222 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310744",
+      "category": "Repuestos",
+      "price": 32200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E32 XT2227 / G22 XT2231 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "15441188",
+      "category": "Repuestos",
+      "price": 28300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E40 / E30 XT2159 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "57710009",
+      "category": "Repuestos",
+      "price": 30300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO E40 / E30 XT2159 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0005",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 FUSION XT2243 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "25110201",
+      "category": "Repuestos",
+      "price": 159200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 FUSION XT2243 S/MARCO - WUZIP BLACK (CALIDAD OLED)",
+      "part": "55929514",
+      "category": "Repuestos",
+      "price": 102900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 FUSION XT2243 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24230801",
+      "category": "Repuestos",
+      "price": 83800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 NEO XT2245 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "20001023",
+      "category": "Repuestos",
+      "price": 150300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 NEO XT2245 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26310780",
+      "category": "Repuestos",
+      "price": 45000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 PRO XT2201 S/MARCO - WUZIP BLACK (CALIDAD OLED)",
+      "part": "55929533",
+      "category": "Repuestos",
+      "price": 91000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 PRO XT2201 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24230802",
+      "category": "Repuestos",
+      "price": 34600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 XT2203 S/MARCO - WUZIP BLACK (CALIDAD OLED)",
+      "part": "55929532",
+      "category": "Repuestos",
+      "price": 87700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 30 XT2203 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24230803",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 NEO XT2307 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24160912",
+      "category": "Repuestos",
+      "price": 102500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 NEO XT2307 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26200402",
+      "category": "Repuestos",
+      "price": 50200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 NEO XT2307 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0060",
+      "category": "Repuestos",
+      "price": 92400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 NEO XT2307 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24131001",
+      "category": "Repuestos",
+      "price": 89900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 NEO XT2307 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24160922",
+      "category": "Repuestos",
+      "price": 40200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 PRO XT2301 / X40 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "26170648",
+      "category": "Repuestos",
+      "price": 199200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 PRO XT2301 C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0065",
+      "category": "Repuestos",
+      "price": 194700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 PRO XT2301 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0064",
+      "category": "Repuestos",
+      "price": 112200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 XT2303 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24160911",
+      "category": "Repuestos",
+      "price": 145600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 40 XT2303 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0056",
+      "category": "Repuestos",
+      "price": 112200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 50 / 50 PRO XT2403 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "26080644",
+      "category": "Repuestos",
+      "price": 63300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 50 FUSION C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0190",
+      "category": "Repuestos",
+      "price": 105600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 50 NEO S/MARCO - WUZIP GOLD (ORIGINAL NEW PREMIUM)",
+      "part": "26080659",
+      "category": "Repuestos",
+      "price": 114700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 50 ULTRA / X50 ULTRA XT2401 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24061241",
+      "category": "Repuestos",
+      "price": 218900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 50 ULTRA / X50 ULTRA XT2401 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0069",
+      "category": "Repuestos",
+      "price": 201300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 50 ULTRA / X50 ULTRA XT2401 S/MARCO - WUZIP BLACK (OEM)",
+      "part": "26080597",
+      "category": "Repuestos",
+      "price": 186800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 50 XT2407 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0066",
+      "category": "Repuestos",
+      "price": 103950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 60 S/MARCO - WUZIP BLACK (OEM)",
+      "part": "26150111",
+      "category": "Repuestos",
+      "price": 74000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 60 S/MARCO - WUZIP SILVER (INCELL)",
+      "part": "26150104",
+      "category": "Repuestos",
+      "price": 63500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO EDGE 70 S/MARCO - WUZIP GOLD (ORIGINAL NEW PREMIUM)",
+      "part": "26080660",
+      "category": "Repuestos",
+      "price": 113700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G MAX 5G S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0194",
+      "category": "Repuestos",
+      "price": 118800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G04 / G04S / G24 / G24 POWER / E14 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "26310783",
+      "category": "Repuestos",
+      "price": 25700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G04 / G04S / G24 / G24 POWER / E14 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310788",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G04 / G04S / G24 / G24 POWER / E14 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "25061110",
+      "category": "Repuestos",
+      "price": 16600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G04 XT2421 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080620",
+      "category": "Repuestos",
+      "price": 25000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G06 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0195",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G13 / G23 / G34 / G45 / G53 XT2331 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0010",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G13 / G23 / G34 / G45 / G53 XT2331 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26010824",
+      "category": "Repuestos",
+      "price": 24400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G13 / G23 / G34 / G45 / G53 XT2331 S/MARCO - WUZIP SILVER (CALIDAD OLED) - BOLSA",
+      "part": "25061120",
+      "category": "Repuestos",
+      "price": 27500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G13 XT2331 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170651",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G14 / G54 / G54 POWER / G55 / G64 S/MARCO  - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25120501",
+      "category": "Repuestos",
+      "price": 21600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G14 / G54 / G54 POWER / G55 / G64 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0071",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G14 XT2341 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080618",
+      "category": "Repuestos",
+      "price": 33100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G15 / G15 POWER XT2521 / E15 / G05 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0072",
+      "category": "Repuestos",
+      "price": 28050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G15 / G15 POWER XT2521 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25260320",
+      "category": "Repuestos",
+      "price": 27800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G15 / G15 POWER XT2521 S/MARCO - WUZIP SILVER (CALIDAD OLED) - BOLSA",
+      "part": "25061130",
+      "category": "Repuestos",
+      "price": 26200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G17 /G17 POWER S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080657",
+      "category": "Repuestos",
+      "price": 28500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G17 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0196",
+      "category": "Repuestos",
+      "price": 39600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G20 / G10 / G30 /G10 POWER XT2128 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0011",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G20 XT2128 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170652",
+      "category": "Repuestos",
+      "price": 30700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G20/G10/G30/G10 POWER XT2128/9 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24010702",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G20/G10/G30/G10 POWER XT2128/9 S/MARCO - WUZIP SILVER (CALIDAD OLED)",
+      "part": "25061125",
+      "category": "Repuestos",
+      "price": 22400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G200 XT2175 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080614",
+      "category": "Repuestos",
+      "price": 39200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G22 XT2231 - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "25061112",
+      "category": "Repuestos",
+      "price": 24700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G22 XT2231 / E32 / E32S / E22S S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0012",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G22 XT2231 / E32 XT2227 - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26010829",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G22 XT2231 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170653",
+      "category": "Repuestos",
+      "price": 31600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G23 XT2333 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170654",
+      "category": "Repuestos",
+      "price": 29000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G24 / G24 POWER XT2423 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080619",
+      "category": "Repuestos",
+      "price": 32200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G30 XT2129 - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24010710",
+      "category": "Repuestos",
+      "price": 25600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G30 XT2129 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080621",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G31 / G41 / G71 XT2173 S/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0073",
+      "category": "Repuestos",
+      "price": 84150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G31 / G41 / G71 XT2173 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "24230804",
+      "category": "Repuestos",
+      "price": 83300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G31 / G41 / G71 XT2173 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24130901",
+      "category": "Repuestos",
+      "price": 58400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G31 / G41 / G71 XT2173 S/MARCO - WUZIP SILVER (CALIDAD INCELL) - BOLSA",
+      "part": "25150501",
+      "category": "Repuestos",
+      "price": 26900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G31 XT2173 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310745",
+      "category": "Repuestos",
+      "price": 84300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G32 XT2235 / G73 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080692",
+      "category": "Repuestos",
+      "price": 32400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G32 XT2235 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0013",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G35 XT2433 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0074",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G35 XT2433 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310759",
+      "category": "Repuestos",
+      "price": 29300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G42 XT2233 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0075",
+      "category": "Repuestos",
+      "price": 84150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G42 XT2233 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "55002251",
+      "category": "Repuestos",
+      "price": 86700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G42 XT2233 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24260950",
+      "category": "Repuestos",
+      "price": 28100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G50 XT2137 S/MARCO - (CALIDAD ORIGINAL)",
+      "part": "L2085",
+      "category": "Repuestos",
+      "price": 18625.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G52 / G82 / EDGE 2022 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24230805",
+      "category": "Repuestos",
+      "price": 29800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G52 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "55929513",
+      "category": "Repuestos",
+      "price": 114700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G52 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26310784",
+      "category": "Repuestos",
+      "price": 90800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G56 5G / G66 5G S/MARCO - WUZIP BLACK (OEM)",
+      "part": "26080646",
+      "category": "Repuestos",
+      "price": 40400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G56 5G / G66 5G S/MARCO - WUZIP GOLD (OLED)",
+      "part": "26080648",
+      "category": "Repuestos",
+      "price": 30600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G56 XT2529 / G66 C/MARCO - R-TECH BLACK (ORIGINAL) DAZZLING BLUE",
+      "part": "RT0186",
+      "category": "Repuestos",
+      "price": 77550.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G56 XT2529 / G66 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0187",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G60 /  G60S  / G51 / G40 FUSION XT2133 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080703",
+      "category": "Repuestos",
+      "price": 30200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G60 / G60S / G51 XT2133 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0014",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G60 XT2133 C/MARCO - (CALIDAD OLED)",
+      "part": "MMOTG60CM.",
+      "category": "Repuestos",
+      "price": 41950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G67 5G S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0197",
+      "category": "Repuestos",
+      "price": 118800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G7 PLAY XT1952 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "26310736",
+      "category": "Repuestos",
+      "price": 26100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G7 PLAY XT1952 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24271201",
+      "category": "Repuestos",
+      "price": 22100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G7 POWER XT1955 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "48101091",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G72 XT2095 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26010915",
+      "category": "Repuestos",
+      "price": 91150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G72 XT2095 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26010999",
+      "category": "Repuestos",
+      "price": 33150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G75 XT2437 / G POWER - XT2015 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0078",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G75 XT2437 / G POWER XT2515 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080641",
+      "category": "Repuestos",
+      "price": 30600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G8 PLUS XT2019 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26310709",
+      "category": "Repuestos",
+      "price": 29000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G8 PLUS XT2019 S/MARCO – WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "26310727",
+      "category": "Repuestos",
+      "price": 28500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G8 POWER LITE XT2055 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26010814",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G8 POWER LITE XT2055 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25100602",
+      "category": "Repuestos",
+      "price": 25400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G8 POWER XT2041 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24010820",
+      "category": "Repuestos",
+      "price": 28400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G8 XT2045 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24010835",
+      "category": "Repuestos",
+      "price": 26600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G84 XT2347 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0083",
+      "category": "Repuestos",
+      "price": 92400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G84 XT2347 S/MARCO - WUZIP BLACK (OEM)",
+      "part": "26080582",
+      "category": "Repuestos",
+      "price": 74000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G84 XT2347 S/MARCO - WUZIP GOLD (OLED)",
+      "part": "24081203",
+      "category": "Repuestos",
+      "price": 82800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G84 XT2347 S/MARCO - WUZIP SILVER (INCELL)",
+      "part": "24160906",
+      "category": "Repuestos",
+      "price": 30000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G85 XT2429 / EDGE 50 FUSION S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0084",
+      "category": "Repuestos",
+      "price": 89100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G85 XT2429 / EDGE 50 FUSION S/MARCO - WUZIP BLACK (OEM)",
+      "part": "26310733",
+      "category": "Repuestos",
+      "price": 84200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G86 5G / G86 POWER S/MARCO - WUZIP BLACK (OEM)",
+      "part": "26150112",
+      "category": "Repuestos",
+      "price": 96500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G86 5G / G86 POWER S/MARCO - WUZIP SILVER (INCELL)",
+      "part": "26150105",
+      "category": "Repuestos",
+      "price": 48400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G86 5G XT2527 / G86 POWER C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0188",
+      "category": "Repuestos",
+      "price": 105600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G86 5G XT2527 / G86 POWER S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0189",
+      "category": "Repuestos",
+      "price": 89100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G9 PLUS XT2087 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210818",
+      "category": "Repuestos",
+      "price": 37100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G9 PLUS XT2087 S/MARCO- WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080669",
+      "category": "Repuestos",
+      "price": 28400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G9 POWER XT2091 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210819",
+      "category": "Repuestos",
+      "price": 33600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G9 POWER XT2091 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "25050201",
+      "category": "Repuestos",
+      "price": 30800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO G9 POWER XT2091 S/MARCO - WUZIP GOLD (OLED)",
+      "part": "24220803",
+      "category": "Repuestos",
+      "price": 29900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO ONE ACTION / VISION XT2013 S/MARCO - (CALIDAD OLED)",
+      "part": "MMOTONEAC",
+      "category": "Repuestos",
+      "price": 68985.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO ONE ACTION / VISION XT2013 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24131006",
+      "category": "Repuestos",
+      "price": 102000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO ONE ACTION / VISION XT2013 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "57710002",
+      "category": "Repuestos",
+      "price": 87400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO ONE FUSION XT2073 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "57710004",
+      "category": "Repuestos",
+      "price": 24700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO ONE HYPER XT2027 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "57710006",
+      "category": "Repuestos",
+      "price": 28100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO ONE ZOOM  XT2010 S/MARCO - (CALIDAD OLED)",
+      "part": "MMOTONEZOOM",
+      "category": "Repuestos",
+      "price": 51075.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO MOTO ONE ZOOM XT2010 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "57710007",
+      "category": "Repuestos",
+      "price": 61500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO REALME C35 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24300769",
+      "category": "Repuestos",
+      "price": 30200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO REALME NOTE 50 / C51 / C53 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25260361",
+      "category": "Repuestos",
+      "price": 27800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A01 A015 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24010843",
+      "category": "Repuestos",
+      "price": 25100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A01 CORE A013 C/MARCO - SERVICE PACK",
+      "part": "MSAMA01CORESP",
+      "category": "Repuestos",
+      "price": 33915.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A01 CORE A013 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310712",
+      "category": "Repuestos",
+      "price": 23300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A02 A022 / A12 A125 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0016",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A02 A022 / A12 A125 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "26310787",
+      "category": "Repuestos",
+      "price": 24000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A02 A022 / A12 A125 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080535",
+      "category": "Repuestos",
+      "price": 24400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A02S A025 / A03 / A03S / A04E S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0017",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A02S A025 C/ MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210843",
+      "category": "Repuestos",
+      "price": 30500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A03 A035F / A02S / A03S / A04E S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080709",
+      "category": "Repuestos",
+      "price": 24400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A03 A035F C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "17142004",
+      "category": "Repuestos",
+      "price": 30100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A03 CORE A032F S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0018",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A03 CORE A032F S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "99125005",
+      "category": "Repuestos",
+      "price": 24300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A03S A037F/M C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "17142005",
+      "category": "Repuestos",
+      "price": 32300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04 A045F C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0019",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04 A045F C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210844",
+      "category": "Repuestos",
+      "price": 33200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04 A045F S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0020",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04 A045F S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080708",
+      "category": "Repuestos",
+      "price": 25900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04E A042 / A02S / A03 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20009960",
+      "category": "Repuestos",
+      "price": 31100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04E A042 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080507",
+      "category": "Repuestos",
+      "price": 31100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04E A042 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0021",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04S A047 / A04 CORE S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0022",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04S A047 / A04 CORE S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "24081210",
+      "category": "Repuestos",
+      "price": 24200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A04S A047 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210846",
+      "category": "Repuestos",
+      "price": 27500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05 A055 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0086",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05 A055 S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0087",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05 A055 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "99121529",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05 A055 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080705",
+      "category": "Repuestos",
+      "price": 26800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05 A055 S/MARCO - WUZIP SILVER (CALIDAD INCELL) - BOLSA",
+      "part": "25061103",
+      "category": "Repuestos",
+      "price": 18400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05S A057F C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210847",
+      "category": "Repuestos",
+      "price": 34500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05S A057F S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0088",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05S A057F S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0089",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A05S A057F S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24160901",
+      "category": "Repuestos",
+      "price": 28100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A06 A065F C/MARCO - WUZIP SILVER (CALIDAD OLED)",
+      "part": "26010807",
+      "category": "Repuestos",
+      "price": 28800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A06 A065F S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0090",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A06 A065F S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24061221",
+      "category": "Repuestos",
+      "price": 28100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A06 A065F S/MARCO - WUZIP SILVER (CALIDAD OLED)",
+      "part": "26080545",
+      "category": "Repuestos",
+      "price": 25700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A07 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26150109",
+      "category": "Repuestos",
+      "price": 29800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A07 SM-A075M C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0181",
+      "category": "Repuestos",
+      "price": 28050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A07 SM-A075M S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0180",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A07 SM-A076B C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0198",
+      "category": "Repuestos",
+      "price": 28050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A10 A105 / M10 A105F C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0023",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A10 A105 / M10 A105F S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20001095",
+      "category": "Repuestos",
+      "price": 25100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A10 A105 /M10 A105F/M105 - SERVICE PACK (M304)",
+      "part": "MSAMA10CMSP",
+      "category": "Repuestos",
+      "price": 35575.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A10 A105 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080508",
+      "category": "Repuestos",
+      "price": 28500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A10S A107 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080509",
+      "category": "Repuestos",
+      "price": 30600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A10S A107 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0025",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A10S A107 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "91929510",
+      "category": "Repuestos",
+      "price": 25500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A11 / M11 A115 C/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "26310728",
+      "category": "Repuestos",
+      "price": 32000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A11 / M11 A115 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24121201",
+      "category": "Repuestos",
+      "price": 32800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A11 / M11 A115 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0026",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A11 / M11 A115 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24010708",
+      "category": "Repuestos",
+      "price": 22400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A12 A125F / A12 NACHO C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310747",
+      "category": "Repuestos",
+      "price": 28400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A12 A125F S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080702",
+      "category": "Repuestos",
+      "price": 25700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A13 A135F 4G / A13S A137 4G C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0027",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A13 A135F 4G / A13S A137 4G C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080593",
+      "category": "Repuestos",
+      "price": 30900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A13 A135F 4G / A13S A137 4G S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "24131106",
+      "category": "Repuestos",
+      "price": 22400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A13 A135F 4G / A13S A137 4G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL) (FLEX M236B)",
+      "part": "26080674",
+      "category": "Repuestos",
+      "price": 25000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A13 A136 5G S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0029",
+      "category": "Repuestos",
+      "price": 21450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A14 A145 4G S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0030",
+      "category": "Repuestos",
+      "price": 31350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A14 A145 4G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "91929512",
+      "category": "Repuestos",
+      "price": 27600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A14 A146 5G (40 PINES) S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0031",
+      "category": "Repuestos",
+      "price": 31350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A14 A146 5G (48 PINES) S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20001009",
+      "category": "Repuestos",
+      "price": 28200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A15 4G A155 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0092",
+      "category": "Repuestos",
+      "price": 95700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A15 4G A155 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080680",
+      "category": "Repuestos",
+      "price": 101200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A15 4G A155 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26080675",
+      "category": "Repuestos",
+      "price": 29900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A15 4G A155 S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0091",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A16 4G A165 / A16 5G A166 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26310776",
+      "category": "Repuestos",
+      "price": 88200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A16 4G A165 / A16 5G A166 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24061222",
+      "category": "Repuestos",
+      "price": 28600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A16 A165 4G C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26010808",
+      "category": "Repuestos",
+      "price": 30900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A16 A165 4G LTE C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0094-4GLTE",
+      "category": "Repuestos",
+      "price": 89100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A16 A166 5G C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0094-5G",
+      "category": "Repuestos",
+      "price": 89100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A16 A166 S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0095",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A16 A166 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24081213",
+      "category": "Repuestos",
+      "price": 138300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A17 4G SM-A175F C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0182",
+      "category": "Repuestos",
+      "price": 28050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A17 5G S/MARCO - WUZIP SILVER (CALIDAD INCELL) - BOLSA",
+      "part": "26150108",
+      "category": "Repuestos",
+      "price": 32500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A17 5G SM-A176B C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0184",
+      "category": "Repuestos",
+      "price": 89100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A17 5G SM-A176F S/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0185",
+      "category": "Repuestos",
+      "price": 87450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A17 5G SM-A176F S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0183",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A20 A205F C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24180701",
+      "category": "Repuestos",
+      "price": 79600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A20S A207F C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "17142018",
+      "category": "Repuestos",
+      "price": 29400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A20S A207F S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0032",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A20S A207F S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "41550087",
+      "category": "Repuestos",
+      "price": 24400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A21S A217 C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0033",
+      "category": "Repuestos",
+      "price": 36300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A21S A217 C/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "26080575",
+      "category": "Repuestos",
+      "price": 32000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A21S A217 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080529",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A21S A217 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0034",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A21S A217 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080511",
+      "category": "Repuestos",
+      "price": 24700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A22 A225 4G C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26010826",
+      "category": "Repuestos",
+      "price": 75700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A22 A225 4G C/MARCO - WUZIP SILVER (INCELL) SIN HUELLA",
+      "part": "6072402",
+      "category": "Repuestos",
+      "price": 31500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A22 A226 5G C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0102",
+      "category": "Repuestos",
+      "price": 31350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A22 A226 5G C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080534",
+      "category": "Repuestos",
+      "price": 34300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A23 4G / A13 4G / A23 5G / M13 / M23 / M33 (M336B) S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0036",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A23 4G / A23 5G / M23 / M33 (M336B) C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0035",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A23 4G A235F C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "91929530",
+      "category": "Repuestos",
+      "price": 33200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A23 5G A236 (A236U/B) S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0038",
+      "category": "Repuestos",
+      "price": 31350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A23 5G A236 S/MARCO - (CALIDAD RF)",
+      "part": "107082129321",
+      "category": "Repuestos",
+      "price": 25600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A23 5G A236 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "24131108",
+      "category": "Repuestos",
+      "price": 27500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A23 5G A236 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99121518",
+      "category": "Repuestos",
+      "price": 24700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A24 A245 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0106",
+      "category": "Repuestos",
+      "price": 95700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A24 A245 C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0107",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A24 A245 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "91924128",
+      "category": "Repuestos",
+      "price": 99500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A24 A245 S/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0104",
+      "category": "Repuestos",
+      "price": 94050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A24 A245 S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0105",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A24 A245 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "26080687",
+      "category": "Repuestos",
+      "price": 102500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A24 A245 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26080555",
+      "category": "Repuestos",
+      "price": 26100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0110",
+      "category": "Repuestos",
+      "price": 95700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0111",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24160918",
+      "category": "Repuestos",
+      "price": 182400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24271202",
+      "category": "Repuestos",
+      "price": 32100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26080604",
+      "category": "Repuestos",
+      "price": 32100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 S/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0108",
+      "category": "Repuestos",
+      "price": 94050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24160902",
+      "category": "Repuestos",
+      "price": 27200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A25 A256 S/MARCO R-TECH SILVER (INCELL)",
+      "part": "RT0109",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A26 5G S/MARCO - WUZIP SILVER (CALIDAD INCELL) - BOLSA",
+      "part": "26150107",
+      "category": "Repuestos",
+      "price": 27500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A26 A266B C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0199",
+      "category": "Repuestos",
+      "price": 34650.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30 A305 / A50 A505 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24271203",
+      "category": "Repuestos",
+      "price": 69100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30 A305 / A50 A505 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0128",
+      "category": "Repuestos",
+      "price": 130350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30 A305 / A50 A505 S/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0129",
+      "category": "Repuestos",
+      "price": 67650.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30 A305 / A50 A505 S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0130",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30 A305 / A50 A505 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24131007",
+      "category": "Repuestos",
+      "price": 25800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30 A305 / A50 A505 S/MARCO - WUZIP SILVER (INCELL)",
+      "part": "91929516",
+      "category": "Repuestos",
+      "price": 27500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30S A307 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24131008",
+      "category": "Repuestos",
+      "price": 70200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A30S A307 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26310704",
+      "category": "Repuestos",
+      "price": 27300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A31 A315 C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0040",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A31 A315 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080568",
+      "category": "Repuestos",
+      "price": 79000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A31 A315 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26080514",
+      "category": "Repuestos",
+      "price": 31500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A32 A325 4G C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0042",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A32 A325 4G C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080706",
+      "category": "Repuestos",
+      "price": 76900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A32 A325 4G C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "20001014",
+      "category": "Repuestos",
+      "price": 23100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A32 A326 5G C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "84477111",
+      "category": "Repuestos",
+      "price": 28900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A32 A326 5G S/MARCO - (CALIDAD RF)",
+      "part": "107082087201",
+      "category": "Repuestos",
+      "price": 33300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A33 5G - A336 C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0114",
+      "category": "Repuestos",
+      "price": 34650.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A33 A336 5G C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24081217",
+      "category": "Repuestos",
+      "price": 182000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A33 A336 5G C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26310770",
+      "category": "Repuestos",
+      "price": 80800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A33 A336 5G C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24131010",
+      "category": "Repuestos",
+      "price": 36500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A34 A346 5G C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0117",
+      "category": "Repuestos",
+      "price": 102300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A34 A346 5G C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0118",
+      "category": "Repuestos",
+      "price": 34650.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A34 A346 5G C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "20001027",
+      "category": "Repuestos",
+      "price": 106400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A34 A346 5G C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24190902",
+      "category": "Repuestos",
+      "price": 36700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A34 A346 5G S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0116",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A35 A356 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "26310791",
+      "category": "Repuestos",
+      "price": 187600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A35 A356 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26310785",
+      "category": "Repuestos",
+      "price": 77400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A35 A356 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24160903",
+      "category": "Repuestos",
+      "price": 33600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A36 A366 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0126",
+      "category": "Repuestos",
+      "price": 79200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A36 A366 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0123",
+      "category": "Repuestos",
+      "price": 226050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A36 A366 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "25260301",
+      "category": "Repuestos",
+      "price": 145600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A36 A366 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "25150502",
+      "category": "Repuestos",
+      "price": 43900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A36 C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0125",
+      "category": "Repuestos",
+      "price": 229350.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A37 C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0200",
+      "category": "Repuestos",
+      "price": 235950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A37 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0201",
+      "category": "Repuestos",
+      "price": 87450.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A50 A505 C/MARCO - WUZIP GOLD (OLED)",
+      "part": "99121519",
+      "category": "Repuestos",
+      "price": 72700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A50 A505 C/MARCO - WUZIP SILVER (INCELL)",
+      "part": "26170665",
+      "category": "Repuestos",
+      "price": 30500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0138",
+      "category": "Repuestos",
+      "price": 77550.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 C/MARCO - WUZIP BLACK (OEM ORIGINAL)",
+      "part": "22301017",
+      "category": "Repuestos",
+      "price": 151000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 C/MARCO - WUZIP GOLD (OLED)",
+      "part": "12062024",
+      "category": "Repuestos",
+      "price": 82800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 C/MARCO - WUZIP SILVER (INCELL)",
+      "part": "26080516",
+      "category": "Repuestos",
+      "price": 31300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 C/MARCO -R-TECH BLACK (ORIGINAL)",
+      "part": "RT0137",
+      "category": "Repuestos",
+      "price": 194700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0134",
+      "category": "Repuestos",
+      "price": 188100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 S/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0135",
+      "category": "Repuestos",
+      "price": 79200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A51 4G A515 S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0136",
+      "category": "Repuestos",
+      "price": 24750.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A52 4G-5G / A52S C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0144",
+      "category": "Repuestos",
+      "price": 89100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A52 4G-5G / A52S C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0145",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A52 4G-5G / A52S C/MARCO - WUZIP BLACK (CALIDAD RF)",
+      "part": "24121202",
+      "category": "Repuestos",
+      "price": 131100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A52 4G-5G / A52S C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080570",
+      "category": "Repuestos",
+      "price": 94900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A52 4G-5G / A52S S/MARCO - WUZIP BLACK (CALIDAD RF)",
+      "part": "24131013",
+      "category": "Repuestos",
+      "price": 114800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A52 4G-5G / A52S S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26310766",
+      "category": "Repuestos",
+      "price": 27300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A53 5G A536 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0150",
+      "category": "Repuestos",
+      "price": 89100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A53 5G A536 C/MARCO - WUZIP BLACK (CALIDAD RF)",
+      "part": "24131014",
+      "category": "Repuestos",
+      "price": 192300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A53 5G A536 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080676",
+      "category": "Repuestos",
+      "price": 93700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A53 5G A536 C/MARCO – WUZIP SILVER (CALIDAD INCELL)",
+      "part": "57710015",
+      "category": "Repuestos",
+      "price": 37800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A53 5G A536 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26310721",
+      "category": "Repuestos",
+      "price": 27000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A54 5G A546 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080686",
+      "category": "Repuestos",
+      "price": 91800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A54 5G A546 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26310782",
+      "category": "Repuestos",
+      "price": 39900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A55 A556 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0156",
+      "category": "Repuestos",
+      "price": 82500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A55 A556 C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24160920",
+      "category": "Repuestos",
+      "price": 241800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A55 A556 C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24131015",
+      "category": "Repuestos",
+      "price": 92700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A55 A556 S/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0154",
+      "category": "Repuestos",
+      "price": 28050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A55 A556 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24160904",
+      "category": "Repuestos",
+      "price": 32600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A56 5G SM-A566B  C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0202",
+      "category": "Repuestos",
+      "price": 42900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A56 5G SM-A566B  C/MARCO - R-TECH SILVER",
+      "part": "RT0203",
+      "category": "Repuestos",
+      "price": 84150.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A57 5G SM-A576B  C/MARCO - R-TECH SILVER",
+      "part": "RT0204",
+      "category": "Repuestos",
+      "price": 146850.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A70 A705 C/MARCO - WUZIP GOLD (OLED)",
+      "part": "26170668",
+      "category": "Repuestos",
+      "price": 103000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A70 A705 C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26170667",
+      "category": "Repuestos",
+      "price": 31500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A70 A705 S/MARCO - WUZIP SILVER (INCELL)",
+      "part": "57710017",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A71 4G A715 C/MARCO - WUZIP GOLD (OLED)",
+      "part": "26170669",
+      "category": "Repuestos",
+      "price": 82700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A71 4G A715 C/MARCO - WUZIP SILVER (INCELL)",
+      "part": "24020801",
+      "category": "Repuestos",
+      "price": 32500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A71 4G A715 S/MARCO - WUZIP SILVER (INCELL)",
+      "part": "24010890",
+      "category": "Repuestos",
+      "price": 27600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A71 5G A716 S/MARCO - (CALIDAD RF)",
+      "part": "107082074005",
+      "category": "Repuestos",
+      "price": 75000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A71 A715 C/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0167",
+      "category": "Repuestos",
+      "price": 235950.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A71 A715 C/MARCO - R-TECH GOLD (OLED)",
+      "part": "RT0168",
+      "category": "Repuestos",
+      "price": 72600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A71 A715 C/MARCO - R-TECH SILVER (INCELL)",
+      "part": "RT0169",
+      "category": "Repuestos",
+      "price": 28050.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A72 A725 C/MARCO - WUZIP GOLD (OLED)",
+      "part": "26080541",
+      "category": "Repuestos",
+      "price": 84300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG A72 A725 C/MARCO - WUZIP SILVER (INCELL)",
+      "part": "26200450",
+      "category": "Repuestos",
+      "price": 40200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG M23 5G (M236B) S/MARCO - R-TECH BLACK (ORIGINAL)",
+      "part": "RT0175",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG S20 FE 4G / 5G C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080685",
+      "category": "Repuestos",
+      "price": 95600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG S21 FE 5G C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24081220",
+      "category": "Repuestos",
+      "price": 297800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG S21 FE 5G C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24061292",
+      "category": "Repuestos",
+      "price": 55100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG S23 FE C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24081221",
+      "category": "Repuestos",
+      "price": 177100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG S23 FE C/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24061293",
+      "category": "Repuestos",
+      "price": 103600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG S23 FE C/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24061294",
+      "category": "Repuestos",
+      "price": 61400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO SAMSUNG S24 FE 5G C/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24271210",
+      "category": "Repuestos",
+      "price": 165700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 10 SE / ALCATEL 3X (2019) / 3X (2020) / 5X S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20001001",
+      "category": "Repuestos",
+      "price": 28100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 20 SE S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20001002",
+      "category": "Repuestos",
+      "price": 31100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 20E / 20Y S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080677",
+      "category": "Repuestos",
+      "price": 26100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 30 / 30+ / 30 5G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25260350",
+      "category": "Repuestos",
+      "price": 104300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 30 SE / 30E / 305 / 305I / 306 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20001003",
+      "category": "Repuestos",
+      "price": 27500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 305I S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20001004",
+      "category": "Repuestos",
+      "price": 28400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 40 NXTPAPER / 50SE S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310790",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 40 SE S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080701",
+      "category": "Repuestos",
+      "price": 29300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 403 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310734",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 405 / 408 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99101488",
+      "category": "Repuestos",
+      "price": 28400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 408 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310789",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 50 PRO S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24061252",
+      "category": "Repuestos",
+      "price": 33400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 50 XE / 50 5G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080550",
+      "category": "Repuestos",
+      "price": 30600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 501 (T433D) S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080551",
+      "category": "Repuestos",
+      "price": 31900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 503 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25260145",
+      "category": "Repuestos",
+      "price": 29200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TCL 505 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24160917",
+      "category": "Repuestos",
+      "price": 30400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK 10 PRO C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24300779",
+      "category": "Repuestos",
+      "price": 38800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK 20 / 20C S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080589",
+      "category": "Repuestos",
+      "price": 20200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK 20 PRO / 10 PRO / HOT 30/40/40PRO (KJ6) S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24250902",
+      "category": "Repuestos",
+      "price": 31300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK CAMON 30S S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25260360",
+      "category": "Repuestos",
+      "price": 37800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK GO 2022 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24250905",
+      "category": "Repuestos",
+      "price": 24900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK GO 2024 S/MARCO- WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170673",
+      "category": "Repuestos",
+      "price": 28500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK POP 7 C/MARCO - WUZIP GOLD {CALIDAD ORIGINAL)",
+      "part": "24300774",
+      "category": "Repuestos",
+      "price": 24800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO TECNO SPARK POVA 6 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24061253",
+      "category": "Repuestos",
+      "price": 30100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO VIVO Y02S / Y16 / Y21 / Y32 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210803",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO VIVO Y20 / Y12a / Y12s / Y30 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210801",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI MI 9T / MI 9T PRO / REDMI K20/K20 PRO S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24131110",
+      "category": "Repuestos",
+      "price": 95500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI MI A1 / A1 PLUS / A2 / A2 PLUS / POCO C50 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99021558",
+      "category": "Repuestos",
+      "price": 28200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE  8 PRO S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "24010707",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE  8 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "91929500",
+      "category": "Repuestos",
+      "price": 31500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 10 4G / NOTE 10S / POCO M5S S/MARCO - WUZIP GOLD (CALIDAD INCELL)",
+      "part": "24010706",
+      "category": "Repuestos",
+      "price": 86100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 10 PRO 4G / NOTE 11 PRO / POCO X4 PRO 5G S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24010897",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 11 / 11S / 12S S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99121523",
+      "category": "Repuestos",
+      "price": 83800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 11 4G / 11S / 12S S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24230811",
+      "category": "Repuestos",
+      "price": 31900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 12 4G / NOTE12 5G / X5 S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "24020701",
+      "category": "Repuestos",
+      "price": 31700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 12 4G /NOTE 12 5G / X5 S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "26080695",
+      "category": "Repuestos",
+      "price": 85200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 12 PRO / NOTE 12 PRO PLUS / POCO X5 PRO S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99121522",
+      "category": "Repuestos",
+      "price": 91100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 12S / NOTE 11 4G / NOTE 11S S/MARCO - WUZIP GOLD (CALIDAD OLED)",
+      "part": "99021562",
+      "category": "Repuestos",
+      "price": 89000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 13 4G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24201201",
+      "category": "Repuestos",
+      "price": 80500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 13 5G / POCO X6 S/MARCO - WUZIP BLACK (CALIDAD ORIGINAL)",
+      "part": "24271211",
+      "category": "Repuestos",
+      "price": 70500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 13 PRO 5G / POCO X6 5G S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "26010827",
+      "category": "Repuestos",
+      "price": 97600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 9 / REDMI 10X 4G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99021402",
+      "category": "Repuestos",
+      "price": 28600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI NOTE 9S / NOTE 9 PRO / POCO M3 PRO S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99029811",
+      "category": "Repuestos",
+      "price": 30200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI POCO F6 PRO / REDMI K70  / REDMI K70 PRO S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "25260306",
+      "category": "Repuestos",
+      "price": 203900.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI POCO X6 PRO / F6 / REDMI K70E / TURBO 3 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "26080543",
+      "category": "Repuestos",
+      "price": 115800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI POCO X7 PRO S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "25260308",
+      "category": "Repuestos",
+      "price": 189400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI POCO X7 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "25260307",
+      "category": "Repuestos",
+      "price": 109100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI  9T / POCO M3 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24010720",
+      "category": "Repuestos",
+      "price": 32700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 10 / 11 4G C/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25100202",
+      "category": "Repuestos",
+      "price": 39100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 10 / 11 4G S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25100201",
+      "category": "Repuestos",
+      "price": 29300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 10C / POCO C40 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24300735",
+      "category": "Repuestos",
+      "price": 35500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 10C / POCO C40 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "57710019",
+      "category": "Repuestos",
+      "price": 28600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 12 / 12R / 13 / POCO M6 PRO S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24071210",
+      "category": "Repuestos",
+      "price": 32400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 12C / 11A / POCO C55 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080696",
+      "category": "Repuestos",
+      "price": 30100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 13 LITE S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24071230",
+      "category": "Repuestos",
+      "price": 91700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 13C / POCO M6 / POCO C65 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080697",
+      "category": "Repuestos",
+      "price": 26500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 13T / 13T PRO / REDMI K60 ULTRA S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25110210",
+      "category": "Repuestos",
+      "price": 97500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 14 S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24071235",
+      "category": "Repuestos",
+      "price": 164100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 14 ULTRA S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24071251",
+      "category": "Repuestos",
+      "price": 326000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 14C / 14R / A3 PRO / A4 5G / POCO C75 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24071202",
+      "category": "Repuestos",
+      "price": 30500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 14T / 14T PRO / REDMI K70 ULTRA S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24071250",
+      "category": "Repuestos",
+      "price": 78000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 15C / POCO C85 S/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080652",
+      "category": "Repuestos",
+      "price": 32400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 9A / 9AT / 9C / 10A / POCO C31 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "99121541",
+      "category": "Repuestos",
+      "price": 33300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI 9A / 9AT / 9C / 10A / POCO C31 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "91929531",
+      "category": "Repuestos",
+      "price": 28700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI A1 / A1 PLUS A2 /A2PLUS / POCO C50 C/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "17142021",
+      "category": "Repuestos",
+      "price": 35600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI A3 / A3 PLUS / POCO C61 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24250901",
+      "category": "Repuestos",
+      "price": 29700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI A3 PRO S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24071201",
+      "category": "Repuestos",
+      "price": 29700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI A5 / POCO C71 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080605",
+      "category": "Repuestos",
+      "price": 30800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE  8 C/MARCO – WUZIP GOLD (CALIDAD OLED)",
+      "part": "26170659",
+      "category": "Repuestos",
+      "price": 43500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 10 4G / NOTE 10S / POCO M5S C/MARCO - WUZIP GOLD (CALIDAD INCELL)",
+      "part": "24300740",
+      "category": "Repuestos",
+      "price": 80600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 10 4G / NOTE 10S / POCO M5S S/MARCO - WUZIP SILVER (CALIDAD INCELL)",
+      "part": "26170657",
+      "category": "Repuestos",
+      "price": 28300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 10 PRO 4G / 11 PRO / 11 PRO PLUS / 12 PRO 4G / X4 PRO S/MARCO – WUZIP GOLD (CALIDAD OLED)",
+      "part": "24131021",
+      "category": "Repuestos",
+      "price": 80400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 10/10T 5G / NOTE 11SE / POCO M3 PRO 5G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "20001026",
+      "category": "Repuestos",
+      "price": 35800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 11 / 11S / 12S C/MARCO – WUZIP GOLD (CALIDAD OLED)",
+      "part": "25060901",
+      "category": "Repuestos",
+      "price": 80700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 11 / 11S / POCO M4 PRO C/MARCO – WUZIP GOLD (CALIDAD OLED)",
+      "part": "25140901",
+      "category": "Repuestos",
+      "price": 81500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 11 /11T POCO M4 PRO C/MARCO – WUZIP GOLD (CALIDAD OLED)",
+      "part": "25140510",
+      "category": "Repuestos",
+      "price": 81500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 12 PRO 5G / 12 PRO PLUS / X5 PRO S/MARCO - WUZIP BLACK (CALIDAD OEM)",
+      "part": "24020803",
+      "category": "Repuestos",
+      "price": 90300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 13 PRO PLUS / NOTE 14 PRO 5G / NOTE 14 PRO PLUS / POCO X7 S/MARCO – WUZIP BLACK (CALIDAD OEM)",
+      "part": "26080607",
+      "category": "Repuestos",
+      "price": 109200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI NOTE 14 / POCO M7 PRO S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25120508",
+      "category": "Repuestos",
+      "price": 80500.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIAOMI REDMI POCO X3 / POCO X3 PRO C/MARCO – WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "25210832",
+      "category": "Repuestos",
+      "price": 45800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIOAMI REDMI POCO X3 GT S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "6052451",
+      "category": "Repuestos",
+      "price": 31200.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO XIOAMI REDMI POCO X8 PRO S/MARCO - WUZIP GOLD (OEM ORIGINAL)",
+      "part": "26080658",
+      "category": "Repuestos",
+      "price": 157600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE BLADE A34 / BLADE A54 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310794",
+      "category": "Repuestos",
+      "price": 29100.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE BLADE A51 (2020 / 2021) / BLADE A71 S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080592",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE BLADE A53 / A53 PLUS S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080591",
+      "category": "Repuestos",
+      "price": 31700.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE BLADE A72 / BLADE A72S S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24250914",
+      "category": "Repuestos",
+      "price": 28800.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE BLADE A73 4G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170675",
+      "category": "Repuestos",
+      "price": 28000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE BLADE A75 / NUBIA FOCUS / NUBIA MUSIC S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310777",
+      "category": "Repuestos",
+      "price": 32300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE FOCUS PRO / NEO 2 5G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26170676",
+      "category": "Repuestos",
+      "price": 26400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE NUBIA NEO 5G S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24061230",
+      "category": "Repuestos",
+      "price": 33000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE V40 DESING S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "24250907",
+      "category": "Repuestos",
+      "price": 25600.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE V50 DESING S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26310737",
+      "category": "Repuestos",
+      "price": 29000.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "MODULO ZTE V60 DESING S/MARCO - WUZIP GOLD (CALIDAD ORIGINAL)",
+      "part": "26080608",
+      "category": "Repuestos",
+      "price": 31300.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "SELLO DE AGUA IPHONE 11 PRO MAX (PACK X10)",
+      "part": "SELLOIPHONE11PM",
+      "category": "Repuestos",
+      "price": 21400.0,
+      "stock": true,
+      "observation": ""
+    },
+    {
+      "model": "SELLO DE AGUA IPHONE XS MAX (PACK X10)",
+      "part": "107082016767",
+      "category": "Repuestos",
+      "price": 20800.0,
+      "stock": true,
+      "observation": ""
+    }
   ]
 }

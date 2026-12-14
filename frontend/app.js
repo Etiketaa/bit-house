@@ -215,12 +215,29 @@ function snapshotParts(m, b) {
 async function loadCatalog() {
   $('#partsStatus').textContent = 'CARGANDO CATÁLOGO…';
   try {
-    const [m, b] = await Promise.all([
-      fetch('/data/marmes.json').then(r => r.json()).catch(() => ({ items: [] })),
-      fetch('/data/multibahia.json').then(r => r.json()).catch(() => ({ items: [] }))
-    ]);
+    // Prioridad: catálogo vivo del backend (Sheets/KV/scrape) con fallback a JSON estático.
+    let data = null;
+    try {
+      const r = await fetch('/api/catalogo', { cache: 'no-store' });
+      if (r.ok) data = await r.json();
+    } catch (_) {}
+
+    let m = { items: [] };
+    let b = { items: [] };
+    if (data && (data.marmes || data.multibahia)) {
+      m = data.marmes || { items: [] };
+      b = data.multibahia || { items: [] };
+    } else {
+      [m, b] = await Promise.all([
+        fetch('/data/marmes.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ items: [] })),
+        fetch('/data/multibahia.json', { cache: 'no-store' }).then(r => r.json()).catch(() => ({ items: [] }))
+      ]);
+    }
+
     parts = snapshotParts(m, b);
-    $('#partsStatus').textContent = `${parts.length} PRODUCTOS DISPONIBLES`;
+    const total = parts.length;
+    const fuente = data?.fuentes?.sheet ? 'SHEET' : (data?.fuentes?.multibahia_scrape ? 'MULTIBAHIA' : 'LOCAL');
+    $('#partsStatus').textContent = total ? `${total} PRODUCTOS DISPONIBLES · ${fuente}` : 'SIN PRODUCTOS CARGADOS';
     renderParts();
   } catch (e) {
     parts = demoParts;
@@ -235,10 +252,98 @@ function renderParts() {
   renderDeviceDetection();
 }
 
+async function buscarEnCatalogoCompleto(texto) {
+  const q = String(texto || '').trim();
+  const status = $('#catalogSearchStatus');
+  if (q.length < 2) {
+    if (status) status.textContent = 'ESCRIBÍ UN MODELO';
+    toast('ESCRIBÍ AL MENOS 2 LETRAS');
+    return;
+  }
+  if (status) status.textContent = 'BUSCANDO…';
+  try {
+    const r = await fetch(`/api/precios-comparativos?q=${encodeURIComponent(q)}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+
+    // Convertir respuesta (por proveedor) al formato interno y mergear.
+    const porModelo = new Map();
+    items.forEach(it => {
+      const model = String(it.model || '').trim();
+      const part = String(it.part || 'Repuesto').trim();
+      if (!model) return;
+      const key = normalize(model) + '|' + normalize(part);
+      if (!porModelo.has(key)) {
+        porModelo.set(key, { model, part, marmes: 0, multi: 0, stockM: false, stockB: false, review: it.observation || '', copy: /copia/i.test((it.observation || '') + ' ' + part) });
+      }
+      const obj = porModelo.get(key);
+      const price = Number(it.price || 0);
+      if (it.provider === 'marmes' && price > 0) { obj.marmes = obj.marmes ? Math.min(obj.marmes, price) : price; obj.stockM = !!it.stock; }
+      if (it.provider === 'multibahia' && price > 0) { obj.multi = obj.multi ? Math.min(obj.multi, price) : price; obj.stockB = !!it.stock; }
+      // si viene sin provider pero con campos price/model/part, ignorar
+    });
+
+    const nuevos = [...porModelo.values()];
+    if (!nuevos.length) {
+      if (status) status.textContent = 'SIN RESULTADOS';
+      toast('NO SE ENCONTRÓ ESE MODELO EN EL CATÁLOGO COMPLETO');
+      renderDeviceDetection();
+      return;
+    }
+
+    // Merge sin duplicar (modelo+repuesto+precios)
+    const firma = p => [normalize(p.model), normalize(p.part), p.marmes || 0, p.multi || 0].join('|');
+    const existentes = new Set(parts.map(firma));
+    let agregados = 0;
+    nuevos.forEach(n => {
+      const f = firma(n);
+      if (existentes.has(f)) return;
+      existentes.add(f);
+      parts.push(n);
+      agregados++;
+    });
+
+    const modelos = [...new Set(nuevos.map(n => n.model))];
+    if (status) status.textContent = `${nuevos.length} RESULTADOS`;
+    $('#partsStatus').textContent = `${parts.length} PRODUCTOS DISPONIBLES · BÚSQUEDA`;
+    renderParts();
+
+    // Si hay un modelo único o el mejor coincide, seleccionarlo.
+    if (modelos.length === 1) {
+      $('#device').value = modelos[0];
+      renderDeviceDetection();
+      renderPreview();
+    } else {
+      renderDeviceDetection();
+    }
+    toast(agregados ? `SE CARGARON ${agregados} REPUESTOS DEL CATÁLOGO` : 'MODELO ENCONTRADO EN CATÁLOGO');
+  } catch (e) {
+    console.error('buscarEnCatalogoCompleto', e);
+    if (status) status.textContent = 'ERROR';
+    toast('NO SE PUDO BUSCAR EN EL CATÁLOGO COMPLETO');
+  }
+}
+
 // ============ DETECTOR DE MODELO ============
 function palabrasModelo(text) {
   return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+}
+
+function extraerModeloId(modelo) {
+  // Saca el ID real del modelo: "MODULO XIAOMI REDMI 13C / POCO M6 ..." -> "XIAOMI REDMI 13C"
+  let base = String(modelo || '');
+  base = base.replace(/\s*-\s*WUZIP\s+(GOLD|BLACK|SILVER)\s*\([^)]*\)/gi, '');
+  base = base.replace(/\s*-\s*REPART\s+[^-]+/gi, '');
+  base = base.replace(/\s*-\s*R-TECH\s+[^-]+/gi, '');
+  base = base.replace(/\s*\([^)]*\)/g, '');
+  base = base.replace(/\s*S\/MARCO\s*/gi, '');
+  base = base.replace(/\s*C\/MARCO\s*/gi, '');
+  base = base.replace(/^MODULO\s+/i, '');
+  const partes = base.split('/').map(p => p.trim()).filter(Boolean);
+  const principal = partes[0] || base;
+  return principal.replace(/\s+/g, ' ').trim();
 }
 
 function detectModels(text) {
@@ -246,23 +351,39 @@ function detectModels(text) {
   if (q.length < 2) return [];
 
   const modelos = [...new Set(parts.map(p => p.model))];
-  return modelos.map(model => {
+  const cache = modelos.map(m => {
+    const id = extraerModeloId(m);
+    const tokens = id.split(/\s+/).map(t => normalize(t)).filter(t => t.length >= 2);
+    return { model: m, id, tokens };
+  });
+
+  return cache.map(({ model, id, tokens }) => {
     const nm = normalize(model);
-    const tokens = palabrasModelo(model);
+    const idNorm = normalize(id);
     let score = 0;
 
     if (nm === q) score = 100;
-    else if (nm.includes(q)) score = 85;
-    else if (q.includes(nm)) score = 80;
+    else if (nm.startsWith(q)) score = 85;
+    else if (idNorm === q) score = 100;
+    else if (idNorm.startsWith(q)) score = 90;
+    else if (q.startsWith(nm) && q.length >= Math.max(3, nm.length - 2)) score = 80;
+    else if (q.startsWith(idNorm) && q.length >= Math.max(3, idNorm.length - 2)) score = 85;
     else {
-      const coinciden = tokens.filter(t => q.includes(t));
+      // Coincidencia por tokens del ID real
+      const coinciden = tokens.filter(t => q.includes(t) || t.includes(q));
       if (coinciden.length) {
-        score = 55 + coinciden.length * 5;
-        if (tokens.some(t => new RegExp('(^|[^a-z0-9])' + t + '($|[^a-z0-9])').test(q))) score += 10;
+        score = 35 + coinciden.length * 25;
+        // Bonus si todos los tokens de la query están en el modelo
+        const queryTokens = q.split(/\s+/).filter(t => t.length >= 2);
+        if (queryTokens.length && queryTokens.every(qt => tokens.some(mt => mt.includes(qt) || qt.includes(mt)))) {
+          score += 30;
+        }
       }
     }
+    // Corto queries genéricos ("13", "pro") que matchean basura
+    if (q.length <= 3 && !tokens.some(t => t.startsWith(q))) score = 0;
     return { model, score };
-  }).filter(x => x.score >= 55).sort((a, b) => b.score - a.score).slice(0, 6);
+  }).filter(x => x.score >= 60).sort((a, b) => b.score - a.score).slice(0, 8);
 }
 
 function ofertasParaModelo(model) {
@@ -716,6 +837,7 @@ async function init() {
 
   // Detector de modelo en el campo Equipo
   $('#device').oninput = () => { renderDeviceDetection(); renderPreview(); };
+  $('#searchCatalogBtn').onclick = () => buscarEnCatalogoCompleto($('#device').value.trim());
 
   // Quote number
   try {

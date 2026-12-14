@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -161,112 +162,227 @@ def actualizar_presupuestos():
         raise HTTPException(status_code=500, detail=f"Error al actualizar precios: {str(e)}")
 
 
+def _norm_busqueda(s: str) -> str:
+    import unicodedata
+    base = ''.join(c for c in unicodedata.normalize('NFD', str(s or '').lower()) if unicodedata.category(c) != 'Mn')
+    return ''.join(ch for ch in base if ch.isalnum())
+
+
+def _parsear_precio_valor(valor) -> float:
+    if valor is None:
+        return 0
+    if isinstance(valor, (int, float)):
+        return float(valor)
+    texto = str(valor).strip()
+    if not texto:
+        return 0
+    limpio = re.sub(r"[^0-9,.-]", "", texto)
+    if not limpio:
+        return 0
+    if "," in limpio and "." in limpio:
+        if limpio.rfind(",") > limpio.rfind("."):
+            limpio = limpio.replace(".", "").replace(",", ".")
+        else:
+            limpio = limpio.replace(",", "")
+    elif "," in limpio:
+        partes = limpio.split(",")
+        limpio = limpio.replace(",", ".") if len(partes[-1]) in (1, 2) else limpio.replace(",", "")
+    elif "." in limpio:
+        partes = limpio.split(".")
+        if len(partes[-1]) == 3:
+            limpio = limpio.replace(".", "")
+    try:
+        return float(limpio)
+    except ValueError:
+        return 0
+
+
+def _leer_json_kv(key: str):
+    from backend.config import get_kv_value
+    crudo = get_kv_value(key)
+    if not crudo:
+        return None
+    try:
+        return json.loads(crudo)
+    except (TypeError, ValueError):
+        return None
+
+
+def _cargar_productos_multibahia() -> list[dict]:
+    items = []
+    for rubro, categoria in (("modulos", "Pantallas"), ("baterias", "Baterías")):
+        data = _leer_json_kv(f"bit_house:proveedores:multibahia:{rubro}:productos")
+        if not isinstance(data, list):
+            continue
+        for p in data:
+            if not isinstance(p, dict):
+                continue
+            nombre = str(p.get("nombre") or p.get("model") or "").strip()
+            precio = _parsear_precio_valor(p.get("precio") or p.get("price"))
+            if not nombre or precio <= 0:
+                continue
+            items.append({
+                "model": nombre,
+                "part": str(p.get("codigo") or ("Módulo" if rubro == "modulos" else "Batería")).strip(),
+                "category": categoria,
+                "price": precio,
+                "stock": True,
+                "observation": str(p.get("observation") or ""),
+            })
+    return items
+
+
+def _cargar_items_sheet() -> list[dict]:
+    filas = _leer_json_kv("bit_house:proveedores:multibahia:sheet")
+    if not isinstance(filas, list):
+        return []
+
+    def pick(fila: dict, *nombres: str) -> str:
+        claves = {_norm_busqueda(k): k for k in fila.keys()}
+        for nombre in nombres:
+            k = claves.get(_norm_busqueda(nombre))
+            if k is not None:
+                return str(fila.get(k) or "").strip()
+        return ""
+
+    items = []
+    for fila in filas:
+        if not isinstance(fila, dict):
+            continue
+        modelo = pick(fila, "Modelo", "Equipo", "Nombre")
+        repuesto = pick(fila, "Repuesto", "Parte", "Categoria", "Categoría", "Tipo")
+        if not modelo and not repuesto:
+            continue
+
+        precio_m = _parsear_precio_valor(pick(fila, "Precio Marmes", "Marmes", "Precio"))
+        precio_b = _parsear_precio_valor(pick(fila, "Precio Multibahia", "Multibahia"))
+        stock_m_txt = pick(fila, "Stock Marmes")
+        stock_b_txt = pick(fila, "Stock Multibahia")
+        stock_m = not _norm_busqueda(stock_m_txt).startswith(("agot", "sin", "no"))
+        stock_b = not _norm_busqueda(stock_b_txt).startswith(("agot", "sin", "no"))
+        review = pick(fila, "Revisar", "Observacion", "Observación")
+        copia = "copia" in _norm_busqueda(repuesto) or "copia" in _norm_busqueda(review)
+
+        if precio_m > 0:
+            items.append({
+                "model": modelo, "part": repuesto or "Repuesto", "category": "Marmes",
+                "price": precio_m, "stock": stock_m, "observation": review,
+                "provider": "marmes", "copy": copia,
+            })
+        if precio_b > 0:
+            items.append({
+                "model": modelo, "part": repuesto or "Repuesto", "category": "Multibahia",
+                "price": precio_b, "stock": stock_b, "observation": review,
+                "provider": "multibahia", "copy": copia,
+            })
+    return items
+
+
+def _items_estaticos(nombre_archivo: str) -> list[dict]:
+    ruta = DIR_FRONTEND / "data" / nombre_archivo
+    if not ruta.exists():
+        return []
+    try:
+        data = json.loads(ruta.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    items = data.get("items", []) if isinstance(data, dict) else []
+    return [i for i in items if isinstance(i, dict)]
+
+
+def _combinar_catalogo(sheet_items: list[dict], multi_items: list[dict], marmes_estatico: list[dict], multi_estatico: list[dict]) -> dict:
+    marmes = [i for i in sheet_items if i.get("provider") == "marmes"]
+    multi = [i for i in sheet_items if i.get("provider") == "multibahia"]
+
+    if not marmes:
+        marmes = marmes_estatico
+    if not multi:
+        vistos = set()
+        merged = []
+        for i in multi_items + multi_estatico:
+            key = (_norm_busqueda(i.get("model")), _norm_busqueda(i.get("part")), int(_parsear_precio_valor(i.get("price"))))
+            if key in vistos:
+                continue
+            vistos.add(key)
+            merged.append(i)
+        multi = merged
+
+    def limpiar(items: list[dict], proveedor: str) -> list[dict]:
+        salida = []
+        for i in items:
+            modelo = str(i.get("model") or "").strip()
+            repuesto = str(i.get("part") or "Repuesto").strip()
+            precio = _parsear_precio_valor(i.get("price"))
+            if not modelo or precio <= 0:
+                continue
+            salida.append({
+                "model": modelo,
+                "part": repuesto,
+                "category": str(i.get("category") or ("Pantallas" if "modul" in _norm_busqueda(repuesto) else "Repuestos")),
+                "price": precio,
+                "stock": bool(i.get("stock", True)),
+                "observation": str(i.get("observation") or i.get("review") or ""),
+                "provider": proveedor,
+            })
+        return salida
+
+    return {"marmes": limpiar(marmes, "marmes"), "multibahia": limpiar(multi, "multibahia")}
+
+
+@app.get("/api/catalogo")
+def catalogo() -> dict:
+    """Catálogo completo para la app (sheet/KV + scrapeo multibahia + fallback estático)."""
+    from backend.config import get_kv_value, KV_ULT_ACTUALIZACION
+    sheet = _cargar_items_sheet()
+    multi_scrape = _cargar_productos_multibahia()
+    marmes_estatico = _items_estaticos("marmes.json")
+    multi_estatico = _items_estaticos("multibahia.json")
+    combinado = _combinar_catalogo(sheet, multi_scrape, marmes_estatico, multi_estatico)
+
+    actualizado = get_kv_value(KV_ULT_ACTUALIZACION)
+    return {
+        "updated": actualizado,
+        "marmes": {"updated": actualizado, "items": combinado["marmes"]},
+        "multibahia": {"updated": actualizado, "items": combinado["multibahia"]},
+        "counts": {"marmes": len(combinado["marmes"]), "multibahia": len(combinado["multibahia"])},
+        "fuentes": {"sheet": bool(sheet), "multibahia_scrape": bool(multi_scrape)},
+    }
+
+
 # --- Endpoint: Precios comparativos de proveedores ---
 @app.get("/api/precios-comparativos")
 def precios_comparativos(q: str = "", source: str = ""):
-    """Muestra los precios comparativos de proveedores (Google Sheets + multibahia.com).
-    - Con query param `q`: busca y retorna items combinados (para live search)
-    - Con query param `source`: retorna items de un proveedor específico (marmes|multibahia)
-    - Sin params: retorna reglas de negocio y resúmenes
-    """
+    """Precios comparativos (catálogo real + reglas de negocio)."""
     from backend.config import (
+        KV_MODULO_KEY, KV_BATERIA_MULT, KV_PIN_MIN, KV_PIN_MAX, KV_ULT_ACTUALIZACION,
+        MODULO_MULTIPLICADOR_POR_DEFECTO, MULTIPLICADOR_BATTERIA, PIN_PRECIO_MINIMO, PIN_PRECIO_MAXIMO,
         get_kv,
-        get_kv_value,
-        KV_MODULO_KEY,
-        KV_BATERIA_MULT,
-        KV_PIN_MIN,
-        KV_PIN_MAX,
-        KV_ULT_ACTUALIZACION,
-        MODULO_MULTIPLICADOR_POR_DEFECTO,
-        MULTIPLICADOR_BATTERIA,
-        PIN_PRECIO_MINIMO,
-        PIN_PRECIO_MAXIMO,
     )
 
-    kv = get_kv()
-    kv_cliente = get_kv()
-
-    # Helper: normalizar texto para búsqueda
-    def norm(s: str) -> str:
-        import unicodedata
-        return ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(c) != 'Mn').replace(' ', '').replace('-', '')
-
-    # Helper: cargar items de un proveedor desde KV
-    def load_items(provider: str):
-        if provider == "marmes":
-            crudo = get_kv_value("bit_house:proveedores:multibahia:modulos")  # marmes usa key modulos
-        else:
-            crudo = get_kv_value(f"bit_house:proveedores:multibahia:{'modulos' if provider == 'multibahia' else 'baterias'}")
-        if crudo:
-            try:
-                return json.loads(crudo)
-            except (TypeError, ValueError):
-                pass
-        return []
-
-    # Helper: combinar items de marmes + multibahia
-    def combine_items(marmes_items, multi_items):
-        from collections import defaultdict
-        combined = defaultdict(lambda: {
-            "model": "", "part": "", "marmes": 0, "multi": 0,
-            "stockM": False, "stockB": False, "review": "", "copy": False
-        })
-        for item in marmes_items:
-            key = norm(f"{item.get('nombre','')} {item.get('codigo','')}")
-            combined[key].update({
-                "model": item.get('nombre', ''),
-                "part": item.get('codigo', '') or 'Módulo',
-                "marmes": item.get('precio', 0) or 0,
-                "stockM": item.get('precio', 0) > 0,
-                "review": "",
-                "copy": False
-            })
-        for item in multi_items:
-            key = norm(f"{item.get('nombre','')} {item.get('codigo','')}")
-            combined[key].update({
-                "model": item.get('nombre', '') or combined[key]["model"],
-                "part": item.get('codigo', '') or 'Multibahia',
-                "multi": item.get('precio', 0) or 0,
-                "stockB": item.get('precio', 0) > 0,
-                "copy": combined[key]["copy"] or "copia" in (item.get('nombre','').lower())
-            })
-        return list(combined.values())
-
-    # --- LIVE SEARCH con query `q` ---
     if q:
-        q_norm = norm(q)
-        # Cargar desde KV
-        marmes_items = load_items("marmes")
-        multi_items = load_items("multibahia")
+        q_norm = _norm_busqueda(q)
+        cat = catalogo()
+        items = []
+        for proveedor, bloque in (("marmes", cat["marmes"]), ("multibahia", cat["multibahia"])):
+            for it in bloque.get("items", []):
+                hay = _norm_busqueda(f"{it.get('model','')} {it.get('part','')} {it.get('observation','')}")
+                if q_norm and q_norm not in hay:
+                    continue
+                items.append({
+                    "model": it.get("model", ""),
+                    "part": it.get("part", ""),
+                    "price": it.get("price", 0),
+                    "stock": it.get("stock", True),
+                    "provider": proveedor,
+                    "observation": it.get("observation", ""),
+                })
+        return {"updated": cat.get("updated"), "items": items, "warnings": []}
 
-        # Filtrar
-        def matches(item):
-            if not q_norm:
-                return True
-            hay = norm(f"{item.get('model','')} {item.get('part','')} {item.get('review','')}")
-            return q_norm in hay
-
-        marmes_filtered = [i for i in marmes_items if matches(i)]
-        multi_filtered = [i for i in multi_items if matches(i)]
-
-        items = combine_items(marmes_filtered, multi_filtered)
-
-        return {
-            "updated": None,
-            "items": items,
-            "warnings": []
-        }
-
-    # --- SOURCE SPECIFIC ---
     if source in ("marmes", "multibahia"):
-        items = load_items(source)
-        return {
-            "updated": None,
-            "items": items,
-            "warnings": []
-        }
+        cat = catalogo()
+        return {"updated": cat.get("updated"), "items": cat[source].get("items", []), "warnings": []}
 
-    # --- DEFAULT: reglas de negocio ---
+    kv_cliente = get_kv()
     modulo_precio = get_kv_value(KV_MODULO_KEY) if kv_cliente else None
     bateria_mult = get_kv_value(KV_BATERIA_MULT) if kv_cliente else None
     pin_min = get_kv_value(KV_PIN_MIN) if kv_cliente else None
@@ -278,77 +394,22 @@ def precios_comparativos(q: str = "", source: str = ""):
     pin_min_final = int(pin_min) if pin_min not in (None, "") else PIN_PRECIO_MINIMO
     pin_max_final = int(pin_max) if pin_max not in (None, "") else PIN_PRECIO_MAXIMO
 
-    modulo_scraper = None
-    bateria_scraper = None
-    pin_scraper = None
-
-    if kv_cliente:
-        for key in kv_cliente.keys("modulo:mult*"):
-            val = get_kv_value(key)
-            if val is not None:
-                try:
-                    modulo_scraper = float(val)
-                    break
-                except ValueError:
-                    pass
-        for key in kv_cliente.keys("bateria:precio*"):
-            val = get_kv_value(key)
-            if val is not None:
-                try:
-                    bateria_scraper = float(val)
-                    break
-                except ValueError:
-                    pass
-        for key in kv_cliente.keys("pin:precio*"):
-            val = get_kv_value(key)
-            if val is not None:
-                try:
-                    pin_scraper = int(val)
-                    break
-                except ValueError:
-                    pass
-
-    if modulo_scraper is not None:
-        modulo_final = modulo_scraper
-    if bateria_scraper is not None:
-        bateria_final = bateria_scraper
-    if pin_scraper is not None:
-        pin_min_final = pin_scraper
-        pin_max_final = pin_scraper
-
-    proveedores: dict = {}
-    if kv_cliente:
-        for rubro in ("modulos", "baterias"):
-            crudo = get_kv_value(f"bit_house:proveedores:multibahia:{rubro}")
-            if crudo:
-                try:
-                    proveedores.setdefault("multibahia", {})[rubro] = json.loads(crudo)
-                except (TypeError, ValueError):
-                    pass
-        filas_sheet = get_kv_value("bit_house:proveedores:multibahia:sheet")
-        if filas_sheet:
-            try:
-                proveedores["sheet"] = json.loads(filas_sheet)
-            except (TypeError, ValueError):
-                pass
+    proveedores = {}
+    for rubro in ("modulos", "baterias"):
+        resumen = _leer_json_kv(f"bit_house:proveedores:multibahia:{rubro}")
+        if isinstance(resumen, dict):
+            proveedores.setdefault("multibahia", {})[rubro] = resumen
+    filas_sheet = _leer_json_kv("bit_house:proveedores:multibahia:sheet")
+    if isinstance(filas_sheet, list):
+        proveedores["sheet"] = {"filas": len(filas_sheet)}
 
     return {
-        "modulo_precio": modulo_final,
-        "bateria_multiplicador": bateria_final,
-        "pin_minimo": pin_min_final,
-        "pin_maximo": pin_max_final,
-        "ult_actualizacion": int(ult_actualizacion) if ult_actualizacion else None,
-        "proveedores": proveedores,
-        "fuente_datos": (
-            "multibahia" if proveedores.get("multibahia")
-            else "kvmigrado" if modulo_precio is not None
-            else "defecto"
-        ),
-        "reglas_negocio": {
-            "multiplicador_modulo": modulo_final,
-            "multiplicador_bateria": bateria_final,
-            "rango_pines": f"${pin_min_final:,} - ${pin_max_final:,}",
-            "validez_dias": 14,
+        "updated": int(ult_actualizacion) if ult_actualizacion else None,
+        "reglas": {
+            "modulo": {"multiplicador": modulo_final, "default": MODULO_MULTIPLICADOR_POR_DEFECTO},
+            "bateria": {"multiplicador": bateria_final, "default": MULTIPLICADOR_BATTERIA},
+            "pin_carga": {"min": pin_min_final, "max": pin_max_final, "default_min": PIN_PRECIO_MINIMO, "default_max": PIN_PRECIO_MAXIMO},
         },
+        "proveedores": proveedores,
+        "fuente": "multibahia" if proveedores.get("multibahia") else ("sheet" if proveedores.get("sheet") else "manual"),
     }
-
