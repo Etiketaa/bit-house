@@ -70,12 +70,12 @@ def index() -> FileResponse:
     return FileResponse(DIR_FRONTEND / "index.html")
 
 
-@app.get("/manifest.json")
+@app.api_route("/manifest.json", methods=["GET", "HEAD"])
 def manifest() -> FileResponse:
     return FileResponse(RAIZ / "manifest.json", media_type="application/manifest+json")
 
 
-@app.get("/sw.js")
+@app.api_route("/sw.js", methods=["GET", "HEAD"])
 def service_worker() -> FileResponse:
     return FileResponse(DIR_FRONTEND / "sw.js", media_type="application/javascript")
 

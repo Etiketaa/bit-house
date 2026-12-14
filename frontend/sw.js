@@ -1,5 +1,5 @@
 /* Service Worker · Bit House PWA */
-const CACHE = 'bit-house-v3';
+const CACHE = 'bit-house-v4';
 const ASSETS = [
   '/',
   '/manifest.json',
