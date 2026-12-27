@@ -81,11 +81,117 @@ function db() {
   });
 }
 
-async function saveQuote() {
+function buildPayload() {
+  syncQuote();
+  return {
+    presupuesto: {
+      numero: quote.number || '',
+      fecha: quote.date || new Date().toLocaleDateString('es-AR'),
+      cliente: {
+        nombre: quote.clientName || '',
+        telefono: quote.clientPhone || '',
+        direccion: quote.clientAddress || ''
+      },
+      equipo: {
+        nombre: quote.device || '',
+        falla: quote.failure || ''
+      },
+      items: works
+        .filter(w => String(w.name || '').trim())
+        .map(w => ({ concepto: String(w.name || '').trim(), precio: Number(w.price) || 0 })),
+      total: total(),
+      tiempo_horas: quote.time === '' || quote.time === null || quote.time === undefined ? null : Number(quote.time),
+      garantia_dias: Number(quote.warranty) || 0,
+      observaciones: quote.notes || '',
+      validez_dias: 14
+    }
+  };
+}
+
+function validarAntesDeGenerar() {
+  syncQuote();
+  if (!String(quote.clientName || '').trim()) return 'CARGÁ EL NOMBRE DEL CLIENTE';
+  const items = works.filter(w => String(w.name || '').trim());
+  if (!items.length) return 'AGREGÁ AL MENOS UN TRABAJO';
+  return '';
+}
+
+async function guardarEnHistorial(numeroFinal) {
   const d = await db();
   const tx = d.transaction('quotes', 'readwrite');
-  tx.objectStore('quotes').add({ ...quote, works, total: total(), savedAt: new Date().toISOString() });
-  tx.oncomplete = () => { toast('Presupuesto guardado en el celu'); renderHistory(); };
+  tx.objectStore('quotes').add({
+    ...quote,
+    number: numeroFinal || quote.number,
+    works: JSON.parse(JSON.stringify(works)),
+    total: total(),
+    savedAt: new Date().toISOString()
+  });
+  return new Promise((res, rej) => {
+    tx.oncomplete = () => { renderHistory(); res(); };
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+async function refrescarNumero() {
+  const numero = await numeroParaNuevoPresupuesto();
+  if (!numero) return false;
+  quote.number = numero;
+  quote.date = new Date().toLocaleDateString('es-AR');
+  const badge = $('#quoteNumber');
+  if (badge) badge.textContent = quote.number;
+  return true;
+}
+
+async function saveQuote() {
+  const error = validarAntesDeGenerar();
+  if (error) { toast(error); return; }
+
+  const btn = $('#saveBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'GENERANDO PNG…'; }
+  try {
+    const payload = buildPayload();
+    const r = await fetch('/api/presupuesto/descargar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) {
+      let detalle = 'NO SE PUDO GENERAR EL PRESUPUESTO';
+      try {
+        const err = await r.json();
+        detalle = err.detail || detalle;
+      } catch (_) {}
+      throw new Error(detalle);
+    }
+
+    const blob = await r.blob();
+    const nombre = `${quote.number}.png`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    await guardarEnHistorial(quote.number);
+    toast(`PRESUPUESTO ${quote.number} GUARDADO Y DESCARGADO`);
+
+    // Nuevo presupuesto con número correlativo siguiente
+    works = [];
+    ['clientName', 'clientPhone', 'clientAddress', 'device', 'failure', 'notes'].forEach(k => { quote[k] = ''; });
+    quote.time = '';
+    quote.warranty = 30;
+    await refrescarNumero();
+    fillQuote();
+    goToStep(1);
+  } catch (e) {
+    console.error('saveQuote', e);
+    toast(e.message || 'ERROR AL GUARDAR EL PRESUPUESTO');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'GUARDAR Y DESCARGAR PNG'; }
+  }
 }
 
 async function allQuotes() {
@@ -99,6 +205,28 @@ async function allQuotes() {
 // ============ CALCULOS ============
 function total() {
   return works.reduce((a, w) => a + (Number(w.price) || 0), 0);
+}
+
+async function numeroParaNuevoPresupuesto() {
+  try {
+    const r = await fetch('/api/datos-empresa', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    if (!d.numero_sugerido) throw new Error('Falta el número sugerido');
+    return d.numero_sugerido;
+  } catch (_) {
+    toast('NO SE PUDO OBTENER EL PRÓXIMO NÚMERO');
+    return '';
+  }
+}
+
+async function consumirNumero(numero) {
+  const r = await fetch('/api/presupuesto/consumir-numero', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ numero })
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
 }
 
 function reglaPrecio(cost) {
@@ -167,6 +295,7 @@ function syncQuote() {
 function renderPreview() {
   syncQuote();
   $('#totalPill').textContent = money(total());
+  if (currentStep === 4) renderReviewSummary();
   $('#preview').innerHTML = `
     <div class="preview-sheet">
       <div class="sheet-head">
@@ -695,15 +824,18 @@ async function renderHistory() {
 
   $$('[data-dup]').forEach(b => b.onclick = async () => {
     const x = q.find(v => v.id == b.dataset.dup);
-    quote = { ...x, number: 'BH-' + String(Date.now()).slice(-4), date: new Date().toLocaleDateString('es-AR') };
+    const numero = await numeroParaNuevoPresupuesto();
+    if (!numero) return;
+    quote = { ...x, number: numero, date: new Date().toLocaleDateString('es-AR') };
     works = x.works || [];
     fillQuote();
     switchTab('presupuesto');
+    goToStep(1);
     toast('Presupuesto duplicado');
   });
   $$('[data-png]').forEach(b => b.onclick = async () => {
     const x = q.find(v => v.id == b.dataset.png);
-    downloadPNG(x);
+    await downloadPNG(x);
   });
 }
 
@@ -715,35 +847,68 @@ function fillQuote() {
   renderPreview();
 }
 
-// ============ PNG DOWNLOAD (CANVAS) ============
-function downloadPNG(data = quote) {
-  const c = document.createElement('canvas'), ctx = c.getContext('2d');
-  c.width = 1000; c.height = 720;
-  ctx.fillStyle = '#f5f7fb'; ctx.fillRect(0, 0, c.width, c.height);
-  ctx.fillStyle = '#fff'; ctx.roundRect(40, 40, 920, 640, 24); ctx.fill();
-  ctx.fillStyle = '#1B4F8A'; ctx.font = 'bold 38px Inter, system-ui'; ctx.fillText('⬡ Bit House', 80, 105);
-  ctx.fillStyle = '#718096'; ctx.font = '20px Inter'; ctx.fillText('Servicio técnico · Bahía Blanca', 80, 140);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#172033'; ctx.font = 'bold 22px Inter'; ctx.fillText(data.number || quote.number, 920, 105);
-  ctx.font = '18px Inter'; ctx.fillStyle = '#718096'; ctx.fillText(data.date || quote.date, 920, 135);
-  ctx.textAlign = 'left'; ctx.strokeStyle = '#1B4F8A'; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(80, 170); ctx.lineTo(920, 170); ctx.stroke();
-  ctx.fillStyle = '#172033'; ctx.font = 'bold 21px Inter'; ctx.fillText(data.clientName || quote.clientName || 'Cliente sin nombre', 80, 215);
-  ctx.font = '18px Inter'; ctx.fillText(data.device || quote.device || 'Equipo', 80, 250);
-  if (data.failure || quote.failure) ctx.fillText(data.failure || quote.failure, 80, 285);
-  let ys = 315;
-  (data.works || works).forEach(w => {
-    ctx.fillText(w.name, 80, ys);
-    ctx.textAlign = 'right'; ctx.fillText(money(w.price), 920, ys); ctx.textAlign = 'left';
-    ctx.strokeStyle = '#e7ebf2'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(80, ys + 12); ctx.lineTo(920, ys + 12); ctx.stroke();
-    ys += 45;
-  });
-  ctx.fillStyle = '#0d3f91'; ctx.font = 'bold 34px Inter'; ctx.textAlign = 'right'; ctx.fillText(money(data.total ?? total()), 920, ys + 35); ctx.textAlign = 'left';
-  ctx.fillStyle = '#718096'; ctx.font = '16px Inter'; ctx.fillText('Garantía: ' + (data.warranty || quote.warranty || 0) + ' días', 80, ys + 35);
-  const a = document.createElement('a');
-  a.download = `${data.number || quote.number}.png`;
-  a.href = c.toDataURL('image/png');
-  a.click();
+// ============ PNG DOWNLOAD (BACKEND REAL) ============
+function payloadDesdeRegistro(data) {
+  const items = (data.works || []).filter(w => String(w.name || '').trim()).map(w => ({
+    concepto: String(w.name || '').trim(),
+    precio: Number(w.price) || 0
+  }));
+  return {
+    presupuesto: {
+      numero: data.number || '',
+      fecha: data.date || '',
+      cliente: {
+        nombre: data.clientName || '',
+        telefono: data.clientPhone || '',
+        direccion: data.clientAddress || ''
+      },
+      equipo: {
+        nombre: data.device || '',
+        falla: data.failure || ''
+      },
+      items,
+      total: Number(data.total) || items.reduce((a, it) => a + (Number(it.precio) || 0), 0),
+      tiempo_horas: data.time === '' || data.time === null || data.time === undefined ? null : Number(data.time),
+      garantia_dias: Number(data.warranty) || 0,
+      observaciones: data.notes || '',
+      validez_dias: 14
+    }
+  };
+}
+
+async function downloadPNG(data = null) {
+  const payload = data ? payloadDesdeRegistro(data) : buildPayload();
+  const numero = (data ? data.number : quote.number) || 'presupuesto';
+  const errorLocal = data
+    ? ((!payload.presupuesto.cliente.nombre || !payload.presupuesto.items.length) ? 'EL PRESUPUESTO ESTÁ INCOMPLETO' : '')
+    : validarAntesDeGenerar();
+  if (errorLocal) { toast(errorLocal); return; }
+
+  try {
+    const r = await fetch('/api/presupuesto/previsualizar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) {
+      let detalle = 'NO SE PUDO GENERAR EL PNG';
+      try { const err = await r.json(); detalle = err.detail || detalle; } catch (_) {}
+      throw new Error(detalle);
+    }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${numero}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    toast(`PNG ${numero} DESCARGADO`);
+  } catch (e) {
+    console.error('downloadPNG', e);
+    toast(e.message || 'ERROR AL DESCARGAR PNG');
+  }
 }
 
 // ============ BACKUP ============
@@ -767,6 +932,51 @@ async function importBackup(file) {
   }
   renderSettings();
   toast('Backup importado');
+}
+
+// ============ STEPPER ============
+let currentStep = 1;
+
+function renderReviewSummary() {
+  const box = $('#reviewSummary');
+  if (!box) return;
+  syncQuote();
+  const items = works.filter(w => String(w.name || '').trim());
+  const filasItems = items.length
+    ? `<div class="review-items">${items.map(w => `
+        <div class="review-item">
+          <span>${w.name || 'Trabajo'}</span>
+          <b>${money(w.price)}</b>
+        </div>`).join('')}</div>`
+    : '<div class="empty">NO HAY TRABAJOS CARGADOS.</div>';
+
+  box.innerHTML = `
+    <div class="review-row"><span>Presupuesto</span><b>${quote.number || '—'}</b></div>
+    <div class="review-row"><span>Cliente</span><b>${quote.clientName || 'Sin nombre'}</b></div>
+    <div class="review-row"><span>Teléfono</span><b>${quote.clientPhone || '—'}</b></div>
+    <div class="review-row"><span>Equipo</span><b>${quote.device || '—'}</b></div>
+    <div class="review-row"><span>Falla</span><b>${quote.failure || '—'}</b></div>
+    <div class="review-row"><span>Garantía / Tiempo</span><b>${quote.warranty || 0} días · ${quote.time ? quote.time + ' hs' : 'A confirmar'}</b></div>
+    <div class="review-row review-total"><span>Total</span><b>${money(total())}</b></div>
+    ${filasItems}
+  `;
+}
+
+function goToStep(n) {
+  const step = Math.min(4, Math.max(1, Number(n) || 1));
+  currentStep = step;
+  $$('.step-panel').forEach(p => p.classList.toggle('active', Number(p.dataset.stepPanel) === step));
+  $$('.stepper-item').forEach(btn => {
+    const s = Number(btn.dataset.step);
+    btn.classList.toggle('active', s === step);
+    btn.classList.toggle('done', s < step);
+  });
+  if (step === 4) renderReviewSummary();
+  const form = $('#quoteForm');
+  if (form) {
+    const top = form.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }
 }
 
 // ============ TABS ============
@@ -794,17 +1004,65 @@ async function init() {
   // Navegación primero: aunque falle algo después, los tabs siguen funcionando.
   $$('.nav-item').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
+  // Stepper
+  $$('.stepper-item').forEach(b => b.onclick = () => goToStep(Number(b.dataset.step)));
+  $$('[data-step-next]').forEach(b => b.onclick = () => goToStep(Number(b.dataset.stepNext)));
+  $$('[data-step-prev]').forEach(b => b.onclick = () => goToStep(Number(b.dataset.stepPrev)));
+
+  async function previsualizarPNGReal() {
+    const error = validarAntesDeGenerar();
+    if (error) { toast(error); return; }
+    const btn = $('#previewBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'GENERANDO VISTA PREVIA…'; }
+    try {
+      const payload = buildPayload();
+      const r = await fetch('/api/presupuesto/previsualizar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!r.ok) {
+        let detalle = 'NO SE PUDO GENERAR LA VISTA PREVIA';
+        try { const err = await r.json(); detalle = err.detail || detalle; } catch (_) {}
+        throw new Error(detalle);
+      }
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const cont = $('#preview');
+      cont.innerHTML = '';
+      const img = document.createElement('img');
+      img.className = 'preview-real';
+      img.alt = `Vista previa ${quote.number}`;
+      img.src = url;
+      img.onload = () => URL.revokeObjectURL(url);
+      cont.appendChild(img);
+      toast('VISTA PREVIA PNG LISTA');
+    } catch (e) {
+      console.error('previsualizarPNGReal', e);
+      toast(e.message || 'ERROR AL PREVISUALIZAR');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'PREVISUALIZAR PNG'; }
+    }
+  }
+
   // Events base
   $('#addWork').onclick = () => addWork();
-  $('#previewBtn').onclick = () => { renderPreview(); toast('VISTA PREVIA ACTUALIZADA'); };
+  $('#previewBtn').onclick = previsualizarPNGReal;
   $('#saveBtn').onclick = saveQuote;
-  $('#newQuote').onclick = () => {
-    quote = { ...quote, number: 'BH-' + String(Date.now()).slice(-4), date: new Date().toLocaleDateString('es-AR') };
+  $('#newQuote').onclick = async () => {
+    const numero = await numeroParaNuevoPresupuesto();
+    if (!numero) return;
     works = [];
+    ['clientName', 'clientPhone', 'clientAddress', 'device', 'failure', 'notes'].forEach(k => { quote[k] = ''; });
+    quote.time = '';
+    quote.warranty = 30;
+    quote.date = new Date().toLocaleDateString('es-AR');
+    quote.number = numero;
     fillQuote();
+    goToStep(1);
+    toast('NUEVO PRESUPUESTO LISTO');
   };
   $('#refreshParts').onclick = () => loadCatalog();
-  $('#previewBtn').ondblclick = () => downloadPNG();
 
   $('#saveSettings').onclick = () => {
     settings.csv.comparativa = $('#csvComparativa').value;
@@ -839,12 +1097,39 @@ async function init() {
   $('#device').oninput = () => { renderDeviceDetection(); renderPreview(); };
   $('#searchCatalogBtn').onclick = () => buscarEnCatalogoCompleto($('#device').value.trim());
 
-  // Quote number
+  // Quote number (reconciliar backend + historial local)
   try {
     const r = await fetch('/api/datos-empresa');
     const d = await r.json();
-    quote.number = d.numero_sugerido || quote.number;
+    let sugerido = d.numero_sugerido || quote.number;
     quote.warranty = d.garantia_dias || 30;
+
+    // Si el historial local tiene un número mayor, sincronizar el contador del backend
+    try {
+      const historial = await allQuotes();
+      const maxLocal = historial.reduce((max, item) => {
+        const m = String(item.number || '').match(/(\d+)/g);
+        const n = m ? Number(m[m.length - 1]) : 0;
+        return Math.max(max, n);
+      }, 0);
+      const mSug = String(sugerido).match(/(\d+)/g);
+      const nSug = mSug ? Number(mSug[mSug.length - 1]) : 0;
+      if (maxLocal >= nSug) {
+        const numeroLocal = `BH-${String(maxLocal).padStart(4, '0')}`;
+        await fetch('/api/presupuesto/consumir-numero', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ numero: numeroLocal })
+        }).catch(() => {});
+        const r2 = await fetch('/api/datos-empresa', { cache: 'no-store' });
+        if (r2.ok) {
+          const d2 = await r2.json();
+          sugerido = d2.numero_sugerido || sugerido;
+        }
+      }
+    } catch (_) {}
+
+    quote.number = sugerido;
   } catch (_) {}
 
   $('#quoteNumber').textContent = quote.number;

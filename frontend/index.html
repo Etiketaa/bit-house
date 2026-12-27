@@ -95,56 +95,92 @@
         </div>
 
         <form id="quoteForm" class="stack" novalidate>
-          <!-- 01 CLIENTE -->
-          <div class="card">
-            <div class="section-title"><span class="step">01</span><h2>CLIENTE</h2></div>
-            <div class="grid2">
-              <label>Nombre y apellido<input id="clientName" placeholder="Ej. Martina López" autocomplete="name" required></label>
-              <label>Teléfono<input id="clientPhone" inputmode="tel" placeholder="291 555 1234" autocomplete="tel" required></label>
-            </div>
-            <label>Dirección<input id="clientAddress" placeholder="Bberutti 1958, Villa Rosario" autocomplete="street-address"></label>
+          <div class="stepper" aria-label="Pasos del presupuesto">
+            <button type="button" class="stepper-item active" data-step="1"><span class="stepper-num">1</span><span class="stepper-text">EQUIPO</span></button>
+            <button type="button" class="stepper-item" data-step="2"><span class="stepper-num">2</span><span class="stepper-text">TRABAJOS</span></button>
+            <button type="button" class="stepper-item" data-step="3"><span class="stepper-num">3</span><span class="stepper-text">CLIENTE</span></button>
+            <button type="button" class="stepper-item" data-step="4"><span class="stepper-num">4</span><span class="stepper-text">REVISAR</span></button>
           </div>
 
-          <!-- 02 EQUIPO -->
-          <div class="card">
-            <div class="section-title"><span class="step">02</span><h2>EQUIPO</h2></div>
-            <label>Marca y modelo<input id="device" placeholder="Ej: A54, iPhone 13, Redmi Note 12..." autocomplete="off" aria-describedby="modelHelp" required></label>
-            <div class="model-help" id="modelHelp">ESCRIBÍ EL MODELO: BUSCAMOS EL REPUESTO Y TE MOSTRAMOS LOS PRECIOS DE CADA PROVEEDOR. SI NO APARECE, TOCÁ "BUSCAR EN CATÁLOGO COMPLETO".</div>
-            <div class="model-search-actions">
-              <button id="searchCatalogBtn" class="btn btn-ghost small" type="button">BUSCAR EN CATÁLOGO COMPLETO</button>
-              <span id="catalogSearchStatus" class="status-pill small" aria-live="polite"></span>
-            </div>
-            <div class="model-suggestions" id="modelSuggestions" role="listbox" aria-label="Modelos encontrados" hidden></div>
-            <div class="model-detected" id="modelDetected" aria-live="polite" hidden>
-              <div class="detected-head">
-                <span class="detected-label">MODELO DETECTADO</span>
-                <strong id="detectedModelName" class="tech-readout"></strong>
+          <!-- PASO 1: EQUIPO + BÚSQUEDA DE REPUESTOS -->
+          <div class="step-panel active" data-step-panel="1">
+            <div class="card">
+              <div class="section-title"><span class="step">01</span><h2>EQUIPO Y REPUESTOS</h2></div>
+              <label>Marca y modelo<input id="device" placeholder="Ej: A54, iPhone 13, Redmi Note 12..." autocomplete="off" aria-describedby="modelHelp" required></label>
+              <div class="model-help" id="modelHelp">ESCRIBÍ EL MODELO: BUSCAMOS EN EL CATÁLOGO (SCRAPING) Y TE MOSTRAMOS LOS PRECIOS DE CADA PROVEEDOR. SI NO APARECE, TOCÁ "BUSCAR EN CATÁLOGO COMPLETO".</div>
+              <div class="model-search-actions">
+                <button id="searchCatalogBtn" class="btn btn-primary small" type="button">BUSCAR EN CATÁLOGO COMPLETO</button>
+                <span id="catalogSearchStatus" class="status-pill small" aria-live="polite"></span>
               </div>
-              <div class="detected-filters" id="detectedFilters" aria-label="Filtrar repuesto"></div>
-              <div class="detected-parts" id="detectedParts"></div>
+              <div class="model-suggestions" id="modelSuggestions" role="listbox" aria-label="Modelos encontrados" hidden></div>
+              <div class="model-detected" id="modelDetected" aria-live="polite" hidden>
+                <div class="detected-head">
+                  <span class="detected-label">MODELO DETECTADO</span>
+                  <strong id="detectedModelName" class="tech-readout"></strong>
+                </div>
+                <div class="detected-filters" id="detectedFilters" aria-label="Filtrar repuesto"></div>
+                <div class="detected-parts" id="detectedParts"></div>
+              </div>
+              <label>Falla reportada<textarea id="failure" rows="2" placeholder="No enciende, la pantalla no responde..."></textarea></label>
             </div>
-            <label>Falla reportada<textarea id="failure" rows="2" placeholder="No enciende, la pantalla no responde..."></textarea></label>
-          </div>
-
-          <!-- 03 TRABAJOS -->
-          <div class="card">
-            <div class="section-title"><span class="step">03</span><h2>TRABAJOS</h2><button type="button" id="addWork" class="link-btn">＋ AGREGAR</button></div>
-            <div id="workList" class="work-list"></div>
-          </div>
-
-          <!-- 04 CONDICIONES -->
-          <div class="card">
-            <div class="section-title"><span class="step">04</span><h2>CONDICIONES</h2></div>
-            <div class="grid2">
-              <label>Garantía (días)<input id="warranty" type="number" value="30" min="0" max="365"></label>
-              <label>Tiempo estimado (hs)<input id="time" type="number" placeholder="24" min="0" max="999"></label>
+            <div class="step-actions">
+              <span></span>
+              <button type="button" class="btn btn-primary" data-step-next="2">SIGUIENTE: TRABAJOS</button>
             </div>
-            <label>Observaciones<textarea id="notes" rows="2" placeholder="Condiciones, formas de pago, notas para el cliente..."></textarea></label>
           </div>
 
-          <div class="actions">
-            <button type="button" id="previewBtn" class="btn btn-primary btn-wide">PREVISUALIZAR PNG</button>
-            <button type="button" id="saveBtn" class="btn btn-secondary btn-wide">GUARDAR PRESUPUESTO</button>
+          <!-- PASO 2: TRABAJOS -->
+          <div class="step-panel" data-step-panel="2">
+            <div class="card">
+              <div class="section-title"><span class="step">02</span><h2>TRABAJOS Y PRECIO</h2><button type="button" id="addWork" class="link-btn">＋ AGREGAR</button></div>
+              <p class="muted step-hint">LOS REPUESTOS QUE ELEGISTE EN EL PASO ANTERIOR APARECEN ACÁ. PODÉS AJUSTAR PRECIOS O AGREGAR MANO DE OBRA.</p>
+              <div id="workList" class="work-list"></div>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn btn-secondary" data-step-prev="1">VOLVER</button>
+              <button type="button" class="btn btn-primary" data-step-next="3">SIGUIENTE: CLIENTE</button>
+            </div>
+          </div>
+
+          <!-- PASO 3: CLIENTE Y CONDICIONES -->
+          <div class="step-panel" data-step-panel="3">
+            <div class="card">
+              <div class="section-title"><span class="step">03</span><h2>CLIENTE</h2></div>
+              <div class="grid2">
+                <label>Nombre y apellido<input id="clientName" placeholder="Ej. Martina López" autocomplete="name" required></label>
+                <label>Teléfono<input id="clientPhone" inputmode="tel" placeholder="291 555 1234" autocomplete="tel" required></label>
+              </div>
+              <label>Dirección<input id="clientAddress" placeholder="Bberutti 1958, Villa Rosario" autocomplete="street-address"></label>
+            </div>
+            <div class="card">
+              <div class="section-title"><span class="step">04</span><h2>CONDICIONES</h2></div>
+              <div class="grid2">
+                <label>Garantía (días)<input id="warranty" type="number" value="30" min="0" max="365"></label>
+                <label>Tiempo estimado (hs)<input id="time" type="number" placeholder="24" min="0" max="999"></label>
+              </div>
+              <label>Observaciones<textarea id="notes" rows="2" placeholder="Condiciones, formas de pago, notas para el cliente..."></textarea></label>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn btn-secondary" data-step-prev="2">VOLVER</button>
+              <button type="button" class="btn btn-primary" data-step-next="4">SIGUIENTE: REVISAR</button>
+            </div>
+          </div>
+
+          <!-- PASO 4: REVISAR Y DESCARGAR -->
+          <div class="step-panel" data-step-panel="4">
+            <div class="card">
+              <div class="section-title"><span class="step">05</span><h2>REVISAR Y DESCARGAR</h2></div>
+              <p class="muted step-hint">REVISÁ EL RESUMEN. AL GUARDAR SE DESCARGA EL PNG Y EL NÚMERO AVANZA AL SIGUIENTE AUTOMÁTICAMENTE.</p>
+              <div class="review-summary" id="reviewSummary" aria-live="polite"></div>
+            </div>
+            <div class="actions">
+              <button type="button" id="previewBtn" class="btn btn-secondary btn-wide">PREVISUALIZAR PNG</button>
+              <button type="button" id="saveBtn" class="btn btn-primary btn-wide">GUARDAR Y DESCARGAR PNG</button>
+            </div>
+            <div class="step-actions">
+              <button type="button" class="btn btn-secondary" data-step-prev="3">VOLVER</button>
+              <span></span>
+            </div>
           </div>
         </form>
 
