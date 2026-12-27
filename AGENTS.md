@@ -54,6 +54,7 @@ salida/         ← PNG generados (no versionar)
 | GET | `/api/datos-empresa` | datos precargados del formulario (teléfono, responsable, etc.) |
 | POST | `/api/presupuesto/previsualizar` | devuelve el PNG inline (previsualización) |
 | POST | `/api/presupuesto/descargar` | devuelve el PNG como attachment y consume el número de presupuesto |
+| POST | `/api/presupuesto/consumir-numero` | consume el número del PNG generado en el navegador y devuelve el siguiente |
 
 ## Reglas
 

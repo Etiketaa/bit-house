@@ -55,6 +55,10 @@ class Solicitud(BaseModel):
     presupuesto: Presupuesto
 
 
+class SolicitudNumero(BaseModel):
+    numero: str
+
+
 # --- Utilidades --------------------------------------------------------------
 def siguiente_numero() -> str:
     return CONTADOR.siguiente()
@@ -132,6 +136,13 @@ def descargar(solicitud: Solicitud) -> Response:
             "Cache-Control": "no-store",
         },
     )
+
+
+@app.post("/api/presupuesto/consumir-numero")
+def consumir_numero(solicitud: SolicitudNumero) -> dict:
+    """Confirma el número usado por el PNG que se genera en el navegador."""
+    CONTADOR.consumir(solicitud.numero)
+    return {"numero_sugerido": siguiente_numero()}
 
 
 app.mount("/assets", StaticFiles(directory=RAIZ / "assets"), name="assets")
